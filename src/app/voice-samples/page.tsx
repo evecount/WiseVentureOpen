@@ -24,7 +24,7 @@ export default async function VoiceSamplesPage() {
             <CardHeader>
                 <CardTitle>Uploaded Voice Samples</CardTitle>
                 <CardDescription>A list of all uploaded voice samples.</CardDescription>
-            </Header>
+            </CardHeader>
             <CardContent>
                 <DataTable columns={columns} data={data} filterColumn="fileName" />
             </CardContent>
