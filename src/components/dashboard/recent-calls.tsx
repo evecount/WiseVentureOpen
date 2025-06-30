@@ -1,0 +1,73 @@
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import type { Call } from "@/lib/types";
+import { format, formatDistanceToNow } from "date-fns";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+
+interface RecentCallsProps {
+  calls: Call[];
+}
+
+const outcomeVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
+    website_referral: "default",
+    human_transfer: "default",
+    not_interested: "destructive",
+    voicemail: "outline",
+    no_answer: "secondary",
+    busy: "secondary",
+    unknown: "secondary"
+};
+
+export function RecentCalls({ calls }: RecentCallsProps) {
+  return (
+    <div className="w-full">
+      <Table>
+        <TableHeader>
+          <TableRow>
+            <TableHead>Phone Number</TableHead>
+            <TableHead>Time</TableHead>
+            <TableHead>Outcome</TableHead>
+            <TableHead className="text-right">Action</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {calls.map((call) => (
+            <TableRow key={call.callId}>
+              <TableCell>
+                <div className="font-medium">{call.phoneNumber}</div>
+                <div className="text-sm text-muted-foreground">{call.callId}</div>
+              </TableCell>
+              <TableCell>
+                {formatDistanceToNow(new Date(call.startTime), {
+                  addSuffix: true,
+                })}
+              </TableCell>
+              <TableCell>
+                <Badge variant={outcomeVariantMap[call.outcome] || "secondary"} className="capitalize">
+                    {call.outcome.replace(/_/g, " ")}
+                </Badge>
+              </TableCell>
+              <TableCell className="text-right">
+                <Button asChild variant="ghost" size="icon">
+                  <Link href={`/calls/${call.callId}`}>
+                    <ArrowRight className="h-4 w-4" />
+                    <span className="sr-only">View Call</span>
+                  </Link>
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </div>
+  );
+}

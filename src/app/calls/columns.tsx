@@ -1,0 +1,111 @@
+"use client";
+
+import type { ColumnDef } from "@tanstack/react-table";
+import type { Call } from "@/lib/types";
+import { Badge } from "@/components/ui/badge";
+import { format, formatDistanceToNow } from "date-fns";
+import { Button } from "@/components/ui/button";
+import { ArrowUpDown, MoreHorizontal } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import Link from "next/link";
+
+const outcomeVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
+    website_referral: "default",
+    human_transfer: "default",
+    not_interested: "destructive",
+    voicemail: "outline",
+    no_answer: "secondary",
+    busy: "secondary",
+    unknown: "secondary"
+};
+
+
+export const columns: ColumnDef<Call>[] = [
+  {
+    accessorKey: "phoneNumber",
+    header: "Phone Number",
+  },
+  {
+    accessorKey: "outcome",
+    header: "Outcome",
+    cell: ({ row }) => {
+        const outcome = row.getValue("outcome") as string;
+        return (
+            <Badge variant={outcomeVariantMap[outcome] || "secondary"} className="capitalize">
+                {outcome.replace(/_/g, " ")}
+            </Badge>
+        )
+    }
+  },
+  {
+    accessorKey: "duration",
+    header: ({ column }) => {
+      return (
+        <Button
+          variant="ghost"
+          onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+        >
+          Duration
+          <ArrowUpDown className="ml-2 h-4 w-4" />
+        </Button>
+      );
+    },
+    cell: ({ row }) => {
+        const duration = parseFloat(row.getValue("duration"))
+        return <div className="text-center">{duration}s</div>
+    }
+  },
+  {
+    accessorKey: "languageCode",
+    header: "Language",
+  },
+  {
+    accessorKey: "startTime",
+    header: ({ column }) => {
+        return (
+          <Button
+            variant="ghost"
+            onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
+          >
+            Date
+            <ArrowUpDown className="ml-2 h-4 w-4" />
+          </Button>
+        );
+      },
+    cell: ({ row }) => {
+      return (
+        <div className="text-left">
+          {format(new Date(row.getValue("startTime")), "PPp")}
+        </div>
+      );
+    },
+  },
+  {
+    id: "actions",
+    cell: ({ row }) => {
+      const call = row.original;
+      return (
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="ghost" className="h-8 w-8 p-0">
+              <span className="sr-only">Open menu</span>
+              <MoreHorizontal className="h-4 w-4" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuLabel>Actions</DropdownMenuLabel>
+            <DropdownMenuItem asChild>
+                <Link href={`/calls/${call.callId}`}>View call details</Link>
+            </DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      );
+    },
+  },
+];
