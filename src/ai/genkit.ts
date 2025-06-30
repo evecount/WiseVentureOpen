@@ -1,10 +1,18 @@
 import {genkit} from 'genkit';
 import {googleAI} from '@genkit-ai/googleai';
 
+const googleApiKey = process.env.GOOGLE_API_KEY;
+
+if (!googleApiKey || googleApiKey === 'YOUR_API_KEY_HERE') {
+  throw new Error(
+    'GOOGLE_API_KEY is not set or is still the placeholder value. Please get a valid API key from Google AI Studio and add it to your .env file.'
+  );
+}
+
 export const ai = genkit({
   plugins: [
     googleAI({
-      apiKey: process.env.GOOGLE_API_KEY,
+      apiKey: googleApiKey,
     }),
   ],
   model: 'googleai/gemini-2.0-flash',
