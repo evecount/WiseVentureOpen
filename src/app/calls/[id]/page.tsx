@@ -9,10 +9,11 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
-import { getCallTranscriptSummary } from "@/ai/flows/get-call-transcript-summary";
+import { getCallTranscriptSummary, type GetCallTranscriptSummaryOutput } from "@/ai/flows/get-call-transcript-summary";
 import { cn } from "@/lib/utils";
-import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText } from "lucide-react";
+import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert } from "lucide-react";
 import type { DialogueEntry } from "@/lib/types";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export default async function CallDetailPage({
   params,
@@ -25,9 +26,22 @@ export default async function CallDetailPage({
     notFound();
   }
 
-  const summary = await getCallTranscriptSummary({
-    transcript: call.fullTranscript,
-  });
+  let summary: GetCallTranscriptSummaryOutput | null = null;
+  let summaryError: string | null = null;
+
+  try {
+    if (process.env.GOOGLE_API_KEY && process.env.GOOGLE_API_KEY !== 'YOUR_API_KEY_HERE') {
+      summary = await getCallTranscriptSummary({
+        transcript: call.fullTranscript,
+      });
+    } else {
+      throw new Error("GOOGLE_API_KEY is not set. Please add it to your .env file.");
+    }
+  } catch (e: any) {
+    console.error(e);
+    summaryError = e.message;
+  }
+
 
   const outcomeVariantMap: { [key:string]: "default" | "secondary" | "destructive" | "outline" } = {
     website_referral: "default",
@@ -72,22 +86,37 @@ export default async function CallDetailPage({
                 </CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
-                <div>
-                    <h3 className="font-semibold mb-1">Call Summary</h3>
-                    <p className="text-sm text-muted-foreground">{summary.summary}</p>
-                </div>
-                <div>
-                    <h3 className="font-semibold mb-1">Key Topics</h3>
-                    <p className="text-sm text-muted-foreground">{summary.keyTopics}</p>
-                </div>
-                <div>
-                    <h3 className="font-semibold mb-1">Objections Raised</h3>
-                    <p className="text-sm text-muted-foreground">{summary.objectionsRaised}</p>
-                </div>
-                 <div>
-                    <h3 className="font-semibold mb-1">Outcome & Next Steps</h3>
-                    <p className="text-sm text-muted-foreground">{summary.outcome}</p>
-                </div>
+                {summary ? (
+                    <>
+                        <div>
+                            <h3 className="font-semibold mb-1">Call Summary</h3>
+                            <p className="text-sm text-muted-foreground">{summary.summary}</p>
+                        </div>
+                        <div>
+                            <h3 className="font-semibold mb-1">Key Topics</h3>
+                            <p className="text-sm text-muted-foreground">{summary.keyTopics}</p>
+                        </div>
+                        <div>
+                            <h3 className="font-semibold mb-1">Objections Raised</h3>
+                            <p className="text-sm text-muted-foreground">{summary.objectionsRaised}</p>
+                        </div>
+                         <div>
+                            <h3 className="font-semibold mb-1">Outcome & Next Steps</h3>
+                            <p className="text-sm text-muted-foreground">{summary.outcome}</p>
+                        </div>
+                    </>
+                ) : (
+                  <Alert variant="destructive">
+                    <TriangleAlert className="h-4 w-4" />
+                    <AlertTitle>AI Feature Error</AlertTitle>
+                    <AlertDescription>
+                      Could not generate summary. Please ensure your GOOGLE_API_KEY is set correctly in the .env file.
+                      <p className="font-mono text-xs mt-2 p-2 bg-destructive/20 rounded-md break-all">
+                        {summaryError}
+                      </p>
+                    </AlertDescription>
+                  </Alert>
+                )}
             </CardContent>
         </Card>
         <Card>

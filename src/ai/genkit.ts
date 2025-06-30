@@ -1,13 +1,9 @@
 import {genkit} from 'genkit';
 import {googleAI} from '@genkit-ai/googleai';
 
+// This will be read by the googleAI plugin constructor.
+// If it's undefined, the plugin will throw a runtime error, which we'll catch in the UI.
 const googleApiKey = process.env.GOOGLE_API_KEY;
-
-if (!googleApiKey || googleApiKey === 'YOUR_API_KEY_HERE') {
-  throw new Error(
-    'GOOGLE_API_KEY is not set or is still the placeholder value. Please get a valid API key from Google AI Studio (https://aistudio.google.com/app/apikey) and add it to your .env file. You will need to restart the server after making this change.'
-  );
-}
 
 export const ai = genkit({
   plugins: [
