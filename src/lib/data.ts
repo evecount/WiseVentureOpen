@@ -1,4 +1,4 @@
-import type { Call, Lead } from './types';
+import type { Call, Lead, VoiceSample } from './types';
 
 const calls: Call[] = [
   {
@@ -159,6 +159,33 @@ const leads: Lead[] = [
   },
 ];
 
+const voiceSamples: VoiceSample[] = [
+  {
+    id: 'vs_001',
+    fileName: 'sample_intro_enthusiastic.wav',
+    uploadDate: '2024-05-21T14:30:00Z',
+    duration: 15,
+    status: 'ready',
+    audioUrl: '/audio/sample1.wav'
+  },
+  {
+    id: 'vs_002',
+    fileName: 'sample_intro_professional.wav',
+    uploadDate: '2024-05-21T14:32:00Z',
+    duration: 18,
+    status: 'ready',
+    audioUrl: '/audio/sample2.wav'
+  },
+  {
+    id: 'vs_003',
+    fileName: 'voicemail_message.mp3',
+    uploadDate: '2024-05-22T09:15:00Z',
+    duration: 25,
+    status: 'processing',
+    audioUrl: ''
+  },
+];
+
 export async function getCalls(): Promise<Call[]> {
   // Simulate network delay
   await new Promise(resolve => setTimeout(resolve, 500));
@@ -181,4 +208,10 @@ export async function getLeadById(id: string): Promise<Lead | undefined> {
     // Simulate network delay
     await new Promise(resolve => setTimeout(resolve, 500));
     return leads.find(lead => lead.leadId === id);
+}
+
+export async function getVoiceSamples(): Promise<VoiceSample[]> {
+  // Simulate network delay
+  await new Promise(resolve => setTimeout(resolve, 500));
+  return voiceSamples.sort((a, b) => new Date(b.uploadDate).getTime() - new Date(a.uploadDate).getTime());
 }

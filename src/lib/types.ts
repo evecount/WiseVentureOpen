@@ -48,3 +48,12 @@ export interface Lead {
   lastInteraction: string;
   notes?: string;
 }
+
+export interface VoiceSample {
+  id: string;
+  fileName: string;
+  uploadDate: string;
+  duration: number; // in seconds
+  status: 'processing' | 'ready' | 'error';
+  audioUrl: string;
+}
