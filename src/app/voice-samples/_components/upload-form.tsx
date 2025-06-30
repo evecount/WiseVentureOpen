@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { UploadCloud } from "lucide-react";
+import { UploadCloud, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 
@@ -50,8 +50,13 @@ export function UploadVoiceSampleForm() {
     setTimeout(() => {
         setIsUploading(false);
         form.reset();
+        // By calling form.reset(), we also clear the file input, which is good practice.
+        // We need to manually clear the file input value in the DOM for some browsers.
+        const fileInput = document.querySelector('input[name="audioFile"]') as HTMLInputElement;
+        if (fileInput) fileInput.value = "";
+        
         toast({
-            title: "Upload Successful",
+            title: "Upload Successful (Prototype)",
             description: "Your voice sample has been submitted for processing.",
         });
         // In a real app, you would re-fetch the list of samples here.
@@ -81,8 +86,17 @@ export function UploadVoiceSampleForm() {
           )}
         />
         <Button type="submit" disabled={isUploading}>
-            {isUploading ? "Uploading..." : "Upload Sample"}
-            {!isUploading && <UploadCloud className="ml-2 h-4 w-4" />}
+            {isUploading ? (
+              <>
+                <LoaderCircle className="animate-spin" />
+                Uploading...
+              </>
+            ) : (
+              <>
+                <UploadCloud />
+                Upload Sample
+              </>
+            )}
         </Button>
       </form>
     </Form>
