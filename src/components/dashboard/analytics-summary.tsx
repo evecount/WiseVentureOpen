@@ -19,14 +19,10 @@ export async function AnalyticsSummary({ outcomes }: AnalyticsSummaryProps) {
   let error: string | null = null;
 
   try {
-     if (process.env.GOOGLE_API_KEY && process.env.GOOGLE_API_KEY !== 'YOUR_API_KEY_HERE') {
-        const result = await summarizeCallAnalytics({
-          callOutcomes: outcomes,
-        });
-        summary = result.summary;
-    } else {
-      throw new Error("GOOGLE_API_KEY is not set. Please add it to your .env file.");
-    }
+    const result = await summarizeCallAnalytics({
+      callOutcomes: outcomes,
+    });
+    summary = result.summary;
   } catch (e: any) {
     console.error(e);
     error = e.message;

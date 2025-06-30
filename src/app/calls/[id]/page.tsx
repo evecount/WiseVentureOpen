@@ -30,13 +30,9 @@ export default async function CallDetailPage({
   let summaryError: string | null = null;
 
   try {
-    if (process.env.GOOGLE_API_KEY && process.env.GOOGLE_API_KEY !== 'YOUR_API_KEY_HERE') {
-      summary = await getCallTranscriptSummary({
-        transcript: call.fullTranscript,
-      });
-    } else {
-      throw new Error("GOOGLE_API_KEY is not set. Please add it to your .env file.");
-    }
+    summary = await getCallTranscriptSummary({
+      transcript: call.fullTranscript,
+    });
   } catch (e: any) {
     console.error(e);
     summaryError = e.message;
