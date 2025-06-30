@@ -36,11 +36,13 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { TriangleAlert } from "lucide-react";
 
 const voices = [
-  { value: "Algenib", label: "Algenib (Female)" },
-  { value: "Achernar", label: "Achernar (Male)" },
-  { value: "Sirius", label: "Sirius (Male)" },
-  { value: "Antares", label: "Antares (Female)" },
-  { value: "Spica", label: "Spica (Female)" },
+  { value: "Algenib", label: "Algenib (Female, US English)" },
+  { value: "Achernar", label: "Achernar (Male, US English)" },
+  { value: "en-GB-Standard-A", label: "Standard (Female, UK English)" },
+  { value: "fr-FR-Standard-A", label: "Standard (Female, French)" },
+  { value: "es-US-Standard-A", label: "Standard (Female, US Spanish)" },
+  { value: "de-DE-Standard-A", label: "Standard (Female, German)" },
+  { value: "ja-JP-Standard-A", label: "Standard (Female, Japanese)" },
 ];
 
 const formSchema = z.object({
