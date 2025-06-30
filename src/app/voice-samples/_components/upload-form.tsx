@@ -15,6 +15,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { UploadCloud } from "lucide-react";
 import { useState } from "react";
+import { useToast } from "@/hooks/use-toast";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_AUDIO_TYPES = ["audio/mpeg", "audio/wav", "audio/mp3", "audio/x-wav"];
@@ -32,6 +33,7 @@ const formSchema = z.object({
 
 export function UploadVoiceSampleForm() {
     const [isUploading, setIsUploading] = useState(false);
+    const { toast } = useToast();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -44,14 +46,16 @@ export function UploadVoiceSampleForm() {
     // This is where you would handle the file upload to a server.
     // For this prototype, we'll just simulate it.
     setIsUploading(true);
-    console.log(values);
+    console.log("Uploading voice sample:", values.audioFile[0]);
     setTimeout(() => {
         setIsUploading(false);
         form.reset();
-        // Here you would typically re-fetch the list of samples.
-        // For now, we can just log a success message.
+        toast({
+            title: "Upload Successful",
+            description: "Your voice sample has been submitted for processing.",
+        });
+        // In a real app, you would re-fetch the list of samples here.
         console.log("Upload successful!");
-        // In a real app, you would use a toast notification here.
     }, 2000);
   }
 
