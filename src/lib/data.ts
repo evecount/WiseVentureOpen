@@ -63,6 +63,7 @@ const voiceSamples: VoiceSample[] = [
     uploadTimestamp: '2024-05-21T14:30:00Z',
     durationSeconds: 15,
     status: 'VALIDATED',
+    transcription: 'Hello, this is a sample of my voice for the cloning process.',
     storagePath: 'gs://your-project-id.appspot.com/voice_samples/user-Abc123/sample_intro_enthusiastic.wav'
   },
   {
@@ -71,6 +72,7 @@ const voiceSamples: VoiceSample[] = [
     uploadTimestamp: '2024-05-21T14:32:00Z',
     durationSeconds: 18,
     status: 'VALIDATED',
+    transcription: 'I am providing this recording so that an AI can be trained to speak in my voice.',
     storagePath: 'gs://your-project-id.appspot.com/voice_samples/user-Abc123/sample_intro_professional.wav'
   },
   {
@@ -80,6 +82,14 @@ const voiceSamples: VoiceSample[] = [
     durationSeconds: 25,
     status: 'PROCESSING',
     storagePath: 'gs://your-project-id.appspot.com/voice_samples/user-Abc123/voicemail_message.mp3'
+  },
+  {
+    id: 'vs_004',
+    fileName: 'corrupted_sample.wav',
+    uploadTimestamp: '2024-05-22T10:00:00Z',
+    durationSeconds: 5,
+    status: 'ERROR',
+    storagePath: 'gs://your-project-id.appspot.com/voice_samples/user-Abc123/corrupted_sample.wav'
   },
 ];
 
@@ -134,6 +144,7 @@ const currentUser: UserProfile = {
     clonedVoiceModelId: 'projects/your-gcp-project/locations/global/models/voice-model-for-user-Abc123',
     selectedPersonaId: 'recruiter',
     preferredVoiceAccent: 'Algenib',
+    voiceConsentGiven: true,
 }
 
 // --- MOCK API FUNCTIONS ---

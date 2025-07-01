@@ -6,6 +6,7 @@ import * as z from "zod";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -16,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { UploadCloud, LoaderCircle } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { Checkbox } from "@/components/ui/checkbox";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ACCEPTED_AUDIO_TYPES = ["audio/mpeg", "audio/wav", "audio/mp3", "audio/x-wav"];
@@ -29,6 +31,9 @@ const formSchema = z.object({
       (files) => ACCEPTED_AUDIO_TYPES.includes(files?.[0]?.type),
       ".mp3 and .wav files are accepted."
     ),
+    consent: z.literal<boolean>(true, {
+        errorMap: () => ({ message: "You must consent to voice cloning to proceed." }),
+    }),
 });
 
 export function UploadVoiceSampleForm() {
@@ -39,6 +44,7 @@ export function UploadVoiceSampleForm() {
     resolver: zodResolver(formSchema),
     defaultValues: {
       audioFile: undefined,
+      consent: false,
     },
   });
 
@@ -47,6 +53,7 @@ export function UploadVoiceSampleForm() {
     // For this prototype, we'll just simulate it.
     setIsUploading(true);
     console.log("Uploading voice sample:", values.audioFile[0]);
+    console.log("Consent given:", values.consent);
     setTimeout(() => {
         setIsUploading(false);
         form.reset();
@@ -66,7 +73,7 @@ export function UploadVoiceSampleForm() {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
         <FormField
           control={form.control}
           name="audioFile"
@@ -82,6 +89,30 @@ export function UploadVoiceSampleForm() {
                 />
               </FormControl>
               <FormMessage />
+            </FormItem>
+          )}
+        />
+         <FormField
+          control={form.control}
+          name="consent"
+          render={({ field }) => (
+            <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4 shadow">
+              <FormControl>
+                <Checkbox
+                  checked={field.value}
+                  onCheckedChange={field.onChange}
+                  disabled={isUploading}
+                />
+              </FormControl>
+              <div className="space-y-1 leading-none">
+                <FormLabel>
+                  Voice Cloning Consent
+                </FormLabel>
+                <FormDescription>
+                  I understand and consent to have my voice recorded and used to create a custom AI voice model for use within this application.
+                </FormDescription>
+                <FormMessage />
+              </div>
             </FormItem>
           )}
         />

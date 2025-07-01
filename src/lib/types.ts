@@ -56,7 +56,7 @@ export interface VoiceSample {
   storagePath: string;
   durationSeconds: number;
   uploadTimestamp: string;
-  status: "UPLOADED" | "VALIDATED" | "TRANSCRIBED" | "ERROR" | "PROCESSING"; // Added processing for UI
+  status: "UPLOADED" | "VALIDATED" | "TRANSCRIBED" | "ERROR" | "PROCESSING";
   transcription?: string;
   fileName: string; // Added for display purposes
 }
@@ -83,4 +83,5 @@ export interface UserProfile {
     clonedVoiceModelId: string | null;
     selectedPersonaId: string;
     preferredVoiceAccent: string; // e.g., "Algenib"
+    voiceConsentGiven: boolean;
 }

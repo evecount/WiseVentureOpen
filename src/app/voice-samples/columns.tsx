@@ -17,9 +17,10 @@ import {
 
 const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
     VALIDATED: "default",
+    TRANSCRIBED: "default",
     PROCESSING: "secondary",
-    ERROR: "destructive",
     UPLOADED: "outline",
+    ERROR: "destructive",
 };
 
 export const columns: ColumnDef<VoiceSample>[] = [
