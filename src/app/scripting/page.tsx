@@ -14,9 +14,11 @@ import { Textarea } from '@/components/ui/textarea';
 import { Bot, User, LoaderCircle, TriangleAlert, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { DialogueEntry } from '@/lib/types';
-import { generateBotResponse } from '@/ai/flows/generate-bot-response';
+import { generateBotResponse, type Persona } from '@/ai/flows/generate-bot-response';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Label } from '@/components/ui/label';
 
 const TranscriptItem = ({
   speaker,
@@ -51,17 +53,33 @@ const TranscriptItem = ({
   </div>
 );
 
+const initialMessages: Record<Persona, string> = {
+  recruiter: "Hello! This is an AI from Referru.com. I'm calling about an opportunity for your business to earn commissions by referring your audience to valuable free services. Would you be open to hearing more?",
+  scheduler: "Hello! Thanks for your interest in Referru.com. I'm here to help you schedule a brief 15-minute call with one of our partnership specialists. What day works best for you to connect this week?",
+};
+
+const personaDescriptions: Record<Persona, string> = {
+    recruiter: 'Goal: Introduce Referru and drive traffic to the website.',
+    scheduler: 'Goal: Schedule a meeting with an interested lead.'
+}
+
 export default function ScriptingPage() {
-  const [dialogueLog, setDialogueLog] = useState<Omit<DialogueEntry, 'timestamp'>[]>([
-    {
-      speaker: 'bot',
-      text: "Hello! This is an AI from Referru.com. I'm calling about an opportunity for your business to earn commissions by referring your audience to valuable free services. Would you be open to hearing more?",
-    },
-  ]);
+  const [persona, setPersona] = useState<Persona>('recruiter');
+  const [dialogueLog, setDialogueLog] = useState<Omit<DialogueEntry, 'timestamp'>[]>([]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setDialogueLog([{
+        speaker: 'bot',
+        text: initialMessages[persona],
+    }]);
+    setUserInput('');
+    setError(null);
+  }, [persona]);
+
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -84,7 +102,7 @@ export default function ScriptingPage() {
     setError(null);
 
     try {
-      const result = await generateBotResponse({ dialogueLog: updatedLog });
+      const result = await generateBotResponse({ dialogueLog: updatedLog, persona });
       const newBotEntry: Omit<DialogueEntry, 'timestamp'> = { speaker: 'bot', text: result.response };
       setDialogueLog((prevLog) => [...prevLog, newBotEntry]);
     } catch (e: any) {
@@ -104,8 +122,28 @@ export default function ScriptingPage() {
         </CardTitle>
         <CardDescription>
           Define your bot's personality and script by having a conversation with it.
-          Type what a user would say and see how the AI responds.
+          Select a persona and type what a user would say to see how the AI responds.
         </CardDescription>
+        <div className="pt-4 space-y-2">
+            <Label className="text-base font-semibold">Bot Persona</Label>
+            <RadioGroup
+                value={persona}
+                onValueChange={(value) => setPersona(value as Persona)}
+                className="flex items-center gap-6 pt-1"
+            >
+                <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="recruiter" id="recruiter" />
+                    <Label htmlFor="recruiter" className="font-normal cursor-pointer">Recruiter</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="scheduler" id="scheduler" />
+                    <Label htmlFor="scheduler" className="font-normal cursor-pointer">Appointment Scheduler</Label>
+                </div>
+            </RadioGroup>
+            <p className="text-sm text-muted-foreground pt-1">
+                {personaDescriptions[persona]}
+            </p>
+        </div>
       </CardHeader>
       <CardContent className="flex-1 overflow-hidden">
         <ScrollArea className="h-full" ref={scrollAreaRef}>

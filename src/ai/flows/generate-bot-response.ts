@@ -15,10 +15,16 @@ const DialogueEntrySchema = z.object({
   text: z.string(),
 });
 
+export const PersonaSchema = z.enum(['recruiter', 'scheduler']);
+export type Persona = z.infer<typeof PersonaSchema>;
+
 const GenerateBotResponseInputSchema = z.object({
   dialogueLog: z
     .array(DialogueEntrySchema)
     .describe('The history of the conversation so far.'),
+  persona: PersonaSchema.describe(
+    'The persona the bot should adopt for the response.'
+  ),
 });
 export type GenerateBotResponseInput = z.infer<
   typeof GenerateBotResponseInputSchema
@@ -39,13 +45,17 @@ export async function generateBotResponse(
   return generateBotResponseFlow(input);
 }
 
+const InternalPromptInputSchema = z.object({
+  dialogueLog: z.array(DialogueEntrySchema),
+  personaInstructions: z.string(),
+});
+
 const prompt = ai.definePrompt({
   name: 'generateBotResponsePrompt',
-  input: {schema: GenerateBotResponseInputSchema},
+  input: {schema: InternalPromptInputSchema},
   output: {schema: GenerateBotResponseOutputSchema},
-  prompt: `You are a friendly and professional AI voicebot for a company called Referru.com.
-Your primary goal is to recruit business partners by encouraging them to visit the website (Referru.com/partners) to learn more.
-You can also offer to transfer them to a human specialist if they have specific or complex questions.
+  prompt: `Your role is defined by the following instructions:
+{{{personaInstructions}}}
 
 Keep your responses concise and natural, as if you were speaking on the phone.
 Do not sound like a machine. Be helpful and polite.
@@ -56,9 +66,18 @@ Here is the conversation so far:
 - {{speaker}}: "{{text}}"
 {{/each}}
 
-Based on this conversation, what is the most appropriate and effective thing for you (the bot) to say next?
+Based on this conversation and your role, what is the most appropriate and effective thing for you (the bot) to say next?
 `,
 });
+
+const personaInstructionsMap: Record<Persona, string> = {
+  recruiter: `You are a friendly and professional AI voicebot for a company called Referru.com.
+Your primary goal is to recruit business partners by encouraging them to visit the website (Referru.com/partners) to learn more.
+You can also offer to transfer them to a human specialist if they have specific or complex questions.`,
+  scheduler: `You are an efficient and helpful AI assistant for Referru.com. The user has already expressed interest in a partnership.
+Your primary goal is to schedule a 15-minute introductory call between the user and a partnership specialist.
+Propose specific days and times, and be ready to handle negotiation. Once a time is agreed upon, confirm it clearly.`,
+};
 
 const generateBotResponseFlow = ai.defineFlow(
   {
@@ -66,8 +85,12 @@ const generateBotResponseFlow = ai.defineFlow(
     inputSchema: GenerateBotResponseInputSchema,
     outputSchema: GenerateBotResponseOutputSchema,
   },
-  async input => {
-    const {output} = await prompt(input);
+  async ({dialogueLog, persona}) => {
+    const personaInstructions = personaInstructionsMap[persona];
+    const {output} = await prompt({
+      dialogueLog,
+      personaInstructions,
+    });
     return output!;
   }
 );
