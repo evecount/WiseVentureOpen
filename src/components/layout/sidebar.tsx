@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -20,6 +21,7 @@ import {
   CircleHelp,
   Voicemail,
   BotMessageSquare,
+  CalendarDays,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -27,6 +29,7 @@ const menuItems = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/calls", label: "Calls", icon: Phone },
   { href: "/leads", label: "Leads", icon: Users },
+  { href: "/calendar", label: "Calendar", icon: CalendarDays },
   { href: "/voice-samples", label: "Voice Samples", icon: Voicemail },
   { href: "/scripting", label: "Scripting", icon: BotMessageSquare },
 ];
