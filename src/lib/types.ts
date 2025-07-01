@@ -6,7 +6,11 @@ export type CallOutcome =
   | "no_answer"
   | "busy"
   | "voicemail"
-  | "unknown";
+  | "unknown"
+  | "appointment_booked_bot"
+  | "appointment_booked_human"
+  | "scheduling_link_sent"
+  | "info_requested_website_referred";
 
 export interface DialogueEntry {
   speaker: "bot" | "user";
@@ -26,7 +30,11 @@ export interface Call {
     | "completed"
     | "failed"
     | "founder_transfer_attempted"
-    | "founder_transfer_successful";
+    | "founder_transfer_successful"
+    | "appointment_scheduled"
+    | "scheduling_link_sent"
+    | "transferred_to_human_scheduler"
+    | "website_referred";
   outcome: CallOutcome;
   duration: number; // in seconds
   languageCode: string;
@@ -36,6 +44,8 @@ export interface Call {
   industryCategory: string;
   rejectionReason?: string;
   transferTarget?: string;
+  scheduledDateTime?: string;
+  schedulingLink?: string;
 }
 
 export interface Lead {
@@ -47,12 +57,20 @@ export interface Lead {
     | "called_no_interest"
     | "website_referred"
     | "founder_transferred"
-    | "signed_up";
+    | "signed_up"
+    | "appointment_pending"
+    | "appointment_booked"
+    | "transferred_to_scheduler";
   createdAt: string;
   updatedAt: string;
   lastInteraction: string;
   notes?: string;
   industryCategory: string;
+  nextAppointment?: {
+    dateTime: string;
+    status: string;
+    bookedBy: string;
+  };
 }
 
 // Based on your architecture plan for the 'users/{userId}/voiceSamples' sub-collection

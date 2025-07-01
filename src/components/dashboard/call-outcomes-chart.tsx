@@ -28,6 +28,22 @@ const chartConfig = {
     label: "Website Referral",
     color: "hsl(var(--chart-2))",
   },
+   appointment_booked_bot: {
+    label: "Appt. Booked (Bot)",
+    color: "hsl(var(--chart-1))",
+  },
+  appointment_booked_human: {
+    label: "Appt. Booked (Human)",
+    color: "hsl(var(--chart-2))",
+  },
+  scheduling_link_sent: {
+    label: "Scheduling Link Sent",
+    color: "hsl(var(--chart-4))",
+  },
+  info_requested_website_referred: {
+    label: "Website Referred",
+    color: "hsl(var(--chart-2))",
+  },
   not_interested: {
     label: "Not Interested",
     color: "hsl(var(--chart-3))",

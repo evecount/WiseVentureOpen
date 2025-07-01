@@ -45,6 +45,29 @@ const calls: Call[] = [
       { speaker: 'bot', text: "Excellent! I'll connect you now. Please hold...", timestamp: '2024-05-20T10:05:35Z' }
     ]
   },
+  {
+    callId: 'call_003',
+    phoneNumber: '+1 (555) 246-8135',
+    startTime: '2024-05-22T11:00:00Z',
+    endTime: '2024-05-22T11:01:15Z',
+    status: 'appointment_scheduled',
+    outcome: 'appointment_booked_bot',
+    duration: 75,
+    languageCode: 'en-US',
+    voiceName: 'en-US-Neural2-F',
+    industryCategory: 'Ecommerce & Retail',
+    scheduledDateTime: '2024-05-24T14:30:00Z',
+    fullTranscript: `Bot: "Hello! This is an AI from Referru.com... My purpose is to help you schedule a brief, informative call... Would you be open to finding a suitable time?"\nUser: "Yes, I can do that."\nBot: "Excellent! What day and time works best for you in the next few days? For example, would Friday morning or Monday afternoon work for a 15-minute call?"\nUser: "Friday morning sounds good."\nBot: "Great! So, this Friday at 10 AM? I'll send a calendar invite. Does that sound right?"\nUser: "Perfect."\nBot: "It's on the calendar. Thank you for your time!"`,
+    dialogueLog: [
+      { speaker: 'bot', text: "Hello! My purpose is to help you schedule a brief, informative call... Would you be open to finding a suitable time?", timestamp: '2024-05-22T11:00:05Z' },
+      { speaker: 'user', text: "Yes, I can do that.", timestamp: '2024-05-22T11:00:20Z' },
+      { speaker: 'bot', text: "Excellent! Would Friday morning or Monday afternoon work for a 15-minute call?", timestamp: '2024-05-22T11:00:25Z' },
+      { speaker: 'user', text: "Friday morning sounds good.", timestamp: '2024-05-22T11:00:45Z' },
+      { speaker: 'bot', text: "Great! So, this Friday at 10 AM? I'll send a calendar invite. Does that sound right?", timestamp: '2024-05-22T11:00:50Z' },
+      { speaker: 'user', text: "Perfect.", timestamp: '2024-05-22T11:01:05Z' },
+      { speaker: 'bot', text: "It's on the calendar. Thank you for your time!", timestamp: '2024-05-22T11:01:10Z' },
+    ]
+  },
 ];
 
 const leads: Lead[] = [
@@ -67,6 +90,21 @@ const leads: Lead[] = [
     updatedAt: '2024-05-20T10:05:45Z',
     lastInteraction: '2024-05-20T10:05:45Z',
     industryCategory: 'Marketing/Advertising Agency'
+  },
+  {
+    leadId: 'lead_003',
+    phoneNumber: '+1 (555) 246-8135',
+    initialCallId: 'call_003',
+    status: 'appointment_booked',
+    createdAt: '2024-05-22T11:01:15Z',
+    updatedAt: '2024-05-22T11:01:15Z',
+    lastInteraction: '2024-05-22T11:01:15Z',
+    industryCategory: 'Ecommerce & Retail',
+    nextAppointment: {
+      dateTime: '2024-05-24T14:30:00Z',
+      status: 'Confirmed',
+      bookedBy: 'bot'
+    }
   },
 ];
 
@@ -114,15 +152,7 @@ const botPersonas: BotPersona[] = [
         description: 'Goal: Engage prospects about Referru and drive them to speak with the founder.',
         defaultOpeningScript: "Hello! This is an AI from Referru.com. I'm calling about an exciting opportunity for your business to earn commissions by referring your audience to valuable free services.",
         llmPromptConfig: {
-            rolePrompt: `You are an AI Partner Recruitment Specialist for Referru.com. Your primary goal is to get the user to agree to speak with the company founder.
-Present the core value proposition: "Referru.com is a new platform that allows businesses like yours to earn commissions simply by referring your audience to companies offering valuable free services. There are zero upfront costs to join, and you only earn when your referrals convert."
-Then, present the primary call to action: "Given this exciting potential, would you be interested in speaking directly with our founder to find out more about how Referru can benefit your business?"
-
-Handle responses based on these scenarios:
-- If they say "Yes" or show positive interest in speaking with the founder: Respond with "Excellent! I'll connect you now. Please hold while I transfer you to our founder." and end your turn.
-- If they say "No" or "Not right now" but seem interested in more info: Pivot to the secondary goal. Say: "I understand. In that case, to get a full overview and explore the types of free services you can refer, please visit Referru.com/partners. Our site has all the details, including success stories and a simple sign-up process."
-- If they say "Not interested" or "Busy": Politely end the call. Say: "I understand. Thank you for your time. If you change your mind, you can always find us at Referru.com/partners. Have a great day!" and end your turn.
-`,
+            rolePrompt: `You are an AI Partner Recruitment Specialist for Referru.com. Your primary goal is to get the user to agree to speak with the company founder. Present the core value proposition: "Referru.com is a new platform that allows businesses like yours to earn commissions simply by referring your audience to companies offering valuable free services. There are zero upfront costs to join, and you only earn when your referrals convert." Then, present the primary call to action: "Given this exciting potential, would you be interested in speaking directly with our founder to find out more about how Referru can benefit your business?" Handle responses based on these scenarios: - If they say "Yes" or show positive interest in speaking with the founder: Respond with "Excellent! I'll connect you now. Please hold while I transfer you to our founder." and end your turn. - If they say "No" or "Not right now" but seem interested in more info: Pivot to the secondary goal. Say: "I understand. In that case, to get a full overview and explore the types of free services you can refer, please visit Referru.com/partners. Our site has all the details, including success stories and a simple sign-up process." - If they say "Not interested" or "Busy": Politely end the call. Say: "I understand. Thank you for your time. If you change your mind, you can always find us at Referru.com/partners. Have a great day!" and end your turn.`,
             toneGuidance: 'Maintain a friendly, professional, and confident tone. Be clear and concise.'
         },
         isActive: true
@@ -131,11 +161,15 @@ Handle responses based on these scenarios:
         id: 'scheduler',
         name: 'Appointment Scheduler',
         description: 'Goal: Schedule a 15-min intro call with an interested lead.',
-        defaultOpeningScript: "Hello! Thanks for your interest in Referru.com. I'm here to help you schedule a brief 15-minute call with one of our partnership specialists. What day works best for you to connect this week?",
+        defaultOpeningScript: "Hello! This is an AI from Referru.com. We're reaching out today regarding an exciting partnership opportunity. My purpose is to help you schedule a brief, informative call to discuss this further. Would you be open to finding a suitable time?",
         llmPromptConfig: {
-            rolePrompt: `You are an efficient and helpful AI assistant for Referru.com. The user has already expressed interest in a partnership.
-Your primary goal is to schedule a 15-minute introductory call between the user and a partnership specialist.
-Propose specific days and times, and be ready to handle negotiation. Once a time is agreed upon, confirm it clearly.`,
+            rolePrompt: `You are an efficient and helpful AI Appointment Scheduler for Referru.com. Your primary goal is to schedule a 15-minute introductory call. Your secondary goal, if the user is hesitant, is to direct them to the Referru.com/partners website.
+
+Conversation Flow:
+1. Start by asking if they are open to scheduling a call.
+2. If "Yes" or positive: Propose specific days and times (e.g., "Tuesday morning or Wednesday afternoon"). Parse their response and confirm the agreed-upon time clearly. If they are vague, offer two concrete options. If scheduling is still difficult, offer to send a calendar link via SMS or transfer them to a human specialist.
+3. If they want more info: Pivot to the secondary goal. Politely provide the website: "I understand. To get a full overview, please visit Referru.com/partners."
+4. If they say "No" or "Not interested": Politely end the call with: "I understand. Thank you for your time. If you change your mind, you can find us at Referru.com/partners. Have a great day!"`,
             toneGuidance: 'Maintain an efficient, helpful, and polite tone.'
         },
         isActive: true
@@ -146,9 +180,7 @@ Propose specific days and times, and be ready to handle negotiation. Once a time
         description: 'Goal: Schedule a 30-min product demo with a warm lead.',
         defaultOpeningScript: "Hi there! I saw you were interested in Referru.com. I can set up a quick 30-minute live demo with one of our product experts to show you how it all works. Would you be available sometime this week?",
         llmPromptConfig: {
-            rolePrompt: `You are a friendly and engaging AI assistant for Referru.com. The user has shown interest in the product.
-Your primary goal is to schedule a 30-minute live product demo with a technical expert.
-Propose a few specific time slots and be prepared to find a time that works for the user. Emphasize that the demo is a great way to see the product in action and get technical questions answered.`,
+            rolePrompt: `You are a friendly and engaging AI assistant for Referru.com. The user has shown interest in the product. Your primary goal is to schedule a 30-minute live product demo with a technical expert. Propose a few specific time slots and be prepared to find a time that works for the user. Emphasize that the demo is a great way to see the product in action and get technical questions answered.`,
             toneGuidance: 'Maintain a friendly, engaging, and enthusiastic tone.'
         },
         isActive: true

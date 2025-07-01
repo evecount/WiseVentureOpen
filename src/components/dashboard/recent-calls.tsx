@@ -1,3 +1,4 @@
+
 import {
   Table,
   TableBody,
@@ -20,6 +21,10 @@ interface RecentCallsProps {
 const outcomeVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
     founder_transfer_accepted: "default",
     founder_transfer_declined_website_accepted: "default",
+    appointment_booked_bot: "default",
+    appointment_booked_human: "default",
+    scheduling_link_sent: "outline",
+    info_requested_website_referred: "outline",
     not_interested: "destructive",
     voicemail: "outline",
     no_answer: "secondary",
