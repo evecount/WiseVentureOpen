@@ -107,6 +107,7 @@ export interface Lead {
     bookedBy: string;
     demoLink: string;
   };
+  crmSynced?: boolean;
 }
 
 // Based on your architecture plan for the 'users/{userId}/voiceSamples' sub-collection
