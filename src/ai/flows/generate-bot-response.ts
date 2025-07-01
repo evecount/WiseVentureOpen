@@ -10,6 +10,7 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
+import { getAvailableTimes } from '../tools/calendar-tools';
 
 const DialogueEntrySchema = z.object({
   speaker: z.enum(['bot', 'user']),
@@ -52,6 +53,7 @@ const prompt = ai.definePrompt({
   name: 'generateBotResponsePrompt',
   input: {schema: GenerateBotResponseInputSchema},
   output: {schema: GenerateBotResponseOutputSchema},
+  tools: [getAvailableTimes],
   prompt: `You are an AI voice assistant. Your responses must be concise and natural, as if you were speaking on the phone.
 
 Your role is defined by these instructions:
