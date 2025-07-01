@@ -79,7 +79,7 @@ export default async function Dashboard() {
         </Card>
       </div>
 
-      <AnalyticsSummary outcomes={outcomes} />
+      <AnalyticsSummary calls={calls} />
     </div>
   );
 }

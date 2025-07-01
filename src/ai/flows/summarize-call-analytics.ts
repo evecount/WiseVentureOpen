@@ -11,16 +11,25 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const SummarizeCallAnalyticsInputSchema = z.object({
-  callOutcomes: z
-    .array(z.string())
-    .describe('A list of call outcomes to summarize.'),
+  callData: z
+    .array(
+      z.object({
+        outcome: z.string(),
+        transcript: z.string(),
+      })
+    )
+    .describe('A list of call data objects to summarize.'),
 });
-export type SummarizeCallAnalyticsInput = z.infer<typeof SummarizeCallAnalyticsInputSchema>;
+export type SummarizeCallAnalyticsInput = z.infer<
+  typeof SummarizeCallAnalyticsInputSchema
+>;
 
 const SummarizeCallAnalyticsOutputSchema = z.object({
   summary: z.string().describe('A summary of the call analytics.'),
 });
-export type SummarizeCallAnalyticsOutput = z.infer<typeof SummarizeCallAnalyticsOutputSchema>;
+export type SummarizeCallAnalyticsOutput = z.infer<
+  typeof SummarizeCallAnalyticsOutputSchema
+>;
 
 export async function summarizeCallAnalytics(
   input: SummarizeCallAnalyticsInput
@@ -32,11 +41,16 @@ const prompt = ai.definePrompt({
   name: 'summarizeCallAnalyticsPrompt',
   input: {schema: SummarizeCallAnalyticsInputSchema},
   output: {schema: SummarizeCallAnalyticsOutputSchema},
-  prompt: `You are an expert in call analytics and will be provided a list of call outcomes.
+  prompt: `You are an expert in call analytics and will be provided a list of recent calls, including their outcomes and transcript snippets.
 
-  Your job is to summarize the call outcomes and identify the most common outcomes, such as website referrals, escalations, or rejections, so that the voice bot's script and strategy can be improved.
+  Your job is to synthesize this information to provide a high-level summary. Identify emerging trends, common customer questions or objections, and reasons for successful or unsuccessful outcomes. The goal is to provide actionable insights to improve the voice bot's script and strategy.
 
-  Here are the call outcomes: {{{callOutcomes}}}
+  Here is the recent call data:
+  {{#each callData}}
+  - Call Outcome: {{outcome}}
+    Transcript Snippet: "{{transcript}}"
+  ---
+  {{/each}}
   `,
 });
 

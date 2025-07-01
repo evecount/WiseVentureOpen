@@ -7,20 +7,26 @@ import {
 } from "@/components/ui/card";
 import { summarizeCallAnalytics } from "@/ai/flows/summarize-call-analytics";
 import { FileText, TriangleAlert } from "lucide-react";
-import type { CallOutcome } from "@/lib/types";
+import type { Call } from "@/lib/types";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 interface AnalyticsSummaryProps {
-  outcomes: CallOutcome[];
+  calls: Pick<Call, 'outcome' | 'fullTranscript'>[];
 }
 
-export async function AnalyticsSummary({ outcomes }: AnalyticsSummaryProps) {
+export async function AnalyticsSummary({ calls }: AnalyticsSummaryProps) {
   let summary: string | null = null;
   let error: string | null = null;
 
   try {
+    const callData = calls.map(call => ({
+        outcome: call.outcome,
+        // Send a snippet to keep the prompt concise
+        transcript: call.fullTranscript.substring(0, 500) 
+    }))
+
     const result = await summarizeCallAnalytics({
-      callOutcomes: outcomes,
+      callData,
     });
     summary = result.summary;
   } catch (e: any) {
