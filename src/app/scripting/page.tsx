@@ -24,6 +24,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { getBotPersonas, getCurrentUser } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
+import { Badge } from '@/components/ui/badge';
 
 type SimulatorDialogueEntry = Omit<DialogueEntry, 'timestamp'> & {
     audioSrc?: string;
@@ -182,6 +183,15 @@ export default function ScriptingPage() {
       setIsLoading(false);
     }
   };
+  
+  const voiceCloningStatusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
+    TRAINED: "default",
+    TRAINING_FAILED: "destructive",
+    NOT_STARTED: "secondary",
+    RECORDING_IN_PROGRESS: "secondary",
+    UPLOAD_PENDING: "secondary",
+    TRAINING_IN_PROGRESS: "secondary",
+  };
 
   if (!currentUser || personas.length === 0 || !selectedPersona) {
       return (
@@ -308,7 +318,7 @@ export default function ScriptingPage() {
                     Custom Voice Configuration
                 </CardTitle>
                 <CardDescription>
-                    These parameters are fetched from your user profile. In production, a trained custom voice model would be used. For this prototype, the selected pre-built accent is used instead.
+                    These fields show how user-specific voice data would be managed. While custom voice cloning is a future goal (pending platform approval), the simulator currently uses the high-quality, pre-built accent selected in your profile.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -326,12 +336,12 @@ export default function ScriptingPage() {
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="voice-status">Cloning Status</Label>
-                    <Input id="voice-status" disabled value={currentUser.voiceCloningStatus} />
+                     <Badge variant={voiceCloningStatusVariantMap[currentUser.voiceCloningStatus] || "secondary"} className="capitalize">
+                        {currentUser.voiceCloningStatus.replace(/_/g, " ")}
+                    </Badge>
                 </div>
             </CardContent>
         </Card>
     </div>
   );
 }
-
-    
