@@ -1,3 +1,4 @@
+
 export type CallOutcome =
   | "website_referral"
   | "human_transfer"
@@ -49,11 +50,37 @@ export interface Lead {
   notes?: string;
 }
 
+// Based on your architecture plan for the 'users/{userId}/voiceSamples' sub-collection
 export interface VoiceSample {
-  id: string;
-  fileName: string;
-  uploadDate: string;
-  duration: number; // in seconds
-  status: 'processing' | 'ready' | 'error';
-  audioUrl: string;
+  id: string; // The sample document ID
+  storagePath: string;
+  durationSeconds: number;
+  uploadTimestamp: string;
+  status: "UPLOADED" | "VALIDATED" | "TRANSCRIBED" | "ERROR" | "PROCESSING"; // Added processing for UI
+  transcription?: string;
+  fileName: string; // Added for display purposes
+}
+
+// Based on your architecture plan for the 'botPersonas' collection
+export interface BotPersona {
+    id: string; // The persona document ID (e.g., "default-professional")
+    name: string;
+    description: string;
+    defaultOpeningScript: string;
+    llmPromptConfig: {
+        rolePrompt: string;
+        toneGuidance: string;
+    };
+    isActive: boolean;
+}
+
+// Based on your architecture plan for the 'users' collection
+export interface UserProfile {
+    uid: string;
+    email: string;
+    displayName: string;
+    voiceCloningStatus: "NOT_STARTED" | "RECORDING_IN_PROGRESS" | "UPLOAD_PENDING" | "TRAINING_IN_PROGRESS" | "TRAINED" | "TRAINING_FAILED";
+    clonedVoiceModelId: string | null;
+    selectedPersonaId: string;
+    preferredVoiceAccent: string; // e.g., "Algenib"
 }

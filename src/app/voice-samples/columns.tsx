@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
@@ -15,9 +16,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
-    ready: "default",
-    processing: "secondary",
-    error: "destructive",
+    VALIDATED: "default",
+    PROCESSING: "secondary",
+    ERROR: "destructive",
+    UPLOADED: "outline",
 };
 
 export const columns: ColumnDef<VoiceSample>[] = [
@@ -38,7 +40,7 @@ export const columns: ColumnDef<VoiceSample>[] = [
     }
   },
   {
-    accessorKey: "duration",
+    accessorKey: "durationSeconds",
     header: ({ column }) => {
       return (
         <div className="text-right">
@@ -53,12 +55,12 @@ export const columns: ColumnDef<VoiceSample>[] = [
       );
     },
     cell: ({ row }) => {
-        const duration = parseFloat(row.getValue("duration"))
+        const duration = parseFloat(row.getValue("durationSeconds"))
         return <div className="text-right font-medium">{duration}s</div>
     }
   },
   {
-    accessorKey: "uploadDate",
+    accessorKey: "uploadTimestamp",
     header: ({ column }) => {
         return (
             <div className="text-right">
@@ -75,7 +77,7 @@ export const columns: ColumnDef<VoiceSample>[] = [
     cell: ({ row }) => {
       return (
         <div className="text-right">
-          {formatDistanceToNow(new Date(row.getValue("uploadDate")), { addSuffix: true })}
+          {formatDistanceToNow(new Date(row.getValue("uploadTimestamp")), { addSuffix: true })}
         </div>
       );
     },
@@ -95,7 +97,7 @@ export const columns: ColumnDef<VoiceSample>[] = [
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
                 <DropdownMenuLabel>Actions</DropdownMenuLabel>
-                <DropdownMenuItem disabled={sample.status !== 'ready'}>
+                <DropdownMenuItem disabled={sample.status !== 'VALIDATED'}>
                     <PlayCircle className="mr-2 h-4 w-4" />
                     Play Sample
                 </DropdownMenuItem>
