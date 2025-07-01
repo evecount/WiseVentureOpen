@@ -9,22 +9,31 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { addDays, setHours, setMinutes, setSeconds, formatISO, addMinutes } from 'date-fns';
+import { addDays, setHours, setMinutes, setSeconds, formatISO, addMinutes, isWeekend } from 'date-fns';
 import { Resend } from 'resend';
 
 // This is a mock function. In a real application, this would
 // call the Google Calendar API to get actual available slots.
 const getMockAvailableTimes = (): string[] => {
-    const today = new Date();
     const availableSlots: string[] = [];
-    
-    // Generate a few slots for the next 7 days
-    for (let i = 1; i < 7; i++) {
-        const day = addDays(today, i);
+    let currentDate = new Date();
+    let daysChecked = 0;
+
+    // Generate slots for the next 7 business days
+    while (daysChecked < 7) {
+        currentDate = addDays(currentDate, 1);
+        
+        // Skip weekends
+        if (isWeekend(currentDate)) {
+            continue;
+        }
+
         // Morning slot
-        availableSlots.push(formatISO(setSeconds(setMinutes(setHours(day, 10), 30), 0)));
+        availableSlots.push(formatISO(setSeconds(setMinutes(setHours(currentDate, 10), 30), 0)));
         // Afternoon slot
-        availableSlots.push(formatISO(setSeconds(setMinutes(setHours(day, 14), 0), 0)));
+        availableSlots.push(formatISO(setSeconds(setMinutes(setHours(currentDate, 14), 0), 0)));
+        
+        daysChecked++;
     }
 
     return availableSlots;
@@ -111,7 +120,7 @@ export const bookAppointment = ai.defineTool(
                 html: `
                     <p>Hi there,</p>
                     <p>Your appointment "${input.title}" has been scheduled!</p>
-                    <p><strong>Time:</strong> ${startDate.toLocaleString()}</p>
+                    <p><strong>Time:</strong> ${startDate.toLocaleString('en-US', { timeZone: 'Asia/Singapore', dateStyle: 'full', timeStyle: 'short' })} (SGT)</p>
                     ${input.location ? `<p><strong>Location:</strong> ${input.location}</p>` : ''}
                     <p>Click the link below to easily add this event to your Google Calendar:</p>
                     <p><a href="${calendarLink}" target="_blank">Add to Google Calendar</a></p>
