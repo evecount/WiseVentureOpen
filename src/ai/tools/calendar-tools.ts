@@ -9,7 +9,7 @@
 
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
-import { addDays, setHours, setMinutes, setSeconds, formatISO } from 'date-fns';
+import { addDays, setHours, setMinutes, setSeconds, formatISO, addMinutes } from 'date-fns';
 
 // This is a mock function. In a real application, this would
 // call the Google Calendar API to get actual available slots.
@@ -43,28 +43,66 @@ export const getAvailableTimes = ai.defineTool(
     }
 );
 
+// Helper function to format dates for Google Calendar URL
+// e.g., '2024-07-01T10:00:00.000Z' -> '20240701T100000Z'
+function formatGoogleCalendarDate(date: Date): string {
+    return date.toISOString().replace(/-|:|\.\d{3}/g, '');
+}
+
 export const bookAppointment = ai.defineTool(
     {
         name: 'bookAppointment',
-        description: 'Books a confirmed appointment time on the calendar for a user.',
+        description: 'Generates a Google Calendar "Add to Calendar" link for a confirmed appointment. This link can then be sent to the user (e.g., via SMS). It does not directly book on a calendar, but creates a pre-filled event for the user to add themselves.',
         inputSchema: z.object({
-            dateTime: z.string().describe('The appointment time in ISO 8601 format.'),
-            userName: z.string().describe("The user's name for the calendar invite."),
-            userEmail: z.string().email().describe("The user's email for the calendar invite."),
-            title: z.string().describe("The title of the calendar event (e.g., 'Sales Demo')."),
+            dateTime: z.string().describe('The appointment start time in ISO 8601 format.'),
+            title: z.string().describe("The title of the calendar event (e.g., 'Demo: Converso AI')."),
+            description: z.string().optional().describe("A brief description for the calendar event."),
+            location: z.string().optional().describe("The location for the event, can be a physical address or a virtual meeting link.")
         }),
         outputSchema: z.object({
-            success: z.boolean().describe('Whether the appointment was successfully booked.'),
-            eventId: z.string().describe('The ID of the created calendar event.'),
+            success: z.boolean().describe('Whether the link was successfully generated.'),
+            calendarLink: z.string().url().describe('The generated Google Calendar link.'),
         }),
     },
     async (input) => {
-        // This is a mock implementation. In a real application, this would use the
-        // Google Calendar API with a service account to create the event.
-        console.log('Booking appointment with input:', input);
-        return {
-            success: true,
-            eventId: `evt_mock_${new Date().getTime()}`,
-        };
+        try {
+            const startDate = new Date(input.dateTime);
+            // Assume a 30-minute meeting
+            const endDate = addMinutes(startDate, 30); 
+
+            const startTimeFormatted = formatGoogleCalendarDate(startDate);
+            const endTimeFormatted = formatGoogleCalendarDate(endDate);
+
+            const params = new URLSearchParams({
+                action: 'TEMPLATE',
+                text: input.title,
+                dates: `${startTimeFormatted}/${endTimeFormatted}`,
+                sf: 'true',
+                output: 'xml'
+            });
+
+            if (input.description) {
+                params.append('details', input.description);
+            }
+            if (input.location) {
+                params.append('location', input.location);
+            }
+            
+            const calendarLink = `https://calendar.google.com/calendar/render?${params.toString()}`;
+
+            console.log('Generated calendar link:', calendarLink);
+            
+            return {
+                success: true,
+                calendarLink: calendarLink,
+            };
+        } catch (error) {
+            console.error("Error generating calendar link:", error);
+            // In a real app, you might want more robust error handling
+            return {
+                success: false,
+                calendarLink: '',
+            };
+        }
     }
 );
