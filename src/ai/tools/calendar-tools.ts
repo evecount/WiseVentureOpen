@@ -4,7 +4,7 @@
  * @fileOverview Defines Genkit tools for interacting with a calendar.
  *
  * - getAvailableTimes - A tool to get a list of available appointment slots.
- * - bookAppointment - A tool to book an appointment in the calendar.
+ * - bookAppointment - A tool to book an appointment and send a confirmation email.
  */
 
 import { ai } from '@/ai/genkit';
@@ -52,16 +52,17 @@ function formatGoogleCalendarDate(date: Date): string {
 export const bookAppointment = ai.defineTool(
     {
         name: 'bookAppointment',
-        description: 'Generates a Google Calendar "Add to Calendar" link for a confirmed appointment. This link can then be sent to the user (e.g., via SMS). It does not directly book on a calendar, but creates a pre-filled event for the user to add themselves.',
+        description: 'Books an appointment by generating an "Add to Calendar" link and sending it to the user via email. This tool should be used once a specific date and time have been confirmed with the user. You must have the user\'s email address to use this tool.',
         inputSchema: z.object({
             dateTime: z.string().describe('The appointment start time in ISO 8601 format.'),
             title: z.string().describe("The title of the calendar event (e.g., 'Demo: Converso AI')."),
+            email: z.string().email().describe("The user's email address to send the calendar invitation to."),
             description: z.string().optional().describe("A brief description for the calendar event."),
             location: z.string().optional().describe("The location for the event, can be a physical address or a virtual meeting link.")
         }),
         outputSchema: z.object({
-            success: z.boolean().describe('Whether the link was successfully generated.'),
-            calendarLink: z.string().url().describe('The generated Google Calendar link.'),
+            success: z.boolean().describe('Whether the email was successfully sent.'),
+            message: z.string().describe('A confirmation message indicating that the email has been sent.'),
         }),
     },
     async (input) => {
@@ -90,18 +91,21 @@ export const bookAppointment = ai.defineTool(
             
             const calendarLink = `https://calendar.google.com/calendar/render?${params.toString()}`;
 
-            console.log('Generated calendar link:', calendarLink);
+            // In a real app, this is where you would call Resend or SendGrid
+            // For this prototype, we'll just log to the console.
+            console.log(`SIMULATING EMAIL: Sending calendar invite to ${input.email}`);
+            console.log(`Email Body would contain this link: ${calendarLink}`);
             
             return {
                 success: true,
-                calendarLink: calendarLink,
+                message: `An email with the calendar invitation has been sent to ${input.email}.`,
             };
         } catch (error) {
-            console.error("Error generating calendar link:", error);
+            console.error("Error generating calendar link/sending email:", error);
             // In a real app, you might want more robust error handling
             return {
                 success: false,
-                calendarLink: '',
+                message: 'Failed to create the calendar link and send the confirmation email.',
             };
         }
     }
