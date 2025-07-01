@@ -51,7 +51,7 @@ export const bookAppointment = ai.defineTool(
             dateTime: z.string().describe('The appointment time in ISO 8601 format.'),
             userName: z.string().describe("The user's name for the calendar invite."),
             userEmail: z.string().email().describe("The user's email for the calendar invite."),
-            title: z.string().describe("The title of the calendar event (e.g., 'Referru Demo')."),
+            title: z.string().describe("The title of the calendar event (e.g., 'Sales Demo')."),
         }),
         outputSchema: z.object({
             success: z.boolean().describe('Whether the appointment was successfully booked.'),

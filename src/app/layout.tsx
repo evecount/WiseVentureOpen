@@ -6,8 +6,8 @@ import { SidebarProvider } from "@/components/ui/sidebar";
 import { AppHeader } from "@/components/layout/header";
 
 export const metadata: Metadata = {
-  title: "Referru Outreach AI",
-  description: "Dashboard for Referru Partner Recruitment Voicebot",
+  title: "Converso",
+  description: "The AI Outreach Platform",
 };
 
 export default function RootLayout({

@@ -333,7 +333,7 @@ const botPersonas: BotPersona[] = [
 
 const currentUser: UserProfile = {
     uid: 'user-Abc123',
-    email: 'admin@referru.com',
+    email: 'admin@converso.ai',
     displayName: 'Admin User',
     voiceCloningStatus: 'NOT_STARTED',
     clonedVoiceModelId: null,

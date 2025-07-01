@@ -41,9 +41,9 @@ export function AppSidebar() {
           <AppLogo className="w-8 h-8 text-primary" />
           <div className="flex flex-col">
             <h2 className="text-lg font-semibold tracking-tight">
-              Referru Outreach
+              Converso
             </h2>
-            <p className="text-xs text-muted-foreground">AI Voicebot Platform</p>
+            <p className="text-xs text-muted-foreground">AI Outreach Platform</p>
           </div>
         </div>
       </SidebarHeader>
@@ -94,7 +94,7 @@ export function AppSidebar() {
                 </Avatar>
                 <div className="flex flex-col">
                     <span className="text-sm font-medium">Admin User</span>
-                    <span className="text-xs text-muted-foreground">admin@referru.com</span>
+                    <span className="text-xs text-muted-foreground">admin@converso.ai</span>
                 </div>
             </div>
         </div>

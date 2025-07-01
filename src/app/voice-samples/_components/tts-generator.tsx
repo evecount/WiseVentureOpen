@@ -67,7 +67,7 @@ export function TtsGenerator() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      text: "Hello! This is an AI-generated voice from Referru. I can be used to create natural-sounding outreach calls for a global audience.",
+      text: "Hello! This is an AI-generated voice from Converso. I can be used to create natural-sounding outreach calls for your campaign.",
       voice: "Algenib",
     },
   });
