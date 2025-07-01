@@ -20,7 +20,7 @@ const getMockAvailableTimes = (): string[] => {
     let daysChecked = 0;
 
     // Generate slots for the next 7 business days
-    while (daysChecked < 7) {
+    while (availableSlots.length < 5 && daysChecked < 7) {
         currentDate = addDays(currentDate, 1);
         
         // Skip weekends
@@ -130,13 +130,14 @@ export const bookAppointment = ai.defineTool(
             });
 
             if (error) {
-                console.error('Error sending email from Resend:', error);
+                console.error('Error sending email from Resend. Full error response:', JSON.stringify(error, null, 2));
                 return {
                     success: false,
-                    message: `Failed to send email to ${input.email}.`,
+                    message: `Failed to send email to ${input.email}. The tool reported the following error: ${error.message}`,
                 };
             }
             
+            console.log(`Email sent successfully to ${input.email}. Resend ID: ${data?.id}`);
             return {
                 success: true,
                 message: `An email with the calendar invitation has been sent to ${input.email}.`,
