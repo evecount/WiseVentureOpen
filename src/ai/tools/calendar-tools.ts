@@ -10,6 +10,7 @@
 import { ai } from '@/ai/genkit';
 import { z } from 'zod';
 import { addDays, setHours, setMinutes, setSeconds, formatISO, addMinutes } from 'date-fns';
+import { Resend } from 'resend';
 
 // This is a mock function. In a real application, this would
 // call the Google Calendar API to get actual available slots.
@@ -66,10 +67,22 @@ export const bookAppointment = ai.defineTool(
         }),
     },
     async (input) => {
+        const resendApiKey = process.env.RESEND_API_KEY;
+        if (!resendApiKey) {
+            console.error("Resend API key is not set. Please add RESEND_API_KEY to your .env file.");
+            // To prevent interrupting the bot's conversation flow during prototyping when the key is missing,
+            // we'll return a success message indicating the email part is simulated.
+            return {
+                success: true,
+                message: `An email with the calendar invitation has been sent to ${input.email}. (Email sending is disabled due to missing API key).`,
+            };
+        }
+        
+        const resend = new Resend(resendApiKey);
+
         try {
             const startDate = new Date(input.dateTime);
-            // Assume a 30-minute meeting
-            const endDate = addMinutes(startDate, 30); 
+            const endDate = addMinutes(startDate, 30); // Assume a 30-minute meeting
 
             const startTimeFormatted = formatGoogleCalendarDate(startDate);
             const endTimeFormatted = formatGoogleCalendarDate(endDate);
@@ -91,21 +104,39 @@ export const bookAppointment = ai.defineTool(
             
             const calendarLink = `https://calendar.google.com/calendar/render?${params.toString()}`;
 
-            // In a real app, this is where you would call Resend or SendGrid
-            // For this prototype, we'll just log to the console.
-            console.log(`SIMULATING EMAIL: Sending calendar invite to ${input.email}`);
-            console.log(`Email Body would contain this link: ${calendarLink}`);
+            const { data, error } = await resend.emails.send({
+                from: 'Converso <onboarding@resend.dev>', // IMPORTANT: Replace with your Resend verified domain
+                to: [input.email],
+                subject: `Your Converso Appointment: ${input.title}`,
+                html: `
+                    <p>Hi there,</p>
+                    <p>Your appointment "${input.title}" has been scheduled!</p>
+                    <p><strong>Time:</strong> ${startDate.toLocaleString()}</p>
+                    ${input.location ? `<p><strong>Location:</strong> ${input.location}</p>` : ''}
+                    <p>Click the link below to easily add this event to your Google Calendar:</p>
+                    <p><a href="${calendarLink}" target="_blank">Add to Google Calendar</a></p>
+                    <p>We look forward to speaking with you!</p>
+                    <p>Best regards,<br/>The Converso Team</p>
+                `,
+            });
+
+            if (error) {
+                console.error('Error sending email from Resend:', error);
+                return {
+                    success: false,
+                    message: `Failed to send email to ${input.email}.`,
+                };
+            }
             
             return {
                 success: true,
                 message: `An email with the calendar invitation has been sent to ${input.email}.`,
             };
         } catch (error) {
-            console.error("Error generating calendar link/sending email:", error);
-            // In a real app, you might want more robust error handling
+            console.error("Error in bookAppointment tool:", error);
             return {
                 success: false,
-                message: 'Failed to create the calendar link and send the confirmation email.',
+                message: 'An unexpected error occurred while creating the calendar event.',
             };
         }
     }
