@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { getCallTranscriptSummary, type GetCallTranscriptSummaryOutput } from "@/ai/flows/get-call-transcript-summary";
 import { cn } from "@/lib/utils";
-import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert, Briefcase, Target, Ban, CalendarClock, Link2, Contact, Mail, PhoneForwarded } from "lucide-react";
+import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert, Briefcase, Target, Ban, CalendarClock, Link2, Contact, Mail, PhoneForwarded, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import type { DialogueEntry } from "@/lib/types";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -58,6 +58,9 @@ export default async function CallDetailPage({
     gatekeeper_info_sent: "outline",
     gatekeeper_no_info_obtained: "secondary",
     gatekeeper_rejected_call: "destructive",
+    inbound_info_provided: "default",
+    inbound_call_transferred: "default",
+    inbound_demo_scheduled: "default",
   };
 
   const DetailItem = ({ icon, label, value }: { icon: React.ReactNode, label: string, value: React.ReactNode }) => (
@@ -155,6 +158,11 @@ export default async function CallDetailPage({
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            <DetailItem 
+                icon={call.direction === 'inbound' ? <ArrowDownToLine className="h-4 w-4 text-emerald-500" /> : <ArrowUpFromLine className="h-4 w-4 text-blue-500" />} 
+                label="Direction" 
+                value={<span className="capitalize">{call.direction}</span>} 
+            />
             <DetailItem icon={<Phone className="h-4 w-4" />} label="Phone Number" value={call.phoneNumber} />
             <DetailItem icon={<Briefcase className="h-4 w-4" />} label="Industry" value={call.industryCategory} />
             <DetailItem icon={<Clock className="h-4 w-4" />} label="Start Time" value={format(new Date(call.startTime), "PPp")} />

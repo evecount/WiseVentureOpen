@@ -1,4 +1,5 @@
 
+
 export type CallOutcome =
   | "founder_transfer_accepted"
   | "founder_transfer_declined_website_accepted"
@@ -17,7 +18,10 @@ export type CallOutcome =
   | "gatekeeper_contact_obtained"
   | "gatekeeper_info_sent"
   | "gatekeeper_no_info_obtained"
-  | "gatekeeper_rejected_call";
+  | "gatekeeper_rejected_call"
+  | "inbound_info_provided"
+  | "inbound_call_transferred"
+  | "inbound_demo_scheduled";
 
 export interface DialogueEntry {
   speaker: "bot" | "user";
@@ -30,6 +34,7 @@ export interface Call {
   phoneNumber: string;
   startTime: string;
   endTime: string;
+  direction: 'inbound' | 'outbound';
   status:
     | "initiated"
     | "ringing"
@@ -44,7 +49,8 @@ export interface Call {
     | "website_referred"
     | "demo_scheduled"
     | "demo_link_sent"
-    | "transferred_to_human_demo_scheduler";
+    | "transferred_to_human_demo_scheduler"
+    | "inbound_call_received";
   outcome: CallOutcome;
   duration: number; // in seconds
   languageCode: string;
@@ -80,7 +86,8 @@ export interface Lead {
     | "demo_booked"
     | "gatekeeper_pending_followup"
     | "contact_identified_for_direct_call"
-    | "info_sent_to_gatekeeper_for_followup";
+    | "info_sent_to_gatekeeper_for_followup"
+    | "inbound_inquiry";
   createdAt: string;
   updatedAt: string;
   lastInteraction: string;

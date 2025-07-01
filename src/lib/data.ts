@@ -1,4 +1,5 @@
 
+
 import type { Call, Lead, VoiceSample, BotPersona, UserProfile } from './types';
 
 // --- MOCK DATABASE DATA ---
@@ -9,6 +10,7 @@ const calls: Call[] = [
     phoneNumber: '+1 (555) 123-4567',
     startTime: '2024-05-20T10:00:00Z',
     endTime: '2024-05-20T10:01:30Z',
+    direction: 'outbound',
     status: 'completed',
     outcome: 'founder_transfer_declined_website_accepted',
     duration: 90,
@@ -29,6 +31,7 @@ const calls: Call[] = [
     phoneNumber: '+1 (555) 987-6543',
     startTime: '2024-05-20T10:05:00Z',
     endTime: '2024-05-20T10:05:45Z',
+    direction: 'outbound',
     status: 'founder_transfer_successful',
     outcome: 'founder_transfer_accepted',
     duration: 45,
@@ -50,6 +53,7 @@ const calls: Call[] = [
     phoneNumber: '+1 (555) 246-8135',
     startTime: '2024-05-22T11:00:00Z',
     endTime: '2024-05-22T11:01:15Z',
+    direction: 'outbound',
     status: 'appointment_scheduled',
     outcome: 'appointment_booked_bot',
     duration: 75,
@@ -73,6 +77,7 @@ const calls: Call[] = [
     phoneNumber: '+1 (555) 555-0004',
     startTime: '2024-05-23T14:00:00Z',
     endTime: '2024-05-23T14:01:30Z',
+    direction: 'outbound',
     status: 'demo_scheduled',
     outcome: 'demo_booked_bot',
     duration: 90,
@@ -97,6 +102,7 @@ const calls: Call[] = [
     phoneNumber: '+1 (555) 333-1111',
     startTime: '2024-05-24T09:30:00Z',
     endTime: '2024-05-24T09:31:00Z',
+    direction: 'outbound',
     status: 'completed',
     outcome: 'gatekeeper_contact_obtained',
     duration: 60,
@@ -114,6 +120,29 @@ const calls: Call[] = [
         { speaker: 'bot', text: "Thank you! Could I get her email address?", timestamp: '2024-05-24T09:30:40Z' },
         { speaker: 'user', text: "It's e.reed@healthcare.com.", timestamp: '2024-05-24T09:30:50Z' },
         { speaker: 'bot', text: "Perfect, thank you for your help. Have a great day!", timestamp: '2024-05-24T09:30:55Z' },
+    ]
+  },
+  {
+    callId: 'call_006',
+    phoneNumber: '+1 (555) 789-0123',
+    startTime: '2024-05-25T16:00:00Z',
+    endTime: '2024-05-25T16:01:15Z',
+    direction: 'inbound',
+    status: 'completed',
+    outcome: 'inbound_info_provided',
+    duration: 75,
+    languageCode: 'en-US',
+    voiceName: 'en-US-Neural2-A',
+    industryCategory: 'Technology',
+    fullTranscript: `Bot: "Hello, you've reached Referru's automated assistant. How can I help you today?"\nUser: "Hi, I saw your website and I had a question about how the commission structure works."\nBot: "I can certainly help with that. Partners earn a commission when a user they refer signs up for a free service and becomes a qualified customer for one of our client companies. The exact commission rates vary by the company and service. All details can be found on our partners page at Referru.com/partners. Does that help answer your question?"\nUser: "Yes, it does. Thank you."\nBot: "You're welcome! Is there anything else I can assist you with?"\nUser: "No, that's all for now."\nBot: "Thank you for calling Referru. Have a great day!"`,
+    dialogueLog: [
+        { speaker: 'bot', text: "Hello, you've reached Referru's automated assistant. How can I help you today?", timestamp: '2024-05-25T16:00:05Z' },
+        { speaker: 'user', text: "Hi, I saw your website and I had a question about how the commission structure works.", timestamp: '2024-05-25T16:00:20Z' },
+        { speaker: 'bot', text: "I can certainly help with that. Partners earn a commission... Does that help answer your question?", timestamp: '2024-05-25T16:00:25Z' },
+        { speaker: 'user', text: "Yes, it does. Thank you.", timestamp: '2024-05-25T16:00:55Z' },
+        { speaker: 'bot', text: "You're welcome! Is there anything else I can assist you with?", timestamp: '2024-05-25T16:01:00Z' },
+        { speaker: 'user', text: "No, that's all for now.", timestamp: '2024-05-25T16:01:05Z' },
+        { speaker: 'bot', text: "Thank you for calling Referru. Have a great day!", timestamp: '2024-05-25T16:01:10Z' },
     ]
   },
 ];
@@ -182,6 +211,17 @@ const leads: Lead[] = [
     contactName: 'Dr. Evelyn Reed',
     contactEmail: 'e.reed@healthcare.com',
   },
+  {
+    leadId: 'lead_006',
+    phoneNumber: '+1 (555) 789-0123',
+    initialCallId: 'call_006',
+    status: 'inbound_inquiry',
+    createdAt: '2024-05-25T16:01:15Z',
+    updatedAt: '2024-05-25T16:01:15Z',
+    lastInteraction: '2024-05-25T16:01:15Z',
+    industryCategory: 'Technology',
+    notes: 'Called in to ask about commission structure.'
+  },
 ];
 
 const voiceSamples: VoiceSample[] = [
@@ -234,7 +274,7 @@ const botPersonas: BotPersona[] = [
         isActive: true
     },
     {
-        id: 'scheduler',
+        id: 'appointment_scheduler',
         name: 'Appointment Scheduler',
         description: 'Goal: Schedule a 15-min intro call with an interested lead.',
         defaultOpeningScript: "Hello! This is an AI from Referru.com. We're reaching out today regarding an exciting partnership opportunity. My purpose is to help you schedule a brief, informative call to discuss this further. Would you be open to finding a suitable time?",
@@ -271,6 +311,23 @@ Your Script & Logic:
 5. If they refuse to give contact info: Pivot to sending information. "No problem. Would it be possible for me to send some brief information to a general email address, that you could then forward to the relevant person?"
 6. If they reject the call: "I understand completely. Thank you for your time. Have a great day." and end the conversation.`,
             toneGuidance: 'Maintain a polite, professional, and respectful tone. Do not be pushy or overly sales-focused. Your goal is to gather information and be helpful.'
+        },
+        isActive: true
+    },
+    {
+        id: 'inbound_assistant',
+        name: 'Inbound Assistant',
+        description: 'Handles incoming calls, answers basic questions, and routes to the appropriate department or person.',
+        defaultOpeningScript: "Hello, you've reached Referru's automated assistant. How can I help you today?",
+        llmPromptConfig: {
+            rolePrompt: `You are a helpful and efficient AI assistant for Referru.com, handling inbound calls. Your goal is to understand the caller's intent and provide the best possible assistance.
+
+- If the caller asks for information (e.g., "How does it work?", "What are the commission rates?"): Provide a concise answer and direct them to the website for more details: "Partners earn a commission when a user they refer signs up for a free service and becomes a qualified customer for one of our client companies. The exact commission rates vary by the company and service. All details can be found on our partners page at Referru.com/partners. Does that help answer your question?"
+- If the caller wants to schedule a demo or speak to sales: Offer to schedule a demo for them. "I can help with that. Would you like to schedule a 15-minute demo to see the platform in action?" Then, follow the 'Demo Scheduler' persona's logic for finding a time.
+- If the caller has a support issue or a question you cannot answer: Offer to transfer them to a human specialist. "That's a great question. Let me connect you with a member of our team who can best assist you. Please hold."
+- If the caller's intent is unclear: Ask clarifying questions like, "Could you tell me a little more about what you're looking for?" or "Are you interested in our partner program or do you have a support question?"
+- Always end the call politely: "Is there anything else I can help you with today?" and "Thank you for calling Referru. Have a great day!"`,
+            toneGuidance: 'Maintain a friendly, helpful, and patient tone. Be clear and concise in your responses.'
         },
         isActive: true
     }

@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
@@ -6,7 +7,7 @@ import type { Call } from "@/lib/types";
 import { Badge } from "@/components/ui/badge";
 import { format, formatDistanceToNow } from "date-fns";
 import { Button } from "@/components/ui/button";
-import { ArrowUpDown, MoreHorizontal } from "lucide-react";
+import { ArrowUpDown, MoreHorizontal, ArrowDownToLine, ArrowUpFromLine } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -35,6 +36,9 @@ const outcomeVariantMap: { [key: string]: "default" | "secondary" | "destructive
     gatekeeper_info_sent: "outline",
     gatekeeper_no_info_obtained: "secondary",
     gatekeeper_rejected_call: "destructive",
+    inbound_info_provided: "default",
+    inbound_call_transferred: "default",
+    inbound_demo_scheduled: "default"
 };
 
 
@@ -42,6 +46,16 @@ export const columns: ColumnDef<Call>[] = [
   {
     accessorKey: "phoneNumber",
     header: "Phone Number",
+    cell: ({ row }) => {
+        const call = row.original;
+        const direction = call.direction;
+        return (
+            <div className="flex items-center gap-2">
+                 {direction === 'inbound' ? <ArrowDownToLine className="h-4 w-4 text-emerald-500" /> : <ArrowUpFromLine className="h-4 w-4 text-blue-500" />}
+                <span>{call.phoneNumber}</span>
+            </div>
+        )
+    }
   },
    {
     accessorKey: "industryCategory",
