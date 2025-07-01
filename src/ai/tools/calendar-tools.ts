@@ -113,6 +113,8 @@ export const bookAppointment = ai.defineTool(
             
             const calendarLink = `https://calendar.google.com/calendar/render?${params.toString()}`;
 
+            console.log(`Attempting to send email to: ${input.email}`);
+            
             const { data, error } = await resend.emails.send({
                 from: 'Converso <onboarding@resend.dev>', // IMPORTANT: Replace with your Resend verified domain
                 to: [input.email],
