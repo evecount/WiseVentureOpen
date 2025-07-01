@@ -1,7 +1,7 @@
 
 'use client';
 
-import { useState, useRef, useEffect, use } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import {
   Card,
   CardContent,
@@ -12,10 +12,11 @@ import {
 } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
-import { Bot, User, LoaderCircle, TriangleAlert, Sparkles, Settings } from 'lucide-react';
+import { Bot, User, LoaderCircle, TriangleAlert, Sparkles, Settings, Volume2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import type { DialogueEntry, BotPersona, UserProfile } from '@/lib/types';
 import { generateBotResponse } from '@/ai/flows/generate-bot-response';
+import { generateSpeech } from '@/ai/flows/text-to-speech';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
@@ -24,12 +25,21 @@ import { Input } from '@/components/ui/input';
 import { getBotPersonas, getCurrentUser } from '@/lib/data';
 import { Skeleton } from '@/components/ui/skeleton';
 
+type SimulatorDialogueEntry = Omit<DialogueEntry, 'timestamp'> & {
+    audioSrc?: string;
+    isGeneratingAudio?: boolean;
+};
+
 const TranscriptItem = ({
   speaker,
   text,
+  audioSrc,
+  isGeneratingAudio,
 }: {
   speaker: 'bot' | 'user';
   text: string;
+  audioSrc?: string;
+  isGeneratingAudio?: boolean;
 }) => (
   <div
     className={cn(
@@ -53,6 +63,17 @@ const TranscriptItem = ({
     </div>
     <div className="flex-1 pt-1">
       <p className="text-sm">{text}</p>
+      {isGeneratingAudio && (
+          <div className="flex items-center gap-2 mt-2 text-muted-foreground">
+              <Volume2 className="h-4 w-4 animate-pulse" />
+              <span className="text-xs">Generating audio...</span>
+          </div>
+      )}
+      {audioSrc && (
+          <div className="pt-2">
+            <audio src={audioSrc} controls autoPlay className="w-full h-8" />
+          </div>
+      )}
     </div>
   </div>
 );
@@ -62,7 +83,7 @@ export default function ScriptingPage() {
   const [currentUser, setCurrentUser] = useState<UserProfile | null>(null);
   const [selectedPersonaId, setSelectedPersonaId] = useState<string>('');
   
-  const [dialogueLog, setDialogueLog] = useState<Omit<DialogueEntry, 'timestamp'>[]>([]);
+  const [dialogueLog, setDialogueLog] = useState<SimulatorDialogueEntry[]>([]);
   const [userInput, setUserInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -84,15 +105,28 @@ export default function ScriptingPage() {
   const selectedPersona = personas.find(p => p.id === selectedPersonaId);
 
   useEffect(() => {
-    if (selectedPersona) {
-        setDialogueLog([{
+    if (selectedPersona && currentUser) {
+        const openingEntry: SimulatorDialogueEntry = {
             speaker: 'bot',
             text: selectedPersona.defaultOpeningScript,
-        }]);
+            isGeneratingAudio: true
+        };
+        setDialogueLog([openingEntry]);
+        setUserInput('');
+        setError(null);
+
+        generateSpeech({ text: selectedPersona.defaultOpeningScript, voice: currentUser.preferredVoiceAccent })
+            .then(speechResult => {
+                setDialogueLog([{ ...openingEntry, isGeneratingAudio: false, audioSrc: speechResult.audioDataUri }]);
+            })
+            .catch(e => {
+                console.error("Failed to generate initial audio:", e);
+                setDialogueLog([{ ...openingEntry, isGeneratingAudio: false }]);
+                setError("Could not generate the initial audio for the bot's opening line.");
+            });
     }
-    setUserInput('');
-    setError(null);
-  }, [selectedPersona]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [selectedPersona, currentUser]);
 
 
   useEffect(() => {
@@ -106,9 +140,9 @@ export default function ScriptingPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!userInput.trim() || isLoading || !selectedPersona) return;
+    if (!userInput.trim() || isLoading || !selectedPersona || !currentUser) return;
 
-    const newUserEntry: Omit<DialogueEntry, 'timestamp'> = { speaker: 'user', text: userInput };
+    const newUserEntry: SimulatorDialogueEntry = { speaker: 'user', text: userInput };
     const updatedLog = [...dialogueLog, newUserEntry];
     setDialogueLog(updatedLog);
     setUserInput('');
@@ -116,15 +150,34 @@ export default function ScriptingPage() {
     setError(null);
 
     try {
-      const result = await generateBotResponse({ 
+      const botTextResult = await generateBotResponse({ 
           dialogueLog: updatedLog, 
           personaConfig: selectedPersona.llmPromptConfig 
-        });
-      const newBotEntry: Omit<DialogueEntry, 'timestamp'> = { speaker: 'bot', text: result.response };
-      setDialogueLog((prevLog) => [...prevLog, newBotEntry]);
+      });
+      
+      const botText = botTextResult.response;
+
+      const botTextEntry: SimulatorDialogueEntry = { speaker: 'bot', text: botText, isGeneratingAudio: true };
+      setDialogueLog(prevLog => [...prevLog, botTextEntry]);
+
+      const speechResult = await generateSpeech({ 
+          text: botText, 
+          voice: currentUser.preferredVoiceAccent 
+      });
+
+      setDialogueLog(prevLog => {
+        const newLog = [...prevLog];
+        const targetIndex = newLog.findLastIndex(entry => entry.speaker === 'bot' && entry.isGeneratingAudio);
+        if (targetIndex !== -1) {
+            newLog[targetIndex] = { ...newLog[targetIndex], isGeneratingAudio: false, audioSrc: speechResult.audioDataUri };
+        }
+        return newLog;
+      });
+
     } catch (e: any) {
       console.error(e);
       setError(e.message || "An unknown error occurred while generating the bot's response.");
+       setDialogueLog(prevLog => prevLog.filter(entry => entry.speaker !== 'bot' || !entry.isGeneratingAudio));
     } finally {
       setIsLoading(false);
     }
@@ -166,7 +219,7 @@ export default function ScriptingPage() {
                 Conversation Simulator
             </CardTitle>
             <CardDescription>
-            Select a persona and type what a user would say to see how the AI responds.
+            Select a persona and type what a user would say to see how the AI responds and sounds.
             </CardDescription>
             <div className="pt-4 space-y-2">
                 <Label className="text-base font-semibold">Bot Persona</Label>
@@ -191,9 +244,15 @@ export default function ScriptingPage() {
             <ScrollArea className="h-full" ref={scrollAreaRef}>
             <div className="space-y-4 pr-4">
                 {dialogueLog.map((entry, index) => (
-                <TranscriptItem key={index} speaker={entry.speaker} text={entry.text} />
+                    <TranscriptItem 
+                        key={index} 
+                        speaker={entry.speaker} 
+                        text={entry.text} 
+                        audioSrc={entry.audioSrc}
+                        isGeneratingAudio={entry.isGeneratingAudio}
+                    />
                 ))}
-                {isLoading && (
+                {isLoading && dialogueLog.slice(-1)[0]?.speaker === 'user' && (
                 <div className="flex items-start gap-3 rounded-lg p-3 bg-muted/50">
                         <div className="p-2 rounded-full bg-primary/20 text-primary">
                             <Bot className="h-5 w-5" />
@@ -236,7 +295,7 @@ export default function ScriptingPage() {
                 }}
             />
             <Button type="submit" disabled={isLoading || !userInput.trim()}>
-                Send
+                {isLoading ? <LoaderCircle className="animate-spin" /> : 'Send'}
             </Button>
             </form>
         </CardFooter>
@@ -249,7 +308,7 @@ export default function ScriptingPage() {
                     Custom Voice Configuration
                 </CardTitle>
                 <CardDescription>
-                    These parameters are fetched from your user profile and would be used to select your custom cloned voice in production.
+                    These parameters are fetched from your user profile. In production, a trained custom voice model would be used. For this prototype, the selected pre-built accent is used instead.
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -258,8 +317,12 @@ export default function ScriptingPage() {
                     <Input id="user-id" disabled value={currentUser.uid} />
                 </div>
                 <div className="space-y-2">
-                    <Label htmlFor="voice-model-id">Voice Model ID</Label>
+                    <Label htmlFor="voice-model-id">Voice Model ID (Production)</Label>
                     <Input id="voice-model-id" disabled value={currentUser.clonedVoiceModelId || 'Not yet trained'} />
+                </div>
+                 <div className="space-y-2">
+                    <Label htmlFor="voice-accent">Preferred Pre-built Accent (Prototype)</Label>
+                    <Input id="voice-accent" disabled value={currentUser.preferredVoiceAccent} />
                 </div>
                 <div className="space-y-2">
                     <Label htmlFor="voice-status">Cloning Status</Label>
@@ -270,3 +333,5 @@ export default function ScriptingPage() {
     </div>
   );
 }
+
+    
