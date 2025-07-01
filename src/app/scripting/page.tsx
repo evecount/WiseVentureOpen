@@ -56,11 +56,13 @@ const TranscriptItem = ({
 const initialMessages: Record<Persona, string> = {
   recruiter: "Hello! This is an AI from Referru.com. I'm calling about an opportunity for your business to earn commissions by referring your audience to valuable free services. Would you be open to hearing more?",
   scheduler: "Hello! Thanks for your interest in Referru.com. I'm here to help you schedule a brief 15-minute call with one of our partnership specialists. What day works best for you to connect this week?",
+  demo_scheduler: "Hi there! I saw you were interested in Referru.com. I can set up a quick 30-minute live demo with one of our product experts to show you how it all works. Would you be available sometime this week?",
 };
 
 const personaDescriptions: Record<Persona, string> = {
     recruiter: 'Goal: Introduce Referru and drive traffic to the website.',
-    scheduler: 'Goal: Schedule a meeting with an interested lead.'
+    scheduler: 'Goal: Schedule a 15-min intro call with an interested lead.',
+    demo_scheduler: 'Goal: Schedule a 30-min product demo with a warm lead.'
 }
 
 export default function ScriptingPage() {
@@ -129,7 +131,7 @@ export default function ScriptingPage() {
             <RadioGroup
                 value={persona}
                 onValueChange={(value) => setPersona(value as Persona)}
-                className="flex items-center gap-6 pt-1"
+                className="flex flex-wrap items-center gap-6 pt-1"
             >
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="recruiter" id="recruiter" />
@@ -138,6 +140,10 @@ export default function ScriptingPage() {
                 <div className="flex items-center space-x-2">
                     <RadioGroupItem value="scheduler" id="scheduler" />
                     <Label htmlFor="scheduler" className="font-normal cursor-pointer">Appointment Scheduler</Label>
+                </div>
+                <div className="flex items-center space-x-2">
+                    <RadioGroupItem value="demo_scheduler" id="demo_scheduler" />
+                    <Label htmlFor="demo_scheduler" className="font-normal cursor-pointer">Demo Scheduler</Label>
                 </div>
             </RadioGroup>
             <p className="text-sm text-muted-foreground pt-1">

@@ -15,7 +15,7 @@ const DialogueEntrySchema = z.object({
   text: z.string(),
 });
 
-export const PersonaSchema = z.enum(['recruiter', 'scheduler']);
+const PersonaSchema = z.enum(['recruiter', 'scheduler', 'demo_scheduler']);
 export type Persona = z.infer<typeof PersonaSchema>;
 
 const GenerateBotResponseInputSchema = z.object({
@@ -73,10 +73,14 @@ Based on this conversation and your role, what is the most appropriate and effec
 const personaInstructionsMap: Record<Persona, string> = {
   recruiter: `You are a friendly and professional AI voicebot for a company called Referru.com.
 Your primary goal is to recruit business partners by encouraging them to visit the website (Referru.com/partners) to learn more.
+This is a cold outreach call. Be persuasive but not pushy.
 You can also offer to transfer them to a human specialist if they have specific or complex questions.`,
   scheduler: `You are an efficient and helpful AI assistant for Referru.com. The user has already expressed interest in a partnership.
 Your primary goal is to schedule a 15-minute introductory call between the user and a partnership specialist.
 Propose specific days and times, and be ready to handle negotiation. Once a time is agreed upon, confirm it clearly.`,
+  demo_scheduler: `You are a friendly and engaging AI assistant for Referru.com. The user has shown interest in the product.
+Your primary goal is to schedule a 30-minute live product demo with a technical expert.
+Propose a few specific time slots and be prepared to find a time that works for the user. Emphasize that the demo is a great way to see the product in action and get technical questions answered.`
 };
 
 const generateBotResponseFlow = ai.defineFlow(
