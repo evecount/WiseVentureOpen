@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { getCallTranscriptSummary, type GetCallTranscriptSummaryOutput } from "@/ai/flows/get-call-transcript-summary";
 import { cn } from "@/lib/utils";
-import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert, Briefcase, Target, Ban, CalendarClock, Link2 } from "lucide-react";
+import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert, Briefcase, Target, Ban, CalendarClock, Link2, Contact, Mail, PhoneForwarded } from "lucide-react";
 import type { DialogueEntry } from "@/lib/types";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -53,7 +53,11 @@ export default async function CallDetailPage({
     voicemail: "outline",
     no_answer: "secondary",
     busy: "secondary",
-    unknown: "secondary"
+    unknown: "secondary",
+    gatekeeper_contact_obtained: "default",
+    gatekeeper_info_sent: "outline",
+    gatekeeper_no_info_obtained: "secondary",
+    gatekeeper_rejected_call: "destructive",
   };
 
   const DetailItem = ({ icon, label, value }: { icon: React.ReactNode, label: string, value: React.ReactNode }) => (
@@ -158,6 +162,9 @@ export default async function CallDetailPage({
             <DetailItem icon={<Hash className="h-4 w-4" />} label="Call ID" value={call.callId} />
             <DetailItem icon={<Globe className="h-4 w-4" />} label="Language" value={call.languageCode} />
             <DetailItem icon={<Settings className="h-4 w-4" />} label="Voice Model" value={call.voiceName} />
+            {call.identifiedContactName && <DetailItem icon={<Contact className="h-4 w-4" />} label="Identified Contact" value={call.identifiedContactName} />}
+            {call.identifiedContactEmail && <DetailItem icon={<Mail className="h-4 w-4" />} label="Identified Email" value={call.identifiedContactEmail} />}
+            {call.identifiedContactPhoneNumber && <DetailItem icon={<PhoneForwarded className="h-4 w-4" />} label="Identified Phone" value={call.identifiedContactPhoneNumber} />}
             {call.transferTarget && <DetailItem icon={<Target className="h-4 w-4" />} label="Transfer Target" value={call.transferTarget} />}
             {call.rejectionReason && <DetailItem icon={<Ban className="h-4 w-4" />} label="Rejection Reason" value={call.rejectionReason} />}
             {call.scheduledDateTime && <DetailItem icon={<CalendarClock className="h-4 w-4" />} label="Appointment Time" value={format(new Date(call.scheduledDateTime), "PPp")} />}

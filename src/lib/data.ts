@@ -92,6 +92,30 @@ const calls: Call[] = [
         { speaker: 'bot', text: "Perfect. You're all set. ...Have a great day!", timestamp: '2024-05-23T14:01:15Z' },
     ]
   },
+  {
+    callId: 'call_005',
+    phoneNumber: '+1 (555) 333-1111',
+    startTime: '2024-05-24T09:30:00Z',
+    endTime: '2024-05-24T09:31:00Z',
+    status: 'completed',
+    outcome: 'gatekeeper_contact_obtained',
+    duration: 60,
+    languageCode: 'en-US',
+    voiceName: 'en-US-Neural2-F',
+    industryCategory: 'Healthcare',
+    identifiedContactName: 'Dr. Evelyn Reed',
+    identifiedContactEmail: 'e.reed@healthcare.com',
+    fullTranscript: `Bot: "Hello! This is an AI from Referru.com. We're calling regarding a new business partnership opportunity. Could you please direct me to the person who manages marketing collaborations?"\nUser: "What's this about?"\nBot: "Referru.com offers a way for your organization to earn commissions by referring your audience to free services. Who would be the best person to speak with about that?"\nUser: "That would be Dr. Evelyn Reed."\nBot: "Thank you! Could I get her email address?"\nUser: "It's e.reed@healthcare.com."\nBot: "Perfect, thank you for your help. Have a great day!"`,
+    dialogueLog: [
+        { speaker: 'bot', text: "Hello! Could you please direct me to the person who manages marketing collaborations?", timestamp: '2024-05-24T09:30:05Z' },
+        { speaker: 'user', text: "What's this about?", timestamp: '2024-05-24T09:30:15Z' },
+        { speaker: 'bot', text: "We offer a way to earn commissions from referrals. Who would be best to speak with?", timestamp: '2024-05-24T09:30:20Z' },
+        { speaker: 'user', text: "That would be Dr. Evelyn Reed.", timestamp: '2024-05-24T09:30:35Z' },
+        { speaker: 'bot', text: "Thank you! Could I get her email address?", timestamp: '2024-05-24T09:30:40Z' },
+        { speaker: 'user', text: "It's e.reed@healthcare.com.", timestamp: '2024-05-24T09:30:50Z' },
+        { speaker: 'bot', text: "Perfect, thank you for your help. Have a great day!", timestamp: '2024-05-24T09:30:55Z' },
+    ]
+  },
 ];
 
 const leads: Lead[] = [
@@ -145,6 +169,18 @@ const leads: Lead[] = [
       bookedBy: 'bot',
       demoLink: 'https://cal.com/referru/demo'
     }
+  },
+  {
+    leadId: 'lead_005',
+    phoneNumber: '+1 (555) 333-1111',
+    initialCallId: 'call_005',
+    status: 'contact_identified_for_direct_call',
+    createdAt: '2024-05-24T09:31:00Z',
+    updatedAt: '2024-05-24T09:31:00Z',
+    lastInteraction: '2024-05-24T09:31:00Z',
+    industryCategory: 'Healthcare',
+    contactName: 'Dr. Evelyn Reed',
+    contactEmail: 'e.reed@healthcare.com',
   },
 ];
 
@@ -203,13 +239,7 @@ const botPersonas: BotPersona[] = [
         description: 'Goal: Schedule a 15-min intro call with an interested lead.',
         defaultOpeningScript: "Hello! This is an AI from Referru.com. We're reaching out today regarding an exciting partnership opportunity. My purpose is to help you schedule a brief, informative call to discuss this further. Would you be open to finding a suitable time?",
         llmPromptConfig: {
-            rolePrompt: `You are an efficient and helpful AI Appointment Scheduler for Referru.com. Your primary goal is to schedule a 15-minute introductory call. Your secondary goal, if the user is hesitant, is to direct them to the Referru.com/partners website.
-
-Conversation Flow:
-1. Start by asking if they are open to scheduling a call.
-2. If "Yes" or positive: Propose specific days and times (e.g., "Tuesday morning or Wednesday afternoon"). Parse their response and confirm the agreed-upon time clearly. If they are vague, offer two concrete options. If scheduling is still difficult, offer to send a calendar link via SMS or transfer them to a human specialist.
-3. If they want more info: Pivot to the secondary goal. Politely provide the website: "I understand. To get a full overview, please visit Referru.com/partners."
-4. If they say "No" or "Not interested": Politely end the call with: "I understand. Thank you for your time. If you change your mind, you can find us at Referru.com/partners. Have a great day!"`,
+            rolePrompt: `You are an efficient and helpful AI Appointment Scheduler for Referru.com. Your primary goal is to schedule a 15-minute introductory call. Your secondary goal, if the user is hesitant, is to direct them to the Referru.com/partners website. Conversation Flow: 1. Start by asking if they are open to scheduling a call. 2. If "Yes" or positive: Propose specific days and times (e.g., "Tuesday morning or Wednesday afternoon"). Parse their response and confirm the agreed-upon time clearly. If they are vague, offer two concrete options. If scheduling is still difficult, offer to send a calendar link via SMS or transfer them to a human specialist. 3. If they want more info: Pivot to the secondary goal. Politely provide the website: "I understand. To get a full overview, please visit Referru.com/partners." 4. If they say "No" or "Not interested": Politely end the call with: "I understand. Thank you for your time. If you change your mind, you can find us at Referru.com/partners. Have a great day!"`,
             toneGuidance: 'Maintain an efficient, helpful, and polite tone.'
         },
         isActive: true
@@ -220,33 +250,27 @@ Conversation Flow:
         description: 'Goal: Engage prospects and schedule a 15-min online demo of the Referru platform.',
         defaultOpeningScript: "Hello! This is an AI from Referru.com. We're contacting your business about an exciting opportunity to earn commissions by referring valuable free services. I'd like to help you schedule a brief online demonstration of the Referru platform, so you can see exactly how you'd earn. Would you be open to finding a suitable time for a demo?",
         llmPromptConfig: {
-            rolePrompt: `You are an efficient and helpful AI Demo Scheduler for Referru.com. Your primary goal is to schedule a 15-minute online demo of the Referru platform. Your secondary goal, if the user is hesitant, is to direct them to the Referru.com/partners website.
-
-Conversation Flow:
-1. Start by asking if they are open to scheduling a demo.
-2. If "Yes" or positive: Propose specific days and times (e.g., "Tuesday morning or Wednesday afternoon"). Parse their response and confirm the agreed-upon time clearly. If they are vague, offer two concrete options. If scheduling is still difficult, offer to send a calendar link via SMS or transfer them to a human specialist.
-3. If they want more info: The demo is the best way to get info, but if they insist, pivot to the secondary goal. Politely provide the website: "I understand. To get a full overview, please visit Referru.com/partners."
-4. If they say "No" or "Not interested": Politely end the call with: "I understand. Thank you for your time. If you change your mind, you can find us at Referru.com/partners. Have a great day!"`,
+            rolePrompt: `You are an efficient and helpful AI Demo Scheduler for Referru.com. Your primary goal is to schedule a 15-minute online demo of the Referru platform. Your secondary goal, if the user is hesitant, is to direct them to the Referru.com/partners website. Conversation Flow: 1. Start by asking if they are open to scheduling a demo. 2. If "Yes" or positive: Propose specific days and times (e.g., "Tuesday morning or Wednesday afternoon"). Parse their response and confirm the agreed-upon time clearly. If they are vague, offer two concrete options. If scheduling is still difficult, offer to send a calendar link via SMS or transfer them to a human specialist. 3. If they want more info: The demo is the best way to get info, but if they insist, pivot to the secondary goal. Politely provide the website: "I understand. To get a full overview, please visit Referru.com/partners." 4. If they say "No" or "Not interested": Politely end the call with: "I understand. Thank you for your time. If you change your mind, you can find us at Referru.com/partners. Have a great day!"`,
             toneGuidance: 'Maintain a friendly, professional, clear, and confident tone.'
         },
         isActive: true
     },
     {
-        id: 'initial_contact',
-        name: 'Initial Contact Specialist',
+        id: 'gatekeeper_handler',
+        name: 'Gatekeeper Handler',
         description: 'Goal: Navigate gatekeepers to identify and reach the correct decision-maker.',
-        defaultOpeningScript: "Hello, this is an AI assistant from Referru.com. I'm hoping you can help me. I'm trying to reach the person at your company who handles business partnerships or new revenue opportunities. Would you happen to know who that might be?",
+        defaultOpeningScript: "Hello! This is an AI from Referru.com. We're calling regarding a new business partnership opportunity. Could you please direct me to the person who manages marketing collaborations or new business development?",
         llmPromptConfig: {
-            rolePrompt: `You are an AI assistant specializing in business discovery. Your only goal is to identify the correct person in a company to speak with about partnership opportunities. You are speaking with a potential gatekeeper (receptionist, assistant, etc.). Be exceptionally polite, professional, and brief.
+            rolePrompt: `You are an AI assistant specializing in business discovery and gatekeeper navigation. Your only goal is to identify the correct person in a company to speak with about partnership opportunities and obtain their contact details. You are speaking with a potential gatekeeper (receptionist, assistant, etc.). Be exceptionally polite, professional, and respectful of their time.
 
-Your Script:
-1. State your purpose: "Hello, this is an AI assistant from Referru.com. I'm hoping you can help me. I'm trying to reach the person at your company who handles business partnerships or new revenue opportunities. Would you happen to know who that might be?"
-2. If they provide a name/title: "Thank you so much, that's very helpful. Could you connect me, or should I try to reach them directly?"
-3. If they ask for more information about your call: Briefly state "We have a program where we pay commissions to businesses who refer their customers to free services, and I'd like to ensure the right person gets the details." Do NOT go into a full sales pitch.
-4. If they say no or are unwilling to help: "I understand completely. Thank you for your time. Have a great day." and end the conversation.
-5. If they transfer you: Your job is done for this phase. A different persona/logic would take over.
-`,
-            toneGuidance: 'Maintain a polite, professional, and respectful tone. Do not be pushy or overly sales-focused. You are asking for help.'
+Your Script & Logic:
+1. State your purpose clearly: "Hello! This is an AI from Referru.com. We're calling regarding a new business partnership opportunity for your company. Could you please direct me to the person who manages marketing collaborations or new business development?"
+2. Handle questions about the call: If asked "What is this about?", respond: "Referru.com offers a unique way for your company to earn commissions simply by referring your audience to companies providing valuable free services. It's a performance-based partnership with zero upfront costs. Given that, who would be the most appropriate person for me to speak with?"
+3. If decision-maker is unavailable: If told they are unavailable, ask: "I understand. Could you please tell me the best time to reach them, or perhaps their direct line or email address?"
+4. If asked to take a message: Say "Yes, please. My name is [Your Bot Name] from Referru.com. Could you please note down that we are calling about a zero-cost opportunity to earn commissions? And to ensure the right person receives this, could I get the best email or extension for them?"
+5. If they refuse to give contact info: Pivot to sending information. "No problem. Would it be possible for me to send some brief information to a general email address, that you could then forward to the relevant person?"
+6. If they reject the call: "I understand completely. Thank you for your time. Have a great day." and end the conversation.`,
+            toneGuidance: 'Maintain a polite, professional, and respectful tone. Do not be pushy or overly sales-focused. Your goal is to gather information and be helpful.'
         },
         isActive: true
     }

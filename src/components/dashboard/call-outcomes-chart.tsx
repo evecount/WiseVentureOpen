@@ -67,6 +67,22 @@ const chartConfig = {
   no_answer: { label: "No Answer", color: "hsl(var(--chart-5))" },
   busy: { label: "Busy", color: "hsl(var(--muted))" },
   unknown: { label: "Unknown", color: "hsl(var(--muted-foreground))" },
+  gatekeeper_contact_obtained: {
+    label: "Contact Obtained",
+    color: "hsl(var(--chart-2))",
+  },
+  gatekeeper_info_sent: {
+    label: "Info Sent",
+    color: "hsl(var(--chart-4))",
+  },
+  gatekeeper_no_info_obtained: {
+    label: "No Info Obtained",
+    color: "hsl(var(--chart-5))",
+  },
+  gatekeeper_rejected_call: {
+    label: "Gatekeeper Reject",
+    color: "hsl(var(--chart-3))",
+  },
 } satisfies ChartConfig;
 
 interface CallOutcomesChartProps {

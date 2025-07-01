@@ -27,6 +27,9 @@ const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive"
     transferred_to_scheduler: "outline",
     demo_booked: "default",
     demo_pending: "secondary",
+    gatekeeper_pending_followup: "secondary",
+    contact_identified_for_direct_call: "default",
+    info_sent_to_gatekeeper_for_followup: "outline",
 };
 
 export const columns: ColumnDef<Lead>[] = [

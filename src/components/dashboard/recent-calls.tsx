@@ -32,7 +32,11 @@ const outcomeVariantMap: { [key: string]: "default" | "secondary" | "destructive
     voicemail: "outline",
     no_answer: "secondary",
     busy: "secondary",
-    unknown: "secondary"
+    unknown: "secondary",
+    gatekeeper_contact_obtained: "default",
+    gatekeeper_info_sent: "outline",
+    gatekeeper_no_info_obtained: "secondary",
+    gatekeeper_rejected_call: "destructive",
 };
 
 export function RecentCalls({ calls }: RecentCallsProps) {

@@ -13,7 +13,11 @@ export type CallOutcome =
   | "info_requested_website_referred"
   | "demo_booked_bot"
   | "demo_booked_human"
-  | "demo_link_sent";
+  | "demo_link_sent"
+  | "gatekeeper_contact_obtained"
+  | "gatekeeper_info_sent"
+  | "gatekeeper_no_info_obtained"
+  | "gatekeeper_rejected_call";
 
 export interface DialogueEntry {
   speaker: "bot" | "user";
@@ -54,6 +58,9 @@ export interface Call {
   schedulingLink?: string;
   scheduledDemoDateTime?: string;
   demoSchedulingLink?: string;
+  identifiedContactName?: string;
+  identifiedContactEmail?: string;
+  identifiedContactPhoneNumber?: string;
 }
 
 export interface Lead {
@@ -70,12 +77,18 @@ export interface Lead {
     | "appointment_booked"
     | "transferred_to_scheduler"
     | "demo_pending"
-    | "demo_booked";
+    | "demo_booked"
+    | "gatekeeper_pending_followup"
+    | "contact_identified_for_direct_call"
+    | "info_sent_to_gatekeeper_for_followup";
   createdAt: string;
   updatedAt: string;
   lastInteraction: string;
   notes?: string;
   industryCategory: string;
+  contactName?: string;
+  contactEmail?: string;
+  contactPhoneNumber?: string;
   nextAppointment?: {
     dateTime: string;
     status: string;
