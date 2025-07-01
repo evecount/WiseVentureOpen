@@ -25,6 +25,8 @@ const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive"
     appointment_booked: "default",
     appointment_pending: "secondary",
     transferred_to_scheduler: "outline",
+    demo_booked: "default",
+    demo_pending: "secondary",
 };
 
 export const columns: ColumnDef<Lead>[] = [

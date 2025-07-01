@@ -10,7 +10,10 @@ export type CallOutcome =
   | "appointment_booked_bot"
   | "appointment_booked_human"
   | "scheduling_link_sent"
-  | "info_requested_website_referred";
+  | "info_requested_website_referred"
+  | "demo_booked_bot"
+  | "demo_booked_human"
+  | "demo_link_sent";
 
 export interface DialogueEntry {
   speaker: "bot" | "user";
@@ -34,7 +37,10 @@ export interface Call {
     | "appointment_scheduled"
     | "scheduling_link_sent"
     | "transferred_to_human_scheduler"
-    | "website_referred";
+    | "website_referred"
+    | "demo_scheduled"
+    | "demo_link_sent"
+    | "transferred_to_human_demo_scheduler";
   outcome: CallOutcome;
   duration: number; // in seconds
   languageCode: string;
@@ -46,6 +52,8 @@ export interface Call {
   transferTarget?: string;
   scheduledDateTime?: string;
   schedulingLink?: string;
+  scheduledDemoDateTime?: string;
+  demoSchedulingLink?: string;
 }
 
 export interface Lead {
@@ -60,7 +68,9 @@ export interface Lead {
     | "signed_up"
     | "appointment_pending"
     | "appointment_booked"
-    | "transferred_to_scheduler";
+    | "transferred_to_scheduler"
+    | "demo_pending"
+    | "demo_booked";
   createdAt: string;
   updatedAt: string;
   lastInteraction: string;
@@ -70,6 +80,12 @@ export interface Lead {
     dateTime: string;
     status: string;
     bookedBy: string;
+  };
+  nextDemo?: {
+    dateTime: string;
+    status: string;
+    bookedBy: string;
+    demoLink: string;
   };
 }
 

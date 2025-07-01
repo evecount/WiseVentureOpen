@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { format } from "date-fns";
 import { getCallTranscriptSummary, type GetCallTranscriptSummaryOutput } from "@/ai/flows/get-call-transcript-summary";
 import { cn } from "@/lib/utils";
-import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert, Briefcase, Target, Ban } from "lucide-react";
+import { Bot, User, Clock, Phone, Hash, Globe, Settings, FileText, TriangleAlert, Briefcase, Target, Ban, CalendarClock, Link2 } from "lucide-react";
 import type { DialogueEntry } from "@/lib/types";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -42,6 +42,13 @@ export default async function CallDetailPage({
   const outcomeVariantMap: { [key:string]: "default" | "secondary" | "destructive" | "outline" } = {
     founder_transfer_accepted: "default",
     founder_transfer_declined_website_accepted: "default",
+    appointment_booked_bot: "default",
+    appointment_booked_human: "default",
+    demo_booked_bot: "default",
+    demo_booked_human: "default",
+    scheduling_link_sent: "outline",
+    demo_link_sent: "outline",
+    info_requested_website_referred: "outline",
     not_interested: "destructive",
     voicemail: "outline",
     no_answer: "secondary",
@@ -153,6 +160,10 @@ export default async function CallDetailPage({
             <DetailItem icon={<Settings className="h-4 w-4" />} label="Voice Model" value={call.voiceName} />
             {call.transferTarget && <DetailItem icon={<Target className="h-4 w-4" />} label="Transfer Target" value={call.transferTarget} />}
             {call.rejectionReason && <DetailItem icon={<Ban className="h-4 w-4" />} label="Rejection Reason" value={call.rejectionReason} />}
+            {call.scheduledDateTime && <DetailItem icon={<CalendarClock className="h-4 w-4" />} label="Appointment Time" value={format(new Date(call.scheduledDateTime), "PPp")} />}
+            {call.schedulingLink && <DetailItem icon={<Link2 className="h-4 w-4" />} label="Scheduling Link" value={call.schedulingLink} />}
+            {call.scheduledDemoDateTime && <DetailItem icon={<CalendarClock className="h-4 w-4" />} label="Demo Time" value={format(new Date(call.scheduledDemoDateTime), "PPp")} />}
+            {call.demoSchedulingLink && <DetailItem icon={<Link2 className="h-4 w-4" />} label="Demo Link" value={call.demoSchedulingLink} />}
           </CardContent>
         </Card>
       </div>

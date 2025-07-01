@@ -36,8 +36,20 @@ const chartConfig = {
     label: "Appt. Booked (Human)",
     color: "hsl(var(--chart-2))",
   },
+  demo_booked_bot: {
+    label: "Demo Booked (Bot)",
+    color: "hsl(var(--chart-1))",
+  },
+  demo_booked_human: {
+    label: "Demo Booked (Human)",
+    color: "hsl(var(--chart-2))",
+  },
   scheduling_link_sent: {
     label: "Scheduling Link Sent",
+    color: "hsl(var(--chart-4))",
+  },
+  demo_link_sent: {
+    label: "Demo Link Sent",
     color: "hsl(var(--chart-4))",
   },
   info_requested_website_referred: {
