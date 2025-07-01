@@ -1,3 +1,4 @@
 import '@/ai/flows/summarize-call-analytics.ts';
 import '@/ai/flows/get-call-transcript-summary.ts';
 import '@/ai/flows/text-to-speech.ts';
+import '@/ai/flows/generate-bot-response.ts';

@@ -19,6 +19,7 @@ import {
   Settings,
   CircleHelp,
   Voicemail,
+  BotMessageSquare,
 } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
@@ -27,6 +28,7 @@ const menuItems = [
   { href: "/calls", label: "Calls", icon: Phone },
   { href: "/leads", label: "Leads", icon: Users },
   { href: "/voice-samples", label: "Voice Samples", icon: Voicemail },
+  { href: "/scripting", label: "Scripting", icon: BotMessageSquare },
 ];
 
 export function AppSidebar() {
