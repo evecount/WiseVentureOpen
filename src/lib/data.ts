@@ -1,3 +1,4 @@
+
 import type { Call, Lead, VoiceSample, BotPersona, UserProfile } from './types';
 
 // --- MOCK DATABASE DATA ---
@@ -9,17 +10,16 @@ const calls: Call[] = [
     startTime: '2024-05-20T10:00:00Z',
     endTime: '2024-05-20T10:01:30Z',
     status: 'completed',
-    outcome: 'website_referral',
+    outcome: 'founder_transfer_declined_website_accepted',
     duration: 90,
     languageCode: 'en-US',
     voiceName: 'en-US-Wavenet-F',
-    fullTranscript: `Bot: "Hello! This is [Your Company Name's Voicebot], calling from Referru.com. We're reaching out today with an exciting opportunity for your business."\nUser: "Hello?"\nBot: "Referru.com is a new platform that allows businesses like yours to earn commissions simply by referring your audience to companies offering valuable free services. Think of it as getting paid for what you already do: sharing great recommendations!"\nUser: "Interesting, tell me more."\nBot: "To get a full overview and explore the types of free services you can refer, please visit Referru.com/partners. Our site has all the details, including success stories, and a simple sign-up process."\nUser: "Okay, I'll check it out."\nBot: "Great! Thank you for your time and goodbye!"`,
+    industryCategory: 'Technology',
+    fullTranscript: `Bot: "Hello! This is an AI from Referru.com. I'm calling about an exciting opportunity for your business to earn commissions by referring your audience to valuable free services."\nUser: "I'm not sure, tell me more."\nBot: "I understand. In that case, to get a full overview and explore the types of free services you can refer, please visit Referru.com/partners. Our site has all the details, including success stories and a simple sign-up process."\nUser: "Okay, I'll check it out."\nBot: "Great! Thank you for your time and goodbye!"`,
     dialogueLog: [
-      { speaker: 'bot', text: "Hello! This is [Your Company Name's Voicebot], calling from Referru.com...", timestamp: '2024-05-20T10:00:05Z' },
-      { speaker: 'user', text: "Hello?", timestamp: '2024-05-20T10:00:08Z' },
-      { speaker: 'bot', text: "Referru.com is a new platform that allows businesses like yours to earn commissions...", timestamp: '2024-05-20T10:00:15Z' },
-      { speaker: 'user', text: "Interesting, tell me more.", timestamp: '2024-05-20T10:00:45Z' },
-      { speaker: 'bot', text: "To get a full overview... please visit Referru.com/partners.", timestamp: '2024-05-20T10:00:50Z' },
+      { speaker: 'bot', text: "Hello! This is an AI from Referru.com...", timestamp: '2024-05-20T10:00:05Z' },
+      { speaker: 'user', text: "I'm not sure, tell me more.", timestamp: '2024-05-20T10:00:45Z' },
+      { speaker: 'bot', text: "I understand. In that case... please visit Referru.com/partners.", timestamp: '2024-05-20T10:00:50Z' },
       { speaker: 'user', text: "Okay, I'll check it out.", timestamp: '2024-05-20T10:01:15Z' },
       { speaker: 'bot', text: "Great! Thank you for your time and goodbye!", timestamp: '2024-05-20T10:01:20Z' }
     ]
@@ -29,17 +29,20 @@ const calls: Call[] = [
     phoneNumber: '+1 (555) 987-6543',
     startTime: '2024-05-20T10:05:00Z',
     endTime: '2024-05-20T10:05:45Z',
-    status: 'completed',
-    outcome: 'human_transfer',
+    status: 'founder_transfer_successful',
+    outcome: 'founder_transfer_accepted',
     duration: 45,
     languageCode: 'en-US',
     voiceName: 'en-US-Wavenet-F',
-    fullTranscript: `Bot: "Hello! This is [Your Company Name's Voicebot], calling from Referru.com..."\nUser: "I have a few specific questions."\nBot: "If you have specific questions or would prefer to speak with a human specialist... please press '1' now."\nUser: *Presses 1*\nBot: "Connecting you now. Please hold."`,
+    industryCategory: 'Marketing/Advertising Agency',
+    transferTarget: 'Founder Direct Line',
+    fullTranscript: `Bot: "Hello! This is an AI from Referru.com..."\nUser: "That sounds very interesting, can I talk to someone?"\nBot: "Given this exciting potential, would you be interested in speaking directly with our founder to find out more about how Referru can benefit your business?"\nUser: "Yes, absolutely."\nBot: "Excellent! I'll connect you now. Please hold while I transfer you to our founder."`,
     dialogueLog: [
-      { speaker: 'bot', text: "Hello! This is [Your Company Name's Voicebot], calling from Referru.com...", timestamp: '2024-05-20T10:05:05Z' },
-      { speaker: 'user', text: "I have a few specific questions.", timestamp: '2024-05-20T10:05:20Z' },
-      { speaker: 'bot', text: "If you have specific questions... please press '1' now.", timestamp: '2024-05-20T10:05:25Z' },
-      { speaker: 'bot', text: "Connecting you now. Please hold.", timestamp: '2024-05-20T10:05:35Z' }
+      { speaker: 'bot', text: "Hello! This is an AI from Referru.com...", timestamp: '2024-05-20T10:05:05Z' },
+      { speaker: 'user', text: "That sounds very interesting, can I talk to someone?", timestamp: '2024-05-20T10:05:20Z' },
+      { speaker: 'bot', text: "Given this exciting potential, would you be interested in speaking directly with our founder...?", timestamp: '2024-05-20T10:05:25Z' },
+      { speaker: 'user', text: "Yes, absolutely.", timestamp: '2024-05-20T10:05:30Z' },
+      { speaker: 'bot', text: "Excellent! I'll connect you now. Please hold...", timestamp: '2024-05-20T10:05:35Z' }
     ]
   },
 ];
@@ -52,7 +55,18 @@ const leads: Lead[] = [
     status: 'website_referred',
     createdAt: '2024-05-20T10:01:30Z',
     updatedAt: '2024-05-20T10:01:30Z',
-    lastInteraction: '2024-05-20T10:01:30Z'
+    lastInteraction: '2024-05-20T10:01:30Z',
+    industryCategory: 'Technology'
+  },
+   {
+    leadId: 'lead_002',
+    phoneNumber: '+1 (555) 987-6543',
+    initialCallId: 'call_002',
+    status: 'founder_transferred',
+    createdAt: '2024-05-20T10:05:45Z',
+    updatedAt: '2024-05-20T10:05:45Z',
+    lastInteraction: '2024-05-20T10:05:45Z',
+    industryCategory: 'Marketing/Advertising Agency'
   },
 ];
 
@@ -97,14 +111,19 @@ const botPersonas: BotPersona[] = [
     {
         id: 'recruiter',
         name: 'Partner Recruiter',
-        description: 'Goal: Introduce Referru and drive traffic to the website.',
-        defaultOpeningScript: "Hello! This is an AI from Referru.com. I'm calling about an opportunity for your business to earn commissions by referring your audience to valuable free services. Would you be open to hearing more?",
+        description: 'Goal: Engage prospects about Referru and drive them to speak with the founder.',
+        defaultOpeningScript: "Hello! This is an AI from Referru.com. I'm calling about an exciting opportunity for your business to earn commissions by referring your audience to valuable free services.",
         llmPromptConfig: {
-            rolePrompt: `You are a friendly and professional AI voicebot for a company called Referru.com.
-Your primary goal is to recruit business partners by encouraging them to visit the website (Referru.com/partners) to learn more.
-This is a cold outreach call. Be persuasive but not pushy.
-You can also offer to transfer them to a human specialist if they have specific or complex questions.`,
-            toneGuidance: 'Maintain a friendly, professional, and persuasive tone.'
+            rolePrompt: `You are an AI Partner Recruitment Specialist for Referru.com. Your primary goal is to get the user to agree to speak with the company founder.
+Present the core value proposition: "Referru.com is a new platform that allows businesses like yours to earn commissions simply by referring your audience to companies offering valuable free services. There are zero upfront costs to join, and you only earn when your referrals convert."
+Then, present the primary call to action: "Given this exciting potential, would you be interested in speaking directly with our founder to find out more about how Referru can benefit your business?"
+
+Handle responses based on these scenarios:
+- If they say "Yes" or show positive interest in speaking with the founder: Respond with "Excellent! I'll connect you now. Please hold while I transfer you to our founder." and end your turn.
+- If they say "No" or "Not right now" but seem interested in more info: Pivot to the secondary goal. Say: "I understand. In that case, to get a full overview and explore the types of free services you can refer, please visit Referru.com/partners. Our site has all the details, including success stories and a simple sign-up process."
+- If they say "Not interested" or "Busy": Politely end the call. Say: "I understand. Thank you for your time. If you change your mind, you can always find us at Referru.com/partners. Have a great day!" and end your turn.
+`,
+            toneGuidance: 'Maintain a friendly, professional, and confident tone. Be clear and concise.'
         },
         isActive: true
     },

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Pie, PieChart, Cell } from "recharts";
@@ -19,12 +20,12 @@ import {
 import type { CallOutcome } from "@/lib/types";
 
 const chartConfig = {
-  website_referral: {
-    label: "Website Referral",
+  founder_transfer_accepted: {
+    label: "Founder Transfer",
     color: "hsl(var(--chart-1))",
   },
-  human_transfer: {
-    label: "Human Transfer",
+  founder_transfer_declined_website_accepted: {
+    label: "Website Referral",
     color: "hsl(var(--chart-2))",
   },
   not_interested: {

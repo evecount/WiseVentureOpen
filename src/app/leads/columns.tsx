@@ -1,3 +1,4 @@
+
 "use client";
 
 import type { ColumnDef } from "@tanstack/react-table";
@@ -18,7 +19,7 @@ import Link from "next/link";
 const statusVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
     signed_up: "default",
     website_referred: "outline",
-    transferred_to_human: "outline",
+    founder_transferred: "outline",
     called_no_interest: "destructive",
     pending_call: "secondary",
 };
@@ -27,6 +28,10 @@ export const columns: ColumnDef<Lead>[] = [
   {
     accessorKey: "phoneNumber",
     header: "Phone Number",
+  },
+  {
+    accessorKey: "industryCategory",
+    header: "Industry",
   },
   {
     accessorKey: "status",

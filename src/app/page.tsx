@@ -18,10 +18,10 @@ export default async function Dashboard() {
 
   const totalCalls = calls.length;
   const humanTransfers = calls.filter(
-    (c) => c.outcome === "human_transfer"
+    (c) => c.outcome === "founder_transfer_accepted"
   ).length;
   const websiteReferrals = calls.filter(
-    (c) => c.outcome === "website_referral"
+    (c) => c.outcome === "founder_transfer_declined_website_accepted"
   ).length;
   const successfulOutcomes = humanTransfers + websiteReferrals;
   const successRate = totalCalls > 0 ? (successfulOutcomes / totalCalls) * 100 : 0;
@@ -40,10 +40,10 @@ export default async function Dashboard() {
           title="Successful Outcomes"
           value={successfulOutcomes}
           icon={<HandCoins />}
-          description="Website referrals & human transfers"
+          description="Founder transfers & website referrals"
         />
         <StatCard
-          title="Human Transfers"
+          title="Founder Transfers"
           value={humanTransfers}
           icon={<PhoneForwarded />}
         />

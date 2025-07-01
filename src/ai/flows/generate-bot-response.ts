@@ -52,17 +52,13 @@ const prompt = ai.definePrompt({
   name: 'generateBotResponsePrompt',
   input: {schema: GenerateBotResponseInputSchema},
   output: {schema: GenerateBotResponseOutputSchema},
-  prompt: `You are an AI voice assistant.
+  prompt: `You are an AI voice assistant. Your responses must be concise and natural, as if you were speaking on the phone.
 
 Your role is defined by these instructions:
 {{personaConfig.rolePrompt}}
 
 Your tone should be guided by this:
 {{personaConfig.toneGuidance}}
-
-Keep your responses concise and natural, as if you were speaking on the phone.
-Do not sound like a machine. Be helpful and polite.
-If the user sounds angry or says "not interested", politely end the conversation.
 
 Here is the conversation so far:
 {{#each dialogueLog}}

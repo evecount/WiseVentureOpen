@@ -18,8 +18,8 @@ interface RecentCallsProps {
 }
 
 const outcomeVariantMap: { [key: string]: "default" | "secondary" | "destructive" | "outline" } = {
-    website_referral: "default",
-    human_transfer: "default",
+    founder_transfer_accepted: "default",
+    founder_transfer_declined_website_accepted: "default",
     not_interested: "destructive",
     voicemail: "outline",
     no_answer: "secondary",

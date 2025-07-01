@@ -1,7 +1,7 @@
 
 export type CallOutcome =
-  | "website_referral"
-  | "human_transfer"
+  | "founder_transfer_accepted"
+  | "founder_transfer_declined_website_accepted"
   | "not_interested"
   | "no_answer"
   | "busy"
@@ -25,13 +25,17 @@ export interface Call {
     | "in-progress"
     | "completed"
     | "failed"
-    | "human_transfer";
+    | "founder_transfer_attempted"
+    | "founder_transfer_successful";
   outcome: CallOutcome;
   duration: number; // in seconds
   languageCode: string;
   voiceName: string;
   fullTranscript: string;
   dialogueLog: DialogueEntry[];
+  industryCategory: string;
+  rejectionReason?: string;
+  transferTarget?: string;
 }
 
 export interface Lead {
@@ -42,12 +46,13 @@ export interface Lead {
     | "pending_call"
     | "called_no_interest"
     | "website_referred"
-    | "transferred_to_human"
+    | "founder_transferred"
     | "signed_up";
   createdAt: string;
   updatedAt: string;
   lastInteraction: string;
   notes?: string;
+  industryCategory: string;
 }
 
 // Based on your architecture plan for the 'users/{userId}/voiceSamples' sub-collection
