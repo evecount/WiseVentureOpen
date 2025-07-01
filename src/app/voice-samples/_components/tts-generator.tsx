@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -36,13 +37,14 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { TriangleAlert } from "lucide-react";
 
 const voices = [
-  { value: "Algenib", label: "Algenib (Female, US English)" },
-  { value: "Achernar", label: "Achernar (Male, US English)" },
-  { value: "en-GB-Standard-A", label: "Standard (Female, UK English)" },
-  { value: "fr-FR-Standard-A", label: "Standard (Female, French)" },
-  { value: "es-US-Standard-A", label: "Standard (Female, US Spanish)" },
-  { value: "de-DE-Standard-A", label: "Standard (Female, German)" },
-  { value: "ja-JP-Standard-A", label: "Standard (Female, Japanese)" },
+    { value: "Algenib", label: "Studio - Algenib (Female, US English)" },
+    { value: "Achernar", label: "Studio - Achernar (Male, US English)" },
+    { value: "en-GB-Neural2-A", label: "Neural - Female (UK English)" },
+    { value: "en-GB-Neural2-B", label: "Neural - Male (UK English)" },
+    { value: "es-US-Neural2-A", label: "Neural - Female (US Spanish)" },
+    { value: "fr-FR-Neural2-A", label: "Neural - Female (French)" },
+    { value: "de-DE-Neural2-F", label: "Neural - Female (German)" },
+    { value: "ja-JP-Neural2-B", label: "Neural - Female (Japanese)" },
 ];
 
 const formSchema = z.object({
@@ -65,7 +67,7 @@ export function TtsGenerator() {
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      text: "Hello! This is an AI-generated voice from Referru. I can be used to create natural-sounding outreach calls.",
+      text: "Hello! This is an AI-generated voice from Referru. I can be used to create natural-sounding outreach calls for a global audience.",
       voice: "Algenib",
     },
   });
@@ -100,7 +102,7 @@ export function TtsGenerator() {
         <CardHeader>
             <CardTitle>AI Voice Generator</CardTitle>
             <CardDescription>
-                Use AI to generate speech from text. Select a voice and type your script to create an audio sample.
+                Use AI to generate speech from text. Select a standard, high-quality voice and type your script to create an audio sample.
             </CardDescription>
         </CardHeader>
         <Form {...form}>
@@ -119,7 +121,7 @@ export function TtsGenerator() {
                                         rows={4}
                                         {...field}
                                     />
-                                </FormControl>
+                                 </FormControl>
                                 <FormMessage />
                             </FormItem>
                         )}

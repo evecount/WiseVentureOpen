@@ -1,3 +1,4 @@
+
 import { getVoiceSamples } from "@/lib/data";
 import { columns } from "./columns";
 import { DataTable } from "@/components/data-table";
@@ -14,7 +15,7 @@ export default async function VoiceSamplesPage() {
         <Card>
             <CardHeader>
                 <CardTitle>Upload Custom Voice Sample</CardTitle>
-                <CardDescription>Upload an audio file to train a custom voice clone for the bot. (This feature is a prototype and not connected to a live service).</CardDescription>
+                <CardDescription>To enable custom voice cloning, your project would require approval from Google Cloud. The form below demonstrates the first step in that process: uploading high-quality voice samples and providing user consent. This feature is a prototype and is not connected to a live training pipeline.</CardDescription>
             </CardHeader>
             <CardContent>
                 <UploadVoiceSampleForm />
