@@ -31,7 +31,7 @@ const hints = [
 ];
 
 const words = [
-  { id: 1, length: 5, solution: ['H', '', '', '', 'Y'], solves: ["HAPPY", "HEAVY", "HARRY"] },
+  { id: 1, length: 5, solution: ['H', 'E', '', '', 'Y'], solves: [] },
   { id: 2, length: 3, solution: [], solves: [] },
   { id: 3, length: 3, solution: [], solves: [] },
   { id: 4, length: 8, solution: [], solves: [] },
