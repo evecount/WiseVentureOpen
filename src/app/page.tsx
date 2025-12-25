@@ -22,6 +22,8 @@ function MinesweeperGrid() {
   );
   const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
 
+  const workingCells = ['a1', 'a2', 'a3', 'a4', 'a5'];
+
   return (
     <Card>
       <CardHeader>
@@ -44,7 +46,7 @@ function MinesweeperGrid() {
             </div>
           ))}
           {/* Grid rows with labels */}
-          {rowLabels.map((rowLabel) => (
+          {rowLabels.map((rowLabel, rowIndex) => (
             <>
               {/* Row label */}
               <div
@@ -54,17 +56,24 @@ function MinesweeperGrid() {
                 {rowLabel}
               </div>
               {/* Grid cells */}
-              {colLabels.map((colLabel, colIndex) => (
-                <div
-                  key={`${rowLabel}-${colIndex}`}
-                  className="relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20"
-                >
-                  <span className="text-[8px] font-mono text-muted-foreground/30">
-                    {colLabel.toUpperCase()}
-                    {rowLabel}
-                  </span>
-                </div>
-              ))}
+              {colLabels.map((colLabel, colIndex) => {
+                const cellId = `${colLabel}${rowLabel}`;
+                const isWorkingCell = workingCells.includes(cellId);
+                return (
+                  <div
+                    key={`${rowLabel}-${colIndex}`}
+                    className={cn(
+                      'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
+                      isWorkingCell && 'bg-muted'
+                    )}
+                  >
+                    <span className="text-[8px] font-mono text-muted-foreground/30">
+                      {colLabel.toUpperCase()}
+                      {rowLabel}
+                    </span>
+                  </div>
+                );
+              })}
             </>
           ))}
         </div>
