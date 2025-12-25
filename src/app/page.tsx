@@ -14,6 +14,7 @@ import { useState } from 'react';
 import { words, hints, lockedCells } from '@/lib/data';
 import type { Word } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import React from 'react';
 
 function MinesweeperGrid() {
   const gridSize = 14;
@@ -78,7 +79,7 @@ function MinesweeperGrid() {
           ))}
           {/* Grid rows with labels */}
           {rowLabels.map((rowLabel) => (
-            <>
+            <React.Fragment key={rowLabel}>
               {/* Row label */}
               <div
                 key={`label-${rowLabel}`}
@@ -126,7 +127,7 @@ function MinesweeperGrid() {
                   </div>
                 );
               })}
-            </>
+            </React.Fragment>
           ))}
         </div>
       </CardContent>
