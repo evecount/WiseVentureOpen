@@ -23,10 +23,14 @@ function MinesweeperGrid() {
   const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
 
   const workingCells = [
-    'a1', 'a2', 'a3', 'a4', 'a5', // Word 1
-    'c1', 'c2', 'c3',             // Word 2
-    'j1', 'j2', 'j3',             // Word 3
-    'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9' // Word 4
+    'a1', 'a3', 'a4', 'a5', // Word 1 (a2 is part of word 8)
+    'c1', 'c2', 'c3', // Word 2
+    'j1', 'j2', 'j3', // Word 3
+    'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', // Word 4
+    'n1', 'n2', 'n3', // Word 5
+    'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', // Word 6
+    'j7', 'j8', 'j9', 'j10', 'j11', // Word 7
+    'a2', 'b2', 'c2', 'd2', // Word 8
   ];
 
   return (
