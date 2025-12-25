@@ -90,12 +90,15 @@ function MinesweeperGrid() {
               {colLabels.map((colLabel) => {
                 const cellId = `${colLabel}${rowLabel}`;
                 const isWorkingCell = workingCells.includes(cellId);
+                const isNotB = lockedCells[cellId] === 'B';
+
                 return (
                   <div
                     key={cellId}
                     className={cn(
                       'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
-                      isWorkingCell && 'bg-muted'
+                      isWorkingCell && 'bg-muted',
+                      isNotB && 'bg-destructive'
                     )}
                   >
                     <span className="text-[8px] font-mono text-muted-foreground/30">
