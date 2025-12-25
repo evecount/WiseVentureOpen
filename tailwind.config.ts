@@ -12,6 +12,7 @@ export default {
     extend: {
       gridTemplateColumns: {
         '14': 'repeat(14, minmax(0, 1fr))',
+        '15': 'auto repeat(14, minmax(0, 1fr))',
       },
       fontFamily: {
         body: ['Inter', 'sans-serif'],

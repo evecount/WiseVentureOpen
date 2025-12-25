@@ -16,7 +16,10 @@ import type { Word } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
 function MinesweeperGrid() {
-  const grid_size = 14;
+  const gridSize = 14;
+  const colLabels = Array.from({ length: gridSize }, (_, i) => String.fromCharCode('a'.charCodeAt(0) + i));
+  const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
+
   return (
     <Card>
       <CardHeader>
@@ -26,17 +29,35 @@ function MinesweeperGrid() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className={`grid grid-cols-14 gap-1`}>
-          {Array.from({ length: grid_size * grid_size }).map((_, i) => (
-            <div
-              key={i}
-              className="w-full aspect-square bg-card-foreground/10 hover:bg-card-foreground/20 cursor-pointer rounded-sm"
-            ></div>
+        <div className="grid grid-cols-15 gap-1">
+          {/* Top-left empty cell */}
+          <div />
+          {/* Column labels */}
+          {colLabels.map((label) => (
+            <div key={label} className="flex items-center justify-center text-xs font-mono text-muted-foreground">
+              {label}
+            </div>
+          ))}
+          {/* Grid rows with labels */}
+          {rowLabels.map((label) => (
+            <>
+              {/* Row label */}
+              <div key={`label-${label}`} className="flex items-center justify-center text-xs font-mono text-muted-foreground">
+                {label}
+              </div>
+              {/* Grid cells */}
+              {Array.from({ length: gridSize }).map((_, i) => (
+                <div
+                  key={`${label}-${i}`}
+                  className="w-full aspect-square bg-card-foreground/10 hover:bg-card-foreground/20 cursor-pointer rounded-sm"
+                />
+              ))}
+            </>
           ))}
         </div>
       </CardContent>
     </Card>
-  )
+  );
 }
 
 export default function CypherPage() {
@@ -150,7 +171,7 @@ export default function CypherPage() {
               <CardDescription>
                 12 available hints for the 15 words. Which one goes where?
               </CardDescription>
-            </CardHeader>
+            </Header>
             <CardContent>
               <div className="flex flex-wrap gap-2">
                 {hints.map((hint, i) => (
