@@ -111,7 +111,7 @@ function MinesweeperGrid() {
                     key={cellId}
                     className={cn(
                       'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
-                      isWorkingCell && 'bg-muted',
+                      isWorkingCell && 'bg-white',
                       isNotB && 'bg-destructive',
                       isNotE && 'bg-destructive-bright',
                       isNotG && 'bg-primary',
