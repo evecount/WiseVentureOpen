@@ -53,6 +53,9 @@ export default {
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',
         ring: 'hsl(var(--ring))',
+        'lime-green': {
+          '500': '#32CD32',
+        }
       },
       borderRadius: {
         lg: 'var(--radius)',

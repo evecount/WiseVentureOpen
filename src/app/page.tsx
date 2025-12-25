@@ -94,6 +94,7 @@ function MinesweeperGrid() {
                 const isNotE = lockedCells[cellId] === 'E';
                 const isNotG = lockedCells[cellId] === 'G';
                 const isNotJ = lockedCells[cellId] === 'J';
+                const isNotK = lockedCells[cellId] === 'K';
 
                 return (
                   <div
@@ -104,7 +105,8 @@ function MinesweeperGrid() {
                       isNotB && 'bg-destructive',
                       isNotE && 'bg-destructive-bright',
                       isNotG && 'bg-primary',
-                      isNotJ && 'bg-accent'
+                      isNotJ && 'bg-accent',
+                      isNotK && 'bg-lime-green-500'
                     )}
                   >
                     <span className="text-[8px] font-mono text-muted-foreground/30">
@@ -128,6 +130,7 @@ function LockedCellsCard() {
     if (value === 'E') return 'destructive';
     if (value === 'G') return 'default';
     if (value === 'J') return 'accent';
+    if (value === 'K') return 'secondary';
     return 'secondary';
   }
 
@@ -145,7 +148,7 @@ function LockedCellsCard() {
       <CardContent>
         <div className="flex flex-wrap gap-2">
           {Object.entries(lockedCells).map(([cell, value]) => (
-            <Badge key={cell} variant={getBadgeVariant(value)} className={cn("font-mono text-xs", value === 'E' && 'bg-destructive-bright text-destructive-foreground', value === 'J' && 'bg-accent text-accent-foreground')}>
+            <Badge key={cell} variant={getBadgeVariant(value)} className={cn("font-mono text-xs", value === 'E' && 'bg-destructive-bright text-destructive-foreground', value === 'J' && 'bg-accent text-accent-foreground', value === 'K' && 'bg-lime-green-500 text-black')}>
               {cell.toUpperCase()}: NOT {value}
             </Badge>
           ))}
