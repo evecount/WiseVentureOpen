@@ -128,7 +128,7 @@ function LockedCellsCard() {
       <CardContent>
         <div className="flex flex-wrap gap-2">
           {Object.entries(lockedCells).map(([cell, value]) => (
-            <Badge key={cell} variant="destructive" className="font-mono text-xs">
+            <Badge key={cell} variant={value === 'B' ? 'destructive' : 'secondary'} className="font-mono text-xs">
               {cell.toUpperCase()}: NOT {value}
             </Badge>
           ))}
