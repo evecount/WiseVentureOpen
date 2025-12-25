@@ -17,7 +17,9 @@ import { cn } from '@/lib/utils';
 
 function MinesweeperGrid() {
   const gridSize = 14;
-  const colLabels = Array.from({ length: gridSize }, (_, i) => String.fromCharCode('a'.charCodeAt(0) + i));
+  const colLabels = Array.from({ length: gridSize }, (_, i) =>
+    String.fromCharCode('a'.charCodeAt(0) + i)
+  );
   const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
 
   return (
@@ -34,7 +36,10 @@ function MinesweeperGrid() {
           <div />
           {/* Column labels */}
           {colLabels.map((label) => (
-            <div key={label} className="flex items-center justify-center text-xs font-mono text-muted-foreground">
+            <div
+              key={label}
+              className="flex items-center justify-center text-xs font-mono text-muted-foreground"
+            >
               {label}
             </div>
           ))}
@@ -42,18 +47,22 @@ function MinesweeperGrid() {
           {rowLabels.map((rowLabel) => (
             <>
               {/* Row label */}
-              <div key={`label-${rowLabel}`} className="flex items-center justify-center text-xs font-mono text-muted-foreground">
+              <div
+                key={`label-${rowLabel}`}
+                className="flex items-center justify-center text-xs font-mono text-muted-foreground"
+              >
                 {rowLabel}
               </div>
               {/* Grid cells */}
               {colLabels.map((colLabel, colIndex) => (
                 <div
                   key={`${rowLabel}-${colIndex}`}
-                  className="relative w-full aspect-square bg-card-foreground/10 hover:bg-card-foreground/20 cursor-pointer rounded-sm flex items-center justify-center"
+                  className="relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20"
                 >
-                    <span className="text-muted-foreground/30 text-[8px] font-mono">
-                        {colLabel.toUpperCase()}{rowLabel}
-                    </span>
+                  <span className="text-[8px] font-mono text-muted-foreground/30">
+                    {colLabel.toUpperCase()}
+                    {rowLabel}
+                  </span>
                 </div>
               ))}
             </>
@@ -70,7 +79,7 @@ export default function CypherPage() {
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <header>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tighter">
+        <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
           Cypher Master
         </h1>
         <p className="text-sm text-muted-foreground">
@@ -78,7 +87,7 @@ export default function CypherPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="lg:col-span-1">
           <MinesweeperGrid />
         </div>
@@ -96,7 +105,7 @@ export default function CypherPage() {
                   <div
                     key={word.id}
                     className={cn(
-                      'flex justify-between items-center p-3 rounded-lg cursor-pointer transition-colors',
+                      'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
                       selectedWord?.id === word.id
                         ? 'bg-accent'
                         : 'hover:bg-accent/50'
@@ -111,7 +120,7 @@ export default function CypherPage() {
                         {Array.from({ length: word.length }).map((_, i) => (
                           <div
                             key={i}
-                            className="w-8 h-8 border-b-2 border-primary flex items-center justify-center font-mono text-xl"
+                            className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
                           >
                             {word.solution[i] || ''}
                           </div>
@@ -127,7 +136,7 @@ export default function CypherPage() {
             </CardContent>
           </Card>
         </div>
-        <div className="lg:col-span-1 space-y-6">
+        <div className="space-y-6 lg:col-span-1">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
@@ -149,14 +158,19 @@ export default function CypherPage() {
                 selectedWord.solves.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
                     {selectedWord.solves.map((solve, i) => (
-                      <Badge key={i} variant="secondary" className="text-base font-mono">
+                      <Badge
+                        key={i}
+                        variant="secondary"
+                        className="font-mono text-base"
+                      >
                         {solve}
                       </Badge>
                     ))}
                   </div>
                 ) : (
                   <p className="text-sm text-muted-foreground">
-                    No potential solutions identified yet for this word based on current rules.
+                    No potential solutions identified yet for this word based
+                    on current rules.
                   </p>
                 )
               ) : (
@@ -175,7 +189,7 @@ export default function CypherPage() {
               <CardDescription>
                 12 available hints for the 15 words. Which one goes where?
               </CardDescription>
-            </Header>
+            </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2">
                 {hints.map((hint, i) => (
