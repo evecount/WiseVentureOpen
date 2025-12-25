@@ -15,6 +15,30 @@ import { words, hints } from '@/lib/data';
 import type { Word } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
+function MinesweeperGrid() {
+  const grid_size = 14;
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Elimination Grid</CardTitle>
+        <CardDescription>
+          A 14x14 grid for visual puzzle solving.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className={`grid grid-cols-14 gap-1`}>
+          {Array.from({ length: grid_size * grid_size }).map((_, i) => (
+            <div
+              key={i}
+              className="w-full aspect-square bg-card-foreground/10 hover:bg-card-foreground/20 cursor-pointer rounded-sm"
+            ></div>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 export default function CypherPage() {
   const [selectedWord, setSelectedWord] = useState<Word | null>(words[0]);
 
@@ -29,8 +53,11 @@ export default function CypherPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div>
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-1">
+          <MinesweeperGrid />
+        </div>
+        <div className="lg:col-span-1">
           <Card>
             <CardHeader>
               <CardTitle>Word Grid</CardTitle>
@@ -75,7 +102,7 @@ export default function CypherPage() {
             </CardContent>
           </Card>
         </div>
-        <div className="space-y-6">
+        <div className="lg:col-span-1 space-y-6">
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
