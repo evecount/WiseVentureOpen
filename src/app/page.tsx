@@ -91,6 +91,7 @@ function MinesweeperGrid() {
                 const cellId = `${colLabel}${rowLabel}`;
                 const isWorkingCell = workingCells.includes(cellId);
                 const isNotB = lockedCells[cellId] === 'B';
+                const isNotE = lockedCells[cellId] === 'E';
 
                 return (
                   <div
@@ -98,7 +99,7 @@ function MinesweeperGrid() {
                     className={cn(
                       'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
                       isWorkingCell && 'bg-muted',
-                      isNotB && 'bg-destructive'
+                      (isNotB || isNotE) && 'bg-destructive'
                     )}
                   >
                     <span className="text-[8px] font-mono text-muted-foreground/30">
