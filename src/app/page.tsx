@@ -9,9 +9,9 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Lightbulb, BookOpen } from 'lucide-react';
+import { Lightbulb, BookOpen, Lock } from 'lucide-react';
 import { useState } from 'react';
-import { words, hints } from '@/lib/data';
+import { words, hints, lockedCells } from '@/lib/data';
 import type { Word } from '@/lib/types';
 import { cn } from '@/lib/utils';
 
@@ -112,6 +112,32 @@ function MinesweeperGrid() {
     </Card>
   );
 }
+
+function LockedCellsCard() {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          <Lock className="h-5 w-5" />
+          Locked Cells
+        </CardTitle>
+        <CardDescription>
+          Constraints applied to specific cells.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-wrap gap-2">
+          {Object.entries(lockedCells).map(([cell, value]) => (
+            <Badge key={cell} variant="destructive" className="font-mono text-xs">
+              {cell.toUpperCase()}: NOT {value}
+            </Badge>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 
 export default function CypherPage() {
   const [selectedWord, setSelectedWord] = useState<Word | null>(words[0]);
@@ -240,6 +266,7 @@ export default function CypherPage() {
               </div>
             </CardContent>
           </Card>
+          <LockedCellsCard />
         </div>
       </div>
     </div>
