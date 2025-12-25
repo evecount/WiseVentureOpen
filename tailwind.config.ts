@@ -48,6 +48,7 @@ export default {
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
+          bright: 'hsl(var(--destructive-bright))',
         },
         border: 'hsl(var(--border))',
         input: 'hsl(var(--input))',

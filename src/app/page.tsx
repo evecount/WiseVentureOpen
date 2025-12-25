@@ -99,7 +99,8 @@ function MinesweeperGrid() {
                     className={cn(
                       'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
                       isWorkingCell && 'bg-muted',
-                      (isNotB || isNotE) && 'bg-destructive'
+                      isNotB && 'bg-destructive',
+                      isNotE && 'bg-destructive-bright'
                     )}
                   >
                     <span className="text-[8px] font-mono text-muted-foreground/30">
