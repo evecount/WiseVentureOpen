@@ -103,6 +103,8 @@ function MinesweeperGrid() {
                 const isNotT = lockedCells[cellId] === 'T';
                 const isNotU = lockedCells[cellId] === 'U';
                 const isNotV = lockedCells[cellId] === 'V';
+                const isNotX = lockedCells[cellId] === 'X';
+                const isNotZ = lockedCells[cellId] === 'Z';
 
                 return (
                   <div
@@ -121,7 +123,9 @@ function MinesweeperGrid() {
                       isNotQ && 'bg-sky-blue-500',
                       isNotT && 'bg-cyan-500',
                       isNotU && 'bg-dark-blue-500',
-                      isNotV && 'bg-violet-500'
+                      isNotV && 'bg-violet-500',
+                      isNotX && 'bg-deep-purple-500',
+                      isNotZ && 'bg-hot-pink-500'
                     )}
                   >
                     <span className="text-[8px] font-mono text-muted-foreground/30">
@@ -145,14 +149,6 @@ function LockedCellsCard() {
     if (value === 'E') return 'destructive';
     if (value === 'G') return 'default';
     if (value === 'J') return 'accent';
-    if (value === 'K') return 'secondary';
-    if (value === 'M') return 'secondary';
-    if (value === 'N') return 'secondary';
-    if (value === 'O') return 'secondary';
-    if (value === 'Q') return 'secondary';
-    if (value === 'T') return 'secondary';
-    if (value === 'U') return 'secondary';
-    if (value === 'V') return 'secondary';
     return 'secondary';
   }
 
@@ -170,7 +166,7 @@ function LockedCellsCard() {
       <CardContent>
         <div className="flex flex-wrap gap-2">
           {Object.entries(lockedCells).map(([cell, value]) => (
-            <Badge key={cell} variant={getBadgeVariant(value)} className={cn("font-mono text-xs", value === 'E' && 'bg-destructive-bright text-destructive-foreground', value === 'G' && 'bg-primary text-primary-foreground', value === 'J' && 'bg-accent text-accent-foreground', value === 'K' && 'bg-lime-green-500 text-black', value === 'M' && 'bg-dark-green-500 text-white', value === 'N' && 'bg-light-green-500 text-black', value === 'O' && 'bg-teal-500 text-white', value === 'Q' && 'bg-sky-blue-500 text-black', value === 'T' && 'bg-cyan-500 text-black', value === 'U' && 'bg-dark-blue-500 text-white', value === 'V' && 'bg-violet-500 text-white')}>
+            <Badge key={cell} variant={getBadgeVariant(value)} className={cn("font-mono text-xs", value === 'E' && 'bg-destructive-bright text-destructive-foreground', value === 'G' && 'bg-primary text-primary-foreground', value === 'J' && 'bg-accent text-accent-foreground', value === 'K' && 'bg-lime-green-500 text-black', value === 'M' && 'bg-dark-green-500 text-white', value === 'N' && 'bg-light-green-500 text-black', value === 'O' && 'bg-teal-500 text-white', value === 'Q' && 'bg-sky-blue-500 text-black', value === 'T' && 'bg-cyan-500 text-black', value === 'U' && 'bg-dark-blue-500 text-white', value === 'V' && 'bg-violet-500 text-white', value === 'X' && 'bg-deep-purple-500 text-white', value === 'Z' && 'bg-hot-pink-500 text-black')}>
               {cell.toUpperCase()}: NOT {value}
             </Badge>
           ))}

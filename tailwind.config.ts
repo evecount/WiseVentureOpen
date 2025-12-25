@@ -76,6 +76,12 @@ export default {
         },
         'violet': {
             '500': '#8A2BE2'
+        },
+        'deep-purple': {
+          '500': '#4B0082'
+        },
+        'hot-pink': {
+          '500': '#FF69B4'
         }
       },
       borderRadius: {
