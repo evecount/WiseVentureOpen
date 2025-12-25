@@ -39,18 +39,22 @@ function MinesweeperGrid() {
             </div>
           ))}
           {/* Grid rows with labels */}
-          {rowLabels.map((label) => (
+          {rowLabels.map((rowLabel) => (
             <>
               {/* Row label */}
-              <div key={`label-${label}`} className="flex items-center justify-center text-xs font-mono text-muted-foreground">
-                {label}
+              <div key={`label-${rowLabel}`} className="flex items-center justify-center text-xs font-mono text-muted-foreground">
+                {rowLabel}
               </div>
               {/* Grid cells */}
-              {Array.from({ length: gridSize }).map((_, i) => (
+              {colLabels.map((colLabel, colIndex) => (
                 <div
-                  key={`${label}-${i}`}
-                  className="w-full aspect-square bg-card-foreground/10 hover:bg-card-foreground/20 cursor-pointer rounded-sm"
-                />
+                  key={`${rowLabel}-${colIndex}`}
+                  className="relative w-full aspect-square bg-card-foreground/10 hover:bg-card-foreground/20 cursor-pointer rounded-sm flex items-center justify-center"
+                >
+                    <span className="text-muted-foreground/30 text-[8px] font-mono">
+                        {colLabel.toUpperCase()}{rowLabel}
+                    </span>
+                </div>
               ))}
             </>
           ))}
