@@ -68,6 +68,9 @@ export default {
         'sky-blue': {
           '500': '#87CEEB',
         },
+        'cyan': {
+            '500': '#00FFFF'
+        }
       },
       borderRadius: {
         lg: 'var(--radius)',
