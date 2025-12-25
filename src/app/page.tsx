@@ -23,14 +23,36 @@ function MinesweeperGrid() {
   const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
 
   const workingCells = [
-    'a1', 'a3', 'a4', 'a5', // Word 1 (a2 is part of word 8)
-    'c1', 'c2', 'c3', // Word 2
-    'j1', 'j2', 'j3', // Word 3
-    'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', // Word 4
-    'n1', 'n2', 'n3', // Word 5
-    'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14', // Word 6
-    'j7', 'j8', 'j9', 'j10', 'j11', // Word 7
-    'a2', 'b2', 'c2', 'd2', // Word 8
+    // Word 1
+    'a1', 'a2', 'a3', 'a4', 'a5',
+    // Word 2
+    'c1', 'c2', 'c3',
+    // Word 3
+    'j1', 'j2', 'j3',
+    // Word 4
+    'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9',
+    // Word 5
+    'n1', 'n2', 'n3',
+    // Word 6
+    'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14',
+    // Word 7
+    'j7', 'j8', 'j9', 'j10', 'j11',
+    // Word 8
+    'a2', 'b2', 'c2', 'd2',
+    // Word 9
+    'e3', 'f3', 'g3', 'h3', 'i3', 'j3', 'k3', 'l3', 'm3', 'n3',
+    // Word 10
+    'd5', 'e5', 'f5', 'g5', 'h5', 'i5', 'j5', 'k5', 'l5', 'm5',
+    // Word 11
+    'c8', 'd8', 'e8', 'f8', 'g8', 'h8', 'i8', 'j8', 'k8', 'l8',
+    // Word 12
+    'a10', 'b10', 'c10',
+    // Word 13
+    'g11', 'h11', 'i11', 'j11',
+    // Word 14
+    'b12', 'c12', 'd12', 'e12', 'f12',
+    // Word 15
+    'b14', 'c14',
   ];
 
   return (
@@ -55,7 +77,7 @@ function MinesweeperGrid() {
             </div>
           ))}
           {/* Grid rows with labels */}
-          {rowLabels.map((rowLabel, rowIndex) => (
+          {rowLabels.map((rowLabel) => (
             <>
               {/* Row label */}
               <div
@@ -65,12 +87,12 @@ function MinesweeperGrid() {
                 {rowLabel}
               </div>
               {/* Grid cells */}
-              {colLabels.map((colLabel, colIndex) => {
+              {colLabels.map((colLabel) => {
                 const cellId = `${colLabel}${rowLabel}`;
                 const isWorkingCell = workingCells.includes(cellId);
                 return (
                   <div
-                    key={`${rowLabel}-${colIndex}`}
+                    key={cellId}
                     className={cn(
                       'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
                       isWorkingCell && 'bg-muted'
