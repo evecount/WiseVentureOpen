@@ -4,4 +4,11 @@ export interface Word {
     length: number;
     hint?: string;
     solution: string[];
+    solves: string[];
+}
+
+export interface GridCell {
+    value: string | number | null;
+    type: 'letter' | 'number' | 'empty' | 'reference';
+    color?: string; // e.g., 'bg-pink-400'
 }
