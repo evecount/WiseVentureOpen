@@ -64,6 +64,9 @@ export default {
         },
         'teal': {
           '500': '#008080'
+        },
+        'sky-blue': {
+          '500': '#87CEEB'
         }
       },
       borderRadius: {
