@@ -1,13 +1,11 @@
-import type { Metadata } from "next";
-import "./globals.css";
-import { Toaster } from "@/components/ui/toaster";
-import { AppSidebar } from "@/components/layout/sidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
-import { AppHeader } from "@/components/layout/header";
+
+import type { Metadata } from 'next';
+import './globals.css';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: "Converso",
-  description: "The AI Outreach Platform",
+  title: 'Cypher Master',
+  description: 'A tool to solve the 15-word cypher.',
 };
 
 export default function RootLayout({
@@ -19,20 +17,20 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin=""
+        />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap"
           rel="stylesheet"
         ></link>
       </head>
       <body className="font-body antialiased">
-        <SidebarProvider>
-          <AppSidebar />
-          <div className="flex flex-col md:ml-[--sidebar-width]">
-            <AppHeader />
-            <main className="flex-1 p-4 pt-2 md:p-6 md:pt-4">{children}</main>
-          </div>
-        </SidebarProvider>
+        <main className="min-h-screen bg-background text-foreground">
+          {children}
+        </main>
         <Toaster />
       </body>
     </html>
