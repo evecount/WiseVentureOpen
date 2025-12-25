@@ -58,6 +58,9 @@ export default {
         },
         'dark-green': {
           '500': '#006400',
+        },
+        'light-green': {
+          '500': '#90EE90',
         }
       },
       borderRadius: {
