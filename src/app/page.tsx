@@ -19,17 +19,17 @@ const puzzleGrid = [
     // Row 1
     ['B', {v: null, c: 'purple'}, {v: 'C1'}, {v: 27}, {v: 31, b: true}, {v: 37}, {v: 36}, {v: 16}, {v: 26}, {v: 'T', c: 'blue'}, {v: 1}, {v: 41}, {v: 'L1'}, {v: null, c: 'gray'}, {v: null, c: 'red'}],
     // Row 2
-    ['E', {v: 'Z', c: 'purple'}, {v: 'Z', c: 'purple'}, {v: 'Z', c: 'purple'}, {v: 'D2'}, {v: 44}, {v: 34}, {v: 10}, {v: 43}, {v: 8}, {v: 12}, {v: 30}, {v: 'L2'}, {v: null, c: 'red'}, {v: 'B', c: 'red'}],
+    ['E', {v: 'E', c: 'purple'}, {v: 'E', c: 'purple'}, {v: 'E', c: 'purple'}, {v: 'D2'}, {v: 44}, {v: 34}, {v: 10}, {v: 43}, {v: 8}, {v: 12}, {v: 30}, {v: 'L2'}, {v: null, c: 'red'}, {v: 'B', c: 'red'}],
     // Row 3
     ['G', {v: 'A3'}, {v: 10}, {v: 'E', c: 'pink'}, {v: 42}, {v: 'E1'}, {v: 'E', c: 'pink'}, {v: 'G3'}, {v: 'K', c: 'purple'}, {v: 13}, {v: 'J3'}, {v: 'B', c: 'red'}, {v: 'L3'}, {v: 'M', c: 'blue'}, {v: 'U', c: 'blue'}],
     // Row 4
     ['J', {v: 'A4'}, {v: 28}, {v: 20}, {v: 41}, {v: 29}, {v: 7}, {v: 39}, {v: 44}, {v: 25}, {v: 40}, {v: 45}, {v: 'G', c: 'pink'}, {v: 44}, {v: 37}],
     // Row 5
-    ['K', {v: 'M', c: 'green'}, {v: 45}, {v: 27}, {v: 'D5'}, {v: 'Z', c: 'pink'}, {v: 'G', c: 'pink'}, {v: 'M', c: 'pink'}, {v: null}, {v: 'T', c: 'blue'}, {v: 'Q', c: 'blue'}, {v: 'O', c: 'blue'}, {v: 'M5'}, {v: 10}, {v: null}],
+    ['K', {v: 'M', c: 'green'}, {v: 45}, {v: 27}, {v: 'D5'}, {v: 'E', c: 'pink'}, {v: 'G', c: 'pink'}, {v: 'M', c: 'pink'}, {v: null}, {v: 'T', c: 'blue'}, {v: 'Q', c: 'blue'}, {v: 'O', c: 'blue'}, {v: 'M5'}, {v: 10}, {v: null}],
     // Row 6
     ['M', {v: null}, {v: 7}, {v: 21}, {v: 'V', c: 'purple'}, {v: 8}, {v: 35}, {v: 25}, {v: 7}, {v: 22}, {v: 42}, {v: 35}, {v: 42}, {v: 'E', c: 'pink'}, {v: 31, b: true}],
     // Row 7
-    ['N', {v: null}, {v: 26}, {v: 44}, {v: 'D7'}, {v: 32}, {v: 16}, {v: 35}, {v: 26}, {v: 30}, {v: 38}, {v: 'Z', c: 'pink'}, {v: 36}, {v: null}, {v: 33}],
+    ['N', {v: null}, {v: 26}, {v: 44}, {v: 'D7'}, {v: 32}, {v: 16}, {v: 35}, {v: 26}, {v: 30}, {v: 38}, {v: 'E', c: 'pink'}, {v: 36}, {v: null}, {v: 33}],
     // Row 8
     ['O', {v: null}, {v: 27}, {v: 29}, {v: 'Q', c: 'green'}, {v: 26}, {v: 'O', c: 'pink'}, {v: 'N', c: 'pink'}, {v: 'U', c: 'pink'}, {v: 'B', c: 'pink'}, {v: null}, {v: 'J8'}, {v: 'K8'}, {v: 'L8'}, {v: 36}, {v: 40}],
     // Row 9
@@ -41,9 +41,9 @@ const puzzleGrid = [
     // Row 12
     ['V', {v: null}, {v: 'B12'}, {v: 'E', c: 'pink'}, {v: 'D12'}, {v: 'K', c: 'green'}, {v: 'F12'}, {v: 15}, {v: 37}, {v: 15}, {v: 20}, {v: 17}, {v: 22}, {v: 20}, {v: 41}, {v: null}],
     // Row 13
-    ['Z', {v: null}, {v: 'A13'}, {v: null}, {v: 40}, {v: 20}, {v: 33}, {v: 31, b: true}, {v: 21}, {v: 41}, {v: 38}, {v: 16}, {v: 10}, {v: 21}, {v: 18}, {v: null}],
+    ['E', {v: null}, {v: 'A13'}, {v: null}, {v: 40}, {v: 20}, {v: 33}, {v: 31, b: true}, {v: 21}, {v: 41}, {v: 38}, {v: 16}, {v: 10}, {v: 21}, {v: 18}, {v: null}],
     // Row 14
-    [null, {v: 'Z', c: 'purple'}, {v: null}, {v: 'C14'}, {v: 16}, {v: 42}, {v: 'F14'}, {v: 29}, {v: 36}, {v: 28}, {v: 39}, {v: 'K14'}, {v: 17}, {v: 33}, {v: 34}, {v: null}],
+    [null, {v: 'E', c: 'purple'}, {v: null}, {v: 'C14'}, {v: 16}, {v: 42}, {v: 'F14'}, {v: 29}, {v: 36}, {v: 28}, {v: 39}, {v: 'K14'}, {v: 17}, {v: 33}, {v: 34}, {v: null}],
 ];
 
 const colorMap: { [key: string]: string } = {
