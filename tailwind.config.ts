@@ -70,6 +70,9 @@ export default {
         },
         'cyan': {
             '500': '#00FFFF'
+        },
+        'dark-blue': {
+          '500': '#00008B'
         }
       },
       borderRadius: {
