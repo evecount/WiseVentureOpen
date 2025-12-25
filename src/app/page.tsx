@@ -92,6 +92,7 @@ function MinesweeperGrid() {
                 const isWorkingCell = workingCells.includes(cellId);
                 const isNotB = lockedCells[cellId] === 'B';
                 const isNotE = lockedCells[cellId] === 'E';
+                const isNotG = lockedCells[cellId] === 'G';
 
                 return (
                   <div
@@ -100,7 +101,8 @@ function MinesweeperGrid() {
                       'relative flex w-full cursor-pointer items-center justify-center rounded-sm bg-card-foreground/10 aspect-square hover:bg-card-foreground/20',
                       isWorkingCell && 'bg-muted',
                       isNotB && 'bg-destructive',
-                      isNotE && 'bg-destructive-bright'
+                      isNotE && 'bg-destructive-bright',
+                      isNotG && 'bg-primary'
                     )}
                   >
                     <span className="text-[8px] font-mono text-muted-foreground/30">
@@ -119,6 +121,13 @@ function MinesweeperGrid() {
 }
 
 function LockedCellsCard() {
+  const getBadgeVariant = (value: string) => {
+    if (value === 'B') return 'destructive';
+    if (value === 'E') return 'destructive'; // No bright red variant for badge
+    if (value === 'G') return 'default'; // default uses primary color (orange)
+    return 'secondary';
+  }
+
   return (
     <Card>
       <CardHeader>
@@ -133,7 +142,7 @@ function LockedCellsCard() {
       <CardContent>
         <div className="flex flex-wrap gap-2">
           {Object.entries(lockedCells).map(([cell, value]) => (
-            <Badge key={cell} variant={value === 'B' ? 'destructive' : 'secondary'} className="font-mono text-xs">
+            <Badge key={cell} variant={getBadgeVariant(value)} className={cn("font-mono text-xs", value === 'E' && 'bg-destructive-bright text-destructive-foreground')}>
               {cell.toUpperCase()}: NOT {value}
             </Badge>
           ))}
