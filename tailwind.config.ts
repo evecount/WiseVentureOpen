@@ -74,8 +74,8 @@ export default {
         'dark-blue': {
           '500': '#00008B'
         },
-        'lavender': {
-            '500': '#E6E6FA'
+        'violet': {
+            '500': '#8A2BE2'
         }
       },
       borderRadius: {
