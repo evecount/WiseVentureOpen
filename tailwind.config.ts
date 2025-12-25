@@ -55,6 +55,9 @@ export default {
         ring: 'hsl(var(--ring))',
         'lime-green': {
           '500': '#32CD32',
+        },
+        'dark-green': {
+          '500': '#006400',
         }
       },
       borderRadius: {
