@@ -29,8 +29,7 @@ const cellToWordMap: Record<string, number> = {
   n1: 5, n2: 5,
   c6: 6, c7: 6, c8: 6, c9: 6, c11: 6, c13: 6,
   e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9,
-  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, j5: 10, k5: 10, m5: 10,
-  e8: 11, f8: 11, g8: 11, h8: 11, i8: 11, j8: 11, k8: 11, l8: 11,
+  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, k5: 10, m5: 10,
   g11: 13, h11: 13, i11: 13,
   b12: 14, d12: 14, e12: 14, f12: 14,
   b14: 15
@@ -48,10 +47,8 @@ const intersections: Record<string, number[]> = {
     c12: [6, 14],
     c14: [6, 15],
     l5: [4, 10],
-    j7: [7], 
     j8: [7, 11],
-    j9: [7],
-    j10: [7],
+    l8: [4, 11],
     j11: [7, 13]
 };
 
@@ -102,8 +99,8 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             
-            // Explicitly define vertical words based on how they are laid out in a typical crossword
-            const verticalWordIds = [6, 7, 8, 12, 15]; 
+            // Explicitly define vertical words
+            const verticalWordIds = [6, 7, 8, 11, 12, 14, 15]; 
             const isVertical = word ? verticalWordIds.includes(word.id) : false;
 
 
@@ -114,7 +111,7 @@ const wordIdToCells = (() => {
                 }
                 return aLetter.localeCompare(bLetter);
             } else {
-                // For horizontal words, sort by letter first, then by number
+                // For horizontal words, sort by number first (if same letter), then by letter
                 if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
                 return aNum - bNum;
             }
