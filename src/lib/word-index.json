@@ -1,0 +1,68 @@
+
+[
+  {
+    "hint": "Think of royalty",
+    "words": {
+      "2-3": [],
+      "4": ["King", "Duke", "Earl"],
+      "5": ["Queen", "Regal", "Crown"],
+      "6": ["Prince", "Regent", "Throne"],
+      "7": ["MAJESTY", "Monarch", "Sceptre"],
+      "8": ["Princess", "Highness", "MONARCHY"],
+      "9": ["SOVEREIGN", "Majesties"],
+      "10": ["Aristocrat", "Coronation"]
+    }
+  },
+  {
+    "hint": "Follow the rules",
+    "words": {
+      "2-3": ["Law"],
+      "4": ["LAWS", "Rule", "Obey"],
+      "5": ["Legal", "Norms", "Order"],
+      "6": ["Comply", "Canons"],
+      "7": ["Statues", "Decree"],
+      "8": ["PROTOCOL", "Statutes", "Standard"],
+      "9": ["Protocols", "Procedure"],
+      "10": ["GUIDELINES", "Compliance", "Directions"]
+    }
+  },
+  {
+    "hint": "Children's books",
+    "words": {
+      "2-3": ["OZ"],
+      "4": ["Book", "Page"],
+      "5": ["Tales", "Story"],
+      "6": ["Fables", "Rhymes", "Morals"],
+      "7": ["Stories", "Fiction"],
+      "8": ["EDITIONS", "Pictures"],
+      "9": ["Fairytale"],
+      "10": ["LITERATURE", "Fairytales", "Characters"]
+    }
+  },
+  {
+    "hint": "Discover the journey",
+    "words": {
+      "2-3": [],
+      "4": ["Trip", "Tour", "Trek"],
+      "5": ["Route", "Quest"],
+      "6": ["Travel", "Voyage"],
+      "7": ["Odyssey", "Passage"],
+      "8": ["Crossing"],
+      "9": ["Adventure"],
+      "10": ["NAVIGATION", "Expedition", "Pilgrimage"]
+    }
+  },
+  {
+    "hint": "Think about population",
+    "words": {
+      "2-3": ["Men"],
+      "4": ["Folk"],
+      "5": ["Crowd", "World"],
+      "6": ["People", "Census", "Masses"],
+      "7": [],
+      "8": [],
+      "9": [],
+      "10": []
+    }
+  }
+]
