@@ -28,12 +28,11 @@ const cellToWordMap: Record<string, number> = {
   j1: 3, j2: 3,
   l1: 4, l2: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
-  c6: 6, c7: 6, c8: 6, c9: 6,
+  c6: 6, c7: 6, c8: 6, c9: 6, c13: 6,
   e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9,
   g11: 13, h11: 13, i11: 13,
   b12: 14, d12: 14, e12: 14, f12: 14,
-  b14: 15,
-  j7: 7, j9: 7, j10: 7
+  b14: 15
 };
 
 
@@ -43,30 +42,12 @@ const intersections: Record<string, number[]> = {
     c2: [2, 8],
     j3: [3, 9],
     l3: [4, 9],
-    l5: [4, 10],
-    l8: [4, 11],
     n3: [5, 9],
     c10: [6, 12],
     c12: [6, 14],
-    c14: [6, 15],
-    j8: [7, 11],
     j11: [7, 13],
-    e5: [10],
-    f5: [10],
-    g5: [10],
-    h5: [10],
-    i5: [10],
-    j5: [10],
-    k5: [10],
-    m5: [10],
-    e8: [11],
-    f8: [11],
-    g8: [11],
-    h8: [11],
-    i8: [11],
-    k8: [11],
-    a10: [12],
-    d5: [10]
+    l5: [4, 10],
+    l8: [4, 11]
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -117,7 +98,7 @@ const wordIdToCells = (() => {
             const word = words.find(w => w.id === Number(wordId));
             
             // Explicitly define vertical words
-            const verticalWordIds = [8, 12, 15]; // Word 6, 7, 11 are also vertical but span one column
+            const verticalWordIds = [8, 12, 15]; 
             const isVertical = word ? (word.id === 6 || word.id === 7 || word.id === 11 || verticalWordIds.includes(word.id)) : false;
 
 
@@ -129,8 +110,8 @@ const wordIdToCells = (() => {
                 return aLetter.localeCompare(bLetter);
             } else {
                 // For horizontal words, sort by number first (if same letter), then by letter
-                if (aNum !== bNum) return aNum - bNum;
-                return aLetter.localeCompare(bLetter);
+                if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
+                return aNum - bNum;
             }
         });
     }
