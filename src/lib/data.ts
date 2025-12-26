@@ -1,21 +1,22 @@
+
 import type { Word, GridCell } from './types';
 
 export const words: Word[] = [
-    { id: 1, length: 5, solution: ['', '', '', '', ''], solves: [] },
-    { id: 2, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 3, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 4, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 5, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 6, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 7, length: 7, solution: ['E', '', '', '', '', '', ''], solves: [] },
-    { id: 8, length: 4, solution: ['E', 'E', 'E', 'K'], solves: [] },
-    { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 10, length: 10, solution: ['', 'E', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 11, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 12, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 13, length: 4, solution: ['', '', '', ''], solves: [] },
-    { id: 14, length: 5, solution: ['', '', '', '', ''], solves: [] },
-    { id: 15, length: 2, solution: ['', ''], solves: [] },
+    { id: 1, length: 5, solution: ['', '', '', '', ''], solves: ["HAPPY", "SADLY", "MADLY"] },
+    { id: 2, length: 3, solution: ['', '', ''], solves: ["JOY", "FUN", "CRY"] },
+    { id: 3, length: 3, solution: ['', '', ''], solves: ["CAT", "DOG", "PIG"] },
+    { id: 4, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: ["BEAUTIFUL", "WONDERFUL"] },
+    { id: 5, length: 3, solution: ['', '', ''], solves: ["RUN", "WALK", "JOG"] },
+    { id: 6, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: ["VERTICAL", "STANDUP"] },
+    { id: 7, length: 7, solution: ['E', '', '', '', '', '', ''], solves: ["EXAMPLE", "EXERCISE"] },
+    { id: 8, length: 4, solution: ['E', 'E', 'E', 'K'], solves: ["SEEK", "PEEK", "MEEK"] },
+    { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: ["HORIZONTAL", "EVERYWHERE"] },
+    { id: 10, length: 10, solution: ['', 'E', '', '', '', '', '', '', '', ''], solves: ["DEPENDENCE", "PRESENCE"] },
+    { id: 11, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: ["CONNECTION", "RELATION"] },
+    { id: 12, length: 3, solution: ['', '', ''], solves: ["ALE", "BEG", "CAB"] },
+    { id: 13, length: 4, solution: ['', '', '', ''], solves: ["FOUR", "FIVE", "NINE"] },
+    { id: 14, length: 5, solution: ['', '', '', '', ''], solves: ["ABOVE", "BELOW", "AFTER"] },
+    { id: 15, length: 2, solution: ['', ''], solves: ["UP", "DO", "IN"] },
 ];
 
 export const hints: string[] = [
@@ -72,3 +73,4 @@ export const lockedCells: Record<string, string> = {
     "b14": "T",
     "e12": "K"
 };
+
