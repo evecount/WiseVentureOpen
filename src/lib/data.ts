@@ -3,8 +3,8 @@ import type { Word, GridCell } from './types';
 
 export const words: Word[] = [
     { id: 1, length: 5, solution: ['', '', '', '', ''], solves: [] },
-    { id: 2, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 3, length: 3, solution: ['R', 'E', 'D'], solves: [] },
+    { id: 2, length: 3, solution: ['R', 'E', 'D'], solves: [] },
+    { id: 3, length: 3, solution: ['', '', ''], solves: [] },
     { id: 4, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 5, length: 3, solution: ['', '', ''], solves: [] },
     { id: 6, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
