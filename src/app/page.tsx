@@ -223,6 +223,66 @@ function LockedCellsCard() {
   );
 }
 
+interface WordListProps {
+  selectedWord: Word | null;
+  onSelectWord: (word: Word) => void;
+}
+
+function WordList({ selectedWord, onSelectWord }: WordListProps) {
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Word List</CardTitle>
+        <CardDescription>
+          Click on a word to see its potential solves.
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-4">
+          {words.map((word) => {
+            const cellsForWord = wordIdToCells[word.id] || [];
+            return (
+              <div
+                key={word.id}
+                className={cn(
+                  'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
+                  selectedWord?.id === word.id
+                    ? 'bg-accent'
+                    : 'hover:bg-accent/50'
+                )}
+                onClick={() => onSelectWord(word)}
+              >
+                <div className="flex items-center gap-4">
+                  <Badge variant="outline" className="text-lg font-mono">
+                    #{word.id.toString().padStart(2, '0')}
+                  </Badge>
+                  <div className="flex gap-1">
+                    {Array.from({ length: word.length }).map((_, i) => (
+                      <div key={i} className="flex flex-col items-center">
+                        <div
+                          className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
+                        >
+                          {word.solution[i] || ''}
+                        </div>
+                        <div className="text-[9px] font-mono uppercase text-muted-foreground">
+                          {cellsForWord[i] || '--'}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+                <div className="text-sm text-muted-foreground">
+                  {word.length} letters
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
 
 export default function CypherPage() {
   const [selectedWord, setSelectedWord] = useState<Word | null>(words[0]);
@@ -309,56 +369,7 @@ export default function CypherPage() {
           <MinesweeperGrid />
         </div>
         <div className="lg:col-span-1">
-          <Card>
-            <CardHeader>
-              <CardTitle>Word Grid</CardTitle>
-              <CardDescription>
-                Click on a word to see its potential solves.
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-4">
-                {words.map((word) => {
-                  const cellsForWord = wordIdToCells[word.id] || [];
-                  return (
-                    <div
-                      key={word.id}
-                      className={cn(
-                        'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
-                        selectedWord?.id === word.id
-                          ? 'bg-accent'
-                          : 'hover:bg-accent/50'
-                      )}
-                      onClick={() => handleSelectWord(word)}
-                    >
-                      <div className="flex items-center gap-4">
-                        <Badge variant="outline" className="text-lg font-mono">
-                          #{word.id.toString().padStart(2, '0')}
-                        </Badge>
-                        <div className="flex gap-1">
-                          {Array.from({ length: word.length }).map((_, i) => (
-                            <div key={i} className="flex flex-col items-center">
-                              <div
-                                className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
-                              >
-                                {word.solution[i] || ''}
-                              </div>
-                              <div className="text-[9px] font-mono uppercase text-muted-foreground">
-                                {cellsForWord[i] || '--'}
-                              </div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                      <div className="text-sm text-muted-foreground">
-                        {word.length} letters
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </CardContent>
-          </Card>
+          <WordList selectedWord={selectedWord} onSelectWord={handleSelectWord} />
         </div>
         <div className="space-y-6 lg:col-span-1">
           <Card>
