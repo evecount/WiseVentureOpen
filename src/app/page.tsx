@@ -26,18 +26,18 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a2: 1, a3: 1, a4: 1, a5: 1,
   b2: 8,
   c1: 2, c2: 2, c3: 2,
-  c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6, c15: 6,
+  c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6,
   d2: 8,
   d5: 10,
   d12: 14,
   e3: 9, e5: 10, e8: 11, e12: 14,
   f3: 9, f5: 10, f8: 11, f12: 14,
   g3: 9, g5: 10, g8: 11, g11: 13,
-  h3: 9, h5: 10, h8: 11,
-  i3: 9, i5: 10, i8: 11, i11: 13,
+  h3: 9, h5: 10, h8: 11, i8: 11, k8: 11,
+  i3: 9, i5: 10, i11: 13,
   j1: 3, j2: 3, j3: 3,
   j5: 10, j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
-  k3: 9, k5: 10, k8: 11,
+  k3: 9, k5: 10,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   m3: 9, m5: 10,
   n1: 5, n2: 5, n3: 5,
@@ -56,7 +56,6 @@ const intersections: Record<string, number[]> = {
     c12: [6, 14], // Word 6 (H) intersects Word 14 (V)
     c14: [6, 15], // Word 6 (H) intersects Word 15 (V)
     g11: [13, 7], // Word 13 (V) intersects Word 7 (H)
-    h11: [13], // Word 13 (V) intersects Word 4 (H)
     i11: [13, 9], // Word 13 (V) intersects Word 9 (V) - complex
     j3: [3, 9], // Word 3 (H) intersects Word 9 (V)
     j8: [7, 11], // Word 7 (H) intersects Word 11 (V)
@@ -110,13 +109,13 @@ const wordIdToCells = (() => {
             const isVertical = word ? [8, 9, 10, 11, 13].includes(word.id) : false;
 
             if (isVertical) {
-                // For vertical words, sort by number first, then letter
-                 if (aNum !== bNum) return aNum - bNum;
-                return aLetter.localeCompare(bLetter);
-            } else {
-                // For horizontal words, sort by letter first, then number
-                if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
+                // For vertical words, sort by letter first, then number
+                 if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
                 return aNum - bNum;
+            } else {
+                // For horizontal words, sort by number first, then letter
+                if (aNum !== bNum) return aNum - bNum;
+                return aLetter.localeCompare(bLetter);
             }
         });
     }
@@ -365,7 +364,7 @@ function MasterString() {
             <CardHeader>
                 <CardTitle>Master String</CardTitle>
                 <CardDescription>
-                    Numerical representation of all 176 slots, labeled 001-176.
+                    Numerical representation of all 174 slots, labeled 001-174.
                 </CardDescription>
             </CardHeader>
             <CardContent>

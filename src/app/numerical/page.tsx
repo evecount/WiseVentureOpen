@@ -42,7 +42,7 @@ export default function NumericalPage() {
         <CardHeader>
           <CardTitle>Numerical Cypher Representation</CardTitle>
           <CardDescription>
-            The entire cypher represented as a 176-digit string, in 11 rows of 16.
+            The entire cypher represented as a 174-digit string, in rows of 16.
           </CardDescription>
         </CardHeader>
         <CardContent>
