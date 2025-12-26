@@ -8,7 +8,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { words } from '@/lib/data';
-import type { Word } from '@/lib/types';
 
 // Helper function to convert a letter to its two-digit string representation
 const letterToDigits = (letter: string): string => {
@@ -19,48 +18,26 @@ const letterToDigits = (letter: string): string => {
   return '__'; // Placeholder for unknown letters
 };
 
-// Component to display a single word in its numerical format
-function NumericalWord({ word }: { word: Word }) {
-  const maxLength = 10;
-  const paddingLength = maxLength - word.length;
-
-  const solvedPadded = [
-      ...Array(paddingLength).fill(''),
-      ...word.solution
-  ];
-
-  const numericalString = solvedPadded.map(letter => 
-    letter === '' && word.length < maxLength ? '00' : letterToDigits(letter)
-  ).join('');
-
-  return (
-    <div className="flex items-center gap-4 rounded-lg p-2 font-mono">
-      <div className="text-muted-foreground">
-        #{word.id.toString().padStart(2, '0')}:
-      </div>
-      <div className="tracking-widest text-lg">{numericalString}</div>
-    </div>
-  );
-}
-
 // Main page component
 export default function NumericalPage() {
+  const fullCypherString = words
+    .flatMap(word => word.solution.map(letterToDigits))
+    .join('');
+
   return (
     <div className="p-4 md:p-6 lg:p-8">
       <Card>
         <CardHeader>
           <CardTitle>Numerical Cypher Representation</CardTitle>
           <CardDescription>
-            Each word is represented as a 20-digit string (10 letters x 2 digits).
-            A=01, B=02, etc. Shorter words are padded with 00.
+            The entire 77-letter cypher represented as a continuous 154-digit string.
+            A=01, B=02, etc. Unknown letters are represented by __.
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="flex flex-col gap-2">
-            {words.map((word) => (
-              <NumericalWord key={word.id} word={word} />
-            ))}
-          </div>
+            <div className="font-mono text-lg break-all tracking-widest bg-muted p-4 rounded-lg">
+                {fullCypherString}
+            </div>
         </CardContent>
       </Card>
     </div>
