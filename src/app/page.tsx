@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -43,13 +42,12 @@ const intersections: Record<string, number[]> = {
     c2: [2, 8],
     c10: [6, 12],
     c12: [6, 14],
+    c14: [6, 15],
     j3: [3, 9],
     l3: [4, 9],
     n3: [5, 9],
     l5: [4, 10],
-    c14: [6, 15],
     j8: [7, 11],
-    l8: [4, 11],
     j11: [7, 13]
 };
 
@@ -306,7 +304,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                    <Badge variant="secondary" className="font-mono">
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
-                  <div className="flex gap-1">
+                  <div className="flex gap-1 border-2 border-dotted border-sky-500 rounded-md p-1">
                     {Array.from({ length: word.length }).map((_, i) => {
                         const cellId = cellsForWord[i] || null;
                         const isIntersection = cellId ? intersectionCells.includes(cellId) : false;
