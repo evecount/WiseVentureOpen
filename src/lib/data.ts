@@ -7,7 +7,7 @@ export const words: Word[] = [
     { id: 3, length: 3, solution: ['', '', ''], solves: [] },
     { id: 4, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 5, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 6, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
+    { id: 6, length: 9, solution: ['R', 'E', 'D', '', '', '', '', '', ''], solves: [] },
     { id: 7, length: 5, solution: ['E', '', '', '', ''], solves: [] },
     { id: 8, length: 4, solution: ['E', 'E', 'E', 'K'], solves: [] },
     { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
