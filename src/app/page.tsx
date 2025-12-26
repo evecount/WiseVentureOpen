@@ -26,12 +26,14 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c3: 2,
   j1: 3, j2: 3,
-  l1: 4, l2: 4, l3: 4, l4: 4, l6: 4, l7: 4, l9: 4,
+  l1: 4, l2: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
   c6: 6, c7: 6, c8: 6, c9: 6,
+  e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9,
   g11: 13, h11: 13, i11: 13,
   b12: 14, d12: 14, e12: 14, f12: 14,
   b14: 15,
+  j7: 7, j9: 7, j10: 7
 };
 
 
@@ -40,20 +42,22 @@ const intersections: Record<string, number[]> = {
     a2: [1, 8],
     c2: [2, 8],
     j3: [3, 9],
+    l3: [4, 9],
     l5: [4, 10],
+    l8: [4, 11],
     n3: [5, 9],
     c10: [6, 12],
     c12: [6, 14],
+    c14: [6, 15],
     j8: [7, 11],
     j11: [7, 13],
-    d5: [10],
-    e5: [9, 10],
-    f5: [9, 10],
-    g5: [9, 10],
-    h5: [9, 10],
-    i5: [9, 10],
-    j5: [9, 10],
-    k5: [9, 10],
+    e5: [10],
+    f5: [10],
+    g5: [10],
+    h5: [10],
+    i5: [10],
+    j5: [10],
+    k5: [10],
     m5: [10],
     e8: [11],
     f8: [11],
@@ -61,9 +65,8 @@ const intersections: Record<string, number[]> = {
     h8: [11],
     i8: [11],
     k8: [11],
-    l8: [4, 11],
     a10: [12],
-    c14: [6, 15]
+    d5: [10]
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -89,7 +92,7 @@ const wordIdToCells = (() => {
     [ 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'].forEach(c => addCellToWord(6, c));
     [ 'j7', 'j8', 'j9', 'j10', 'j11'].forEach(c => addCellToWord(7, c));
     [ 'a2', 'b2', 'c2', 'd2'].forEach(c => addCellToWord(8, c));
-    [ 'e5', 'f5', 'g5', 'h5', 'i5', 'j3', 'j5', 'k5', 'm5', 'n3' ].forEach(c => addCellToWord(9, c));
+    [ 'e3', 'f3', 'g3', 'h3', 'i3', 'j3', 'k3', 'l3', 'm3', 'n3' ].forEach(c => addCellToWord(9, c));
     [ 'd5', 'e5', 'f5', 'g5', 'h5', 'i5', 'j5', 'k5', 'l5', 'm5'].forEach(c => addCellToWord(10, c));
     [ 'e8', 'f8', 'g8', 'h8', 'i8', 'j8', 'k8', 'l8'].forEach(c => addCellToWord(11, c));
     [ 'a10', 'b10', 'c10'].forEach(c => addCellToWord(12, c));
@@ -114,8 +117,9 @@ const wordIdToCells = (() => {
             const word = words.find(w => w.id === Number(wordId));
             
             // Explicitly define vertical words
-            const verticalWordIds = [6, 8, 9, 11];
-            const isVertical = word ? verticalWordIds.includes(word.id) : false;
+            const verticalWordIds = [8, 12, 15]; // Word 6, 7, 11 are also vertical but span one column
+            const isVertical = word ? (word.id === 6 || word.id === 7 || word.id === 11 || verticalWordIds.includes(word.id)) : false;
+
 
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
@@ -125,8 +129,8 @@ const wordIdToCells = (() => {
                 return aLetter.localeCompare(bLetter);
             } else {
                 // For horizontal words, sort by number first (if same letter), then by letter
-                if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
-                return aNum - bNum;
+                if (aNum !== bNum) return aNum - bNum;
+                return aLetter.localeCompare(bLetter);
             }
         });
     }
@@ -330,8 +334,8 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                               {word.solution[i] || ''}
                             </div>
                             <div className={cn(
-                                "text-[9px] font-mono uppercase text-muted-foreground",
-                                isIntersection && "text-destructive"
+                                "text-[9px] font-mono uppercase",
+                                isIntersection ? "text-destructive" : "text-muted-foreground"
                             )}>
                               {cellId || '--'}
                             </div>
@@ -592,6 +596,8 @@ export default function CypherPage() {
     </div>
   );
 }
+
+    
 
     
 
