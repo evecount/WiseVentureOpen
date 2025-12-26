@@ -38,11 +38,11 @@ const cellToWordMap: Record<string, number[]> = {
   // Word 8 (4 letters)
   a2: [8], b2: [8], c2: [8], d2: [8],
   // Word 9 (10 letters)
-  e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], k3: [9], l3: [9], m3: [9], n3: [9], j3: [9],
+  e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], j3: [9], k3: [9], l3: [9], m3: [9], n3: [9],
   // Word 10 (10 letters)
   d5: [10], e5: [10], f5: [10], g5: [10], h5: [10], i5: [10], j5: [10], k5: [10], l5: [10], m5: [10],
   // Word 11 (10 letters)
-  d8: [11], e8: [11], f8: [11], g8: [11], h8: [11], i8: [11], j8: [11], k8: [11], l8: [11], c8: [11],
+  c8: [11], d8: [11], e8: [11], f8: [11], g8: [11], h8: [11], i8: [11], j8: [11], k8: [11], l8: [11],
   // Word 12 (3 letters)
   a10: [12], b10: [12], c10: [12],
   // Word 13 (4 letters)
@@ -318,41 +318,44 @@ export default function CypherPage() {
             </CardHeader>
             <CardContent>
               <div className="space-y-4">
-                {words.map((word) => (
-                  <div
-                    key={word.id}
-                    className={cn(
-                      'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
-                      selectedWord?.id === word.id
-                        ? 'bg-accent'
-                        : 'hover:bg-accent/50'
-                    )}
-                    onClick={() => handleSelectWord(word)}
-                  >
-                    <div className="flex items-center gap-4">
-                      <Badge variant="outline" className="text-lg font-mono">
-                        #{word.id.toString().padStart(2, '0')}
-                      </Badge>
-                      <div className="flex gap-1">
-                        {(wordIdToCells[word.id] || []).map((cell, i) => (
-                           <div key={i} className="flex flex-col items-center">
-                            <div
+                {words.map((word) => {
+                  const cellsForWord = wordIdToCells[word.id] || [];
+                  return (
+                    <div
+                      key={word.id}
+                      className={cn(
+                        'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
+                        selectedWord?.id === word.id
+                          ? 'bg-accent'
+                          : 'hover:bg-accent/50'
+                      )}
+                      onClick={() => handleSelectWord(word)}
+                    >
+                      <div className="flex items-center gap-4">
+                        <Badge variant="outline" className="text-lg font-mono">
+                          #{word.id.toString().padStart(2, '0')}
+                        </Badge>
+                        <div className="flex gap-1">
+                          {Array.from({ length: word.length }).map((_, i) => (
+                            <div key={i} className="flex flex-col items-center">
+                              <div
                                 className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
-                            >
+                              >
                                 {word.solution[i] || ''}
+                              </div>
+                              <div className="text-[9px] font-mono uppercase text-muted-foreground">
+                                {cellsForWord[i] || '--'}
+                              </div>
                             </div>
-                            <div className="text-[9px] font-mono uppercase text-muted-foreground">
-                                {cell}
-                            </div>
-                          </div>
-                        ))}
+                          ))}
+                        </div>
+                      </div>
+                      <div className="text-sm text-muted-foreground">
+                        {word.length} letters
                       </div>
                     </div>
-                    <div className="text-sm text-muted-foreground">
-                      {word.length} letters
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </CardContent>
           </Card>
