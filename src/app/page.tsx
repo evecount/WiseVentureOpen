@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -23,35 +22,35 @@ import { TriangleAlert } from 'lucide-react';
 
 const cellToWordMap: Record<string, number[]> = {
   // Word 1 (5 letters)
-  a1: [1], a2: [1], a3: [1], a4: [1], a5: [1],
+  a1: [1], a2: [1, 8], a3: [1], a4: [1], a5: [1],
   // Word 2 (3 letters)
-  c1: [2], c2: [2], c3: [2],
+  c1: [2], c2: [2, 8], c3: [2],
   // Word 3 (3 letters)
-  j1: [3], j2: [3], j3: [3],
+  j1: [3], j2: [3], j3: [3, 9],
   // Word 4 (9 letters)
-  l1: [4], l2: [4], l3: [4], l4: [4], l5: [4], l6: [4], l7: [4], l8: [4], l9: [4],
+  l1: [4], l2: [4], l3: [4, 9], l4: [4], l5: [4, 10], l6: [4], l7: [4], l8: [4, 11], l9: [4],
   // Word 5 (3 letters)
-  n1: [5], n2: [5], n3: [5],
-  // Word 6 (10 letters)
-  c6: [6], d6: [6], e6: [6], f6: [6], g6: [6], h6: [6], i6: [6], j6: [6], k6: [6], l6: [6],
+  n1: [5], n2: [5], n3: [5, 9],
+  // Word 6 (9 letters) - Vertical
+  c6: [6], c7: [6], c8: [6, 11], c9: [6], c10: [6, 12], c11: [6], c12: [6, 14], c13: [6], c14: [6, 15],
   // Word 7 (7 letters)
-  j7: [7], j8: [7], j9: [7], j10: [7], j11: [7], j12: [7], j13: [7],
+  j7: [7], j8: [7, 11], j9: [7], j10: [7], j11: [7, 13], j12: [7], j13: [7],
   // Word 8 (4 letters)
-  a2: [8], b2: [8], c2: [8], d2: [8],
+  b2: [8], d2: [8],
   // Word 9 (10 letters)
-  e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], j3: [9], k3: [9], l3: [9], m3: [9], n3: [9],
+  e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], k3: [9], m3: [9],
   // Word 10 (10 letters)
-  d5: [10], e5: [10], f5: [10], g5: [10], h5: [10], i5: [10], j5: [10], k5: [10], l5: [10], m5: [10],
+  d5: [10], e5: [10], f5: [10], g5: [10], h5: [10], i5: [10], j5: [10], k5: [10], m5: [10],
   // Word 11 (10 letters)
-  c8: [11], d8: [11], e8: [11], f8: [11], g8: [11], h8: [11], i8: [11], j8: [11], k8: [11], l8: [11],
+  d8: [11], e8: [11], f8: [11], g8: [11], h8: [11], i8: [11], k8: [11],
   // Word 12 (3 letters)
-  a10: [12], b10: [12], c10: [12],
+  a10: [12], b10: [12],
   // Word 13 (4 letters)
-  g11: [13], h11: [13], i11: [13], j11: [13],
+  g11: [13], h11: [13], i11: [13],
   // Word 14 (5 letters)
-  b12: [14], c12: [14], d12: [14], e12: [14], f12: [14],
+  b12: [14], d12: [14], e12: [14], f12: [14],
   // Word 15 (2 letters)
-  b14: [15], c14: [15],
+  b14: [15],
 };
 
 const wordIdToCells: Record<number, string[]> = words.reduce((acc, word) => {
@@ -77,7 +76,18 @@ function MinesweeperGrid() {
     const cellsForWord = wordIdToCells[word.id] || [];
     cellsForWord.forEach((cell, index) => {
       if (word.solution[index]) {
-        solvedLettersMap[cell] = word.solution[index];
+        // Find the correct index in the original word definition for multi-word cells
+        const originalIndex = word.solution.findIndex((_, i) => {
+            const cellIdForIndex = cellsForWord[i];
+            return cellIdForIndex === cell;
+        });
+
+        const letterIndexInWord = cellsForWord.indexOf(cell);
+        if (letterIndexInWord !== -1 && word.solution[letterIndexInWord]) {
+           if (!solvedLettersMap[cell]) {
+                solvedLettersMap[cell] = word.solution[letterIndexInWord];
+           }
+        }
       }
     });
   });
@@ -471,5 +481,3 @@ export default function CypherPage() {
     </div>
   );
 }
-
-    

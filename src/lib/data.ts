@@ -1,4 +1,3 @@
-
 import type { Word, GridCell } from './types';
 
 export const words: Word[] = [
@@ -7,7 +6,7 @@ export const words: Word[] = [
     { id: 3, length: 3, solution: ['', '', ''], solves: [] },
     { id: 4, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 5, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 6, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
+    { id: 6, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 7, length: 7, solution: ['E', '', '', '', '', '', ''], solves: [] },
     { id: 8, length: 4, solution: ['E', 'E', 'E', 'K'], solves: [] },
     { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
