@@ -26,11 +26,9 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c3: 2,
   j1: 3, j2: 3,
-  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l9: 4,
+  l1: 4, l2: 4, l3: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
-  c6: 6, c7: 6, c9: 6, c13: 6,
-  j7: 7, j9: 7, j10: 7,
-  a10: 12,
+  c6: 6, c7: 6, c9: 6, c13: 6, c14: 6,
   d12: 14,
   b14: 15,
 };
@@ -42,15 +40,16 @@ const intersections: Record<string, number[]> = {
     b2: [8],
     c2: [2, 8],
     d2: [8],
-    b10: [12],
     a10: [12],
+    b10: [12],
     c10: [6, 12],
     c8: [6, 11],
-    e8: [11], 
-    f8: [11], 
-    g8: [11], 
-    h8: [11], 
-    i8: [11], 
+    c11: [6, 13],
+    e8: [11],
+    f8: [11],
+    g8: [11],
+    h8: [11],
+    i8: [11],
     j8: [7, 11],
     k8: [11],
     l8: [4, 11],
@@ -64,7 +63,7 @@ const intersections: Record<string, number[]> = {
     g5: [9, 10],
     h5: [9, 10],
     i5: [9, 10],
-    j5: [7, 10],
+    j5: [10],
     k5: [10],
     l5: [4, 10],
     m5: [10],
@@ -72,12 +71,13 @@ const intersections: Record<string, number[]> = {
     c12: [6, 14],
     e12: [14],
     f12: [14],
-    c11: [6, 13],
     g11: [13],
     h11: [13],
-    i11: [11, 13],
+    i11: [13],
     j11: [7, 13],
-    c14: [6, 15],
+    j7: [7],
+    j9: [7],
+    j10: [7],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -120,19 +120,19 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             
-            const isVertical = word ? [8, 9, 10, 11, 13, 15, 6, 7].includes(word.id) : false;
+            const isVertical = word ? [8, 9, 10, 11, 6, 7].includes(word.id) : false;
 
 
             if (isVertical) {
-                // For vertical words, sort by letter first, then number
-                 if (aLetter.localeCompare(bLetter) !== 0) {
+                // For vertical words, sort by number first, then letter
+                 if (aNum !== bNum) {
                      return aNum - bNum;
                  }
                 return aLetter.localeCompare(bLetter);
             } else {
-                // For horizontal words, sort by number first, then letter
-                if (aNum !== bNum) return aNum - bNum;
-                return aLetter.localeCompare(bLetter);
+                // For horizontal words, sort by letter first, then number
+                if (aLetter.localeCompare(bLetter) !== 0) return aLetter.localeCompare(bLetter);
+                return aNum - bNum;
             }
         });
     }
@@ -602,4 +602,5 @@ export default function CypherPage() {
     
 
     
+
 
