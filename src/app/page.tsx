@@ -28,8 +28,9 @@ const cellToWordMap: Record<string, number> = {
   j1: 3, j2: 3,
   l1: 4, l2: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
-  c6: 6, c7: 6, c8: 6, c9: 6, c13: 6,
+  c6: 6, c7: 6, c8: 6, c9: 6, c11: 6, c13: 6,
   e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9,
+  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, k5: 10, m5: 10,
   g11: 13, h11: 13, i11: 13,
   b12: 14, d12: 14, e12: 14, f12: 14,
   b14: 15
@@ -45,9 +46,11 @@ const intersections: Record<string, number[]> = {
     n3: [5, 9],
     c10: [6, 12],
     c12: [6, 14],
-    j11: [7, 13],
+    c14: [6, 15],
     l5: [4, 10],
-    l8: [4, 11]
+    j8: [7, 11],
+    l8: [4, 11],
+    j11: [7, 13]
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -98,8 +101,8 @@ const wordIdToCells = (() => {
             const word = words.find(w => w.id === Number(wordId));
             
             // Explicitly define vertical words
-            const verticalWordIds = [8, 12, 15]; 
-            const isVertical = word ? (word.id === 6 || word.id === 7 || word.id === 11 || verticalWordIds.includes(word.id)) : false;
+            const verticalWordIds = [6, 7, 8, 11, 12, 14, 15]; 
+            const isVertical = word ? verticalWordIds.includes(word.id) : false;
 
 
             if (isVertical) {
@@ -538,7 +541,8 @@ export default function CypherPage() {
                             The AI could not find any words matching the current constraints.
                         </p>
                     )
-                )}
+                )
+                }
                 {!isFindingWords && !aiResponse && !aiError && selectedWord && (
                     <p className="text-sm text-muted-foreground">
                         Click the &quot;Find Words&quot; button to ask the AI for suggestions.
