@@ -15,7 +15,7 @@ export const words: Word[] = [
     { id: 11, length: 10, solution: [], solves: [] },
     { id: 12, length: 3, solution: [], solves: [] },
     { id: 13, length: 4, solution: [], solves: [] },
-    { id: 14, length: 4, solution: [], solves: [] },
+    { id: 14, length: 5, solution: [], solves: [] },
     { id: 15, length: 2, solution: [], solves: [] },
 ];
 
