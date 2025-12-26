@@ -21,7 +21,7 @@ const letterToDigits = (letter: string): string => {
 // Main page component
 export default function NumericalPage() {
   const fullCypherString = words
-    .flatMap(word => word.solution.map(letterToDigits))
+    .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
     .join('');
 
   return (
@@ -30,7 +30,7 @@ export default function NumericalPage() {
         <CardHeader>
           <CardTitle>Numerical Cypher Representation</CardTitle>
           <CardDescription>
-            The entire 77-letter cypher represented as a continuous 154-digit string.
+            The entire cypher represented as a continuous 154-digit string.
             A=01, B=02, etc. Unknown letters are represented by __.
           </CardDescription>
         </CardHeader>
