@@ -26,7 +26,7 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c3: 2,
   j1: 3, j2: 3,
-  l1: 4, l2: 4, l4: 4, l6: 4, l7: 4, l9: 4,
+  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   n1: 5, n2: 5,
   b14: 15,
 };
@@ -44,7 +44,7 @@ const intersections: Record<string, number[]> = {
     c8: [6],
     c9: [6],
     c10: [6, 12],
-    c11: [6, 13],
+    c11: [6, 13], // Corrected
     c12: [6, 14],
     c13: [6],
     c14: [6, 15],
@@ -53,46 +53,48 @@ const intersections: Record<string, number[]> = {
     j8: [7, 11],
     j9: [7],
     j10: [7],
-    j11: [7, 13],
+    j11: [7, 13], // Corrected
 
     h3: [9],
     i3: [9],
     j3: [3, 9],
     k3: [9],
-    l3: [4, 9],
     m3: [9],
     n3: [5, 9],
 
     d5: [10],
-    e5: [9, 10],
-    f5: [9, 10],
-    g5: [9, 10],
-    h5: [9, 10],
-    i5: [9, 10],
+    e5: [9, 10], // Corrected
+    f5: [9, 10], // Corrected
+    g5: [9, 10], // Corrected
+    h5: [9, 10], // Corrected
+    i5: [9, 10], // Corrected
     j5: [10],
     k5: [10],
-    l5: [4, 10],
+    l5: [4, 10], // Corrected
     m5: [10],
 
-    e8: [11],
-    f8: [11],
-    g8: [11],
-    h8: [11],
-    i8: [11],
-    k8: [11],
-    l8: [4, 11],
-
+    e8: [11], // Corrected
+    f8: [11], // Corrected
+    g8: [11], // Corrected
+    h8: [11], // Corrected
+    i8: [11], // Corrected
+    k8: [11], // Corrected
+    l8: [4, 11], // Corrected
+    
     a10: [12],
     b10: [12],
+    c10: [6, 12], // Corrected
 
-    g11: [13],
-    h11: [13],
-    i11: [13],
+    g11: [13], // Corrected
+    h11: [13], // Corrected
+    i11: [13], // Corrected
+    j11: [7, 13], // Corrected
 
-    b12: [14],
-    d12: [14],
-    e12: [14],
-    f12: [14],
+    b12: [14], // Corrected
+    c12: [6, 14], // Corrected
+    d12: [14], // Corrected
+    e12: [14], // Corrected
+    f12: [14], // Corrected
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -135,6 +137,7 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             
+            // Explicitly define vertical words
             const isVertical = word ? [6, 7, 8, 9, 10, 11].includes(word.id) : false;
 
             if (isVertical) {
@@ -612,3 +615,5 @@ export default function CypherPage() {
     </div>
   );
 }
+
+    
