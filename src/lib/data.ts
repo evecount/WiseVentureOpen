@@ -31,7 +31,6 @@ export const hints: string[] = [
     'Think of something fierce',
     'Discover the journey',
     'Some time you just need to be brave',
-    '_ _ _ _! A mouse!',
     'Analyse the harbour',
 ];
 
