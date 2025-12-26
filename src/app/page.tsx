@@ -27,24 +27,27 @@ const cellToWordMap: Record<string, number> = {
   a2: 1,
   b2: 8, d2: 8,
   c1: 2, c3: 2,
-  c6: 6, c7: 6, c9: 6, c13: 6, c8: 6, c11: 6, c12: 6, c14: 6,
+  c6: 6, c7: 6, c9: 6, c13: 6,
   d5: 10,
   d12: 14,
-  e3: 9, e5: 10, e8: 11, e12: 14,
-  f3: 9, f5: 10, f8: 11,
-  g3: 9, g5: 10, g8: 11,
-  h3: 9, h5: 10, h8: 11,
-  i3: 9, i5: 10, i8: 11, i11: 13,
+  e3: 9, e5: 10,
+  f3: 9, f5: 10,
+  g3: 9, g5: 10,
+  h3: 9, h5: 10,
+  i3: 9, i5: 10,
   j1: 3, j2: 3, j3: 3,
   j5: 10,
-  j7: 7, j9: 7, j10: 7,
-  k3: 9, k5: 10, k8: 11,
+  k3: 9, k5: 10,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   m3: 9, m5: 10,
   n1: 5, n2: 5,
-  a10: 12, b10: 12,
+  a10: 12,
   b12: 14,
-  b14: 15, c14: 15
+  b14: 15, c14: 15,
+  e8: 11, f8: 11, g8: 11, h8: 11, i8: 11, k8: 11,
+  j7: 7, j9: 7, j10: 7,
+  g11: 13, h11: 13,
+  f12: 14,
 };
 
 
@@ -52,6 +55,7 @@ const cellToWordMap: Record<string, number> = {
 const intersections: Record<string, number[]> = {
     c2: [2, 8],
     c10: [6, 12],
+    c12: [6, 14],
     j8: [7, 11],
     j11: [7, 13],
     j3: [3, 9],
@@ -59,6 +63,10 @@ const intersections: Record<string, number[]> = {
     l5: [4, 10],
     l8: [4, 11],
     n3: [5, 9],
+    b10: [12], // B10 is only part of Word 12.
+    c8: [6, 11], // Word 6 (vertical) and Word 11 (horizontal)
+    e12: [14], // E12 is an intersection, let's define it here
+    i11: [13],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
