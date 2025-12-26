@@ -30,7 +30,7 @@ export default function NumericalPage() {
         <CardHeader>
           <CardTitle>Numerical Cypher Representation</CardTitle>
           <CardDescription>
-            The entire cypher represented as a continuous 154-digit string.
+            The entire cypher represented as a continuous 174-digit string.
             A=01, B=02, etc. Unknown letters are represented by __.
           </CardDescription>
         </CardHeader>
