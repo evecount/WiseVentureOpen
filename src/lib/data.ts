@@ -12,7 +12,7 @@ export const words: Word[] = [
     { id: 8, length: 4, solution: ['', '', '', ''], solves: [] },
     { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 10, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 11, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
+    { id: 11, length: 8, solution: ['', '', '', '', '', '', '', ''], solves: [] },
     { id: 12, length: 3, solution: ['', '', ''], solves: [] },
     { id: 13, length: 4, solution: ['', '', '', ''], solves: [] },
     { id: 14, length: 5, solution: ['', '', '', '', ''], solves: [] },
