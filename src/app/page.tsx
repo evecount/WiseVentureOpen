@@ -293,9 +293,6 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                 onClick={() => onSelectWord(word)}
               >
                 <div className="flex items-center gap-4">
-                  <Badge variant="outline" className="text-lg font-mono">
-                    #{word.id.toString().padStart(2, '0')}
-                  </Badge>
                   <div className="flex gap-1">
                     {Array.from({ length: word.length }).map((_, i) => (
                       <div key={i} className="flex flex-col items-center">
@@ -350,9 +347,6 @@ function MasterString() {
                 className='flex items-center justify-between rounded-lg p-3 bg-muted/20'
               >
                 <div className="flex items-center gap-4">
-                  <Badge variant="outline" className="text-lg font-mono">
-                    #{word.id.toString().padStart(2, '0')}
-                  </Badge>
                   <div className="flex flex-wrap gap-x-1 gap-y-2">
                     {Array.from({ length: word.length }).map((_, i) => (
                       <div key={i} className="flex flex-col items-center">
