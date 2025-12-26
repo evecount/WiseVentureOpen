@@ -38,53 +38,61 @@ const intersections: Record<string, number[]> = {
     b2: [8],
     c2: [2, 8],
     d2: [8],
-    a10: [12],
-    b10: [12],
-    c10: [6, 12],
+
     c6: [6],
     c7: [6],
     c8: [6],
     c9: [6],
+    c10: [6, 12],
     c11: [6, 13],
     c12: [6, 14],
     c13: [6],
     c14: [6, 15],
-    d5: [10],
-    d12: [14],
-    b12: [14],
-    e5: [9, 10],
-    e8: [11],
-    e12: [14],
-    f5: [9, 10],
-    f8: [11],
-    f12: [14],
-    g5: [9, 10],
-    g8: [11],
-    g11: [13],
-    h3: [9],
-    h5: [9, 10],
-    h8: [11],
-    h11: [13],
-    i3: [9],
-    i5: [9, 10],
-    i8: [11],
-    i11: [13],
-    j3: [3, 9],
-    j5: [10],
+
     j7: [7],
     j8: [7, 11],
     j9: [7],
     j10: [7],
     j11: [7, 13],
+
+    h3: [9],
+    i3: [9],
+    j3: [3, 9],
     k3: [9],
-    k5: [10],
-    k8: [11],
     l3: [4, 9],
-    l5: [4, 10],
-    l8: [4, 11],
     m3: [9],
-    m5: [10],
     n3: [5, 9],
+
+    d5: [10],
+    e5: [9, 10],
+    f5: [9, 10],
+    g5: [9, 10],
+    h5: [9, 10],
+    i5: [9, 10],
+    j5: [10],
+    k5: [10],
+    l5: [4, 10],
+    m5: [10],
+
+    e8: [11],
+    f8: [11],
+    g8: [11],
+    h8: [11],
+    i8: [11],
+    k8: [11],
+    l8: [4, 11],
+
+    a10: [12],
+    b10: [12],
+
+    g11: [13],
+    h11: [13],
+    i11: [13],
+
+    b12: [14],
+    d12: [14],
+    e12: [14],
+    f12: [14],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -127,14 +135,13 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             
-            // Words 6, 7, 8, 9, 10, 11 are vertical
             const isVertical = word ? [6, 7, 8, 9, 10, 11].includes(word.id) : false;
 
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
-                 if (aNum !== bNum) {
+                if (aNum !== bNum) {
                      return aNum - bNum;
-                 }
+                }
                 return aLetter.localeCompare(bLetter);
             } else {
                 // For horizontal words, sort by letter first, then number
@@ -156,13 +163,6 @@ function MinesweeperGrid() {
   const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
 
   const workingCells = [...Object.keys(cellToWordMap), ...Object.keys(intersections)];
-  wordIdToCells[8].forEach(cell => {
-      if (!workingCells.includes(cell)) workingCells.push(cell);
-  });
-  wordIdToCells[7].forEach(cell => {
-      if (!workingCells.includes(cell)) workingCells.push(cell);
-  });
-
 
   // Create a map from cell ID to the solved letter
   const solvedLettersMap: Record<string, string> = {};
@@ -309,6 +309,8 @@ interface WordListProps {
 }
 
 function WordList({ selectedWord, onSelectWord }: WordListProps) {
+  const intersectionCells = Object.keys(intersections);
+
   return (
     <Card>
       <CardHeader>
@@ -337,18 +339,25 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
                   <div className="flex gap-1">
-                    {Array.from({ length: word.length }).map((_, i) => (
-                      <div key={i} className="flex flex-col items-center">
-                        <div
-                          className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
-                        >
-                          {word.solution[i] || ''}
-                        </div>
-                        <div className="text-[9px] font-mono uppercase text-muted-foreground">
-                          {cellsForWord[i] || '--'}
-                        </div>
-                      </div>
-                    ))}
+                    {Array.from({ length: word.length }).map((_, i) => {
+                        const cellId = cellsForWord[i] || null;
+                        const isIntersection = cellId ? intersectionCells.includes(cellId) : false;
+                        return (
+                          <div key={i} className="flex flex-col items-center">
+                            <div
+                              className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
+                            >
+                              {word.solution[i] || ''}
+                            </div>
+                            <div className={cn(
+                                "text-[9px] font-mono uppercase text-muted-foreground",
+                                isIntersection && "text-destructive"
+                            )}>
+                              {cellId || '--'}
+                            </div>
+                          </div>
+                        )
+                    })}
                   </div>
                 </div>
                 <div className="text-sm text-muted-foreground">
@@ -603,16 +612,3 @@ export default function CypherPage() {
     </div>
   );
 }
-
-    
-
-    
-
-    
-
-
-
-
-    
-
-    
