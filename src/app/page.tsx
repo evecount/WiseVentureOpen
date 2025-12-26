@@ -24,27 +24,27 @@ import { TriangleAlert } from 'lucide-react';
 // Simplified map: each cell maps to its primary (usually horizontal) word.
 const cellToWordMap: Record<string, number> = {
   a1: 1, a2: 1, a3: 1, a4: 1, a5: 1,
-  c1: 2, c2: 2, c3: 2,
-  j1: 3, j2: 3, j3: 3,
-  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
-  n1: 5, n2: 5, n3: 5,
   b2: 8,
+  c1: 2, c2: 2, c3: 2,
   c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6, c15: 6,
   d2: 8,
   d5: 10,
+  d12: 14,
   e3: 9, e5: 10, e8: 11, e12: 14,
   f3: 9, f5: 10, f8: 11, f12: 14,
   g3: 9, g5: 10, g8: 11, g11: 13,
-  h3: 9, h5: 10, h8: 11, h11: 13,
-  i3: 9, i5: 10, i8: 11, i11: 13,
+  h3: 9, h5: 10, h8: 11, i8: 11, k8: 11, h11: 13,
+  i3: 9, i5: 10, i11: 13,
+  j1: 3, j2: 3, j3: 3,
   j5: 10, j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
-  k3: 9, k5: 10, k8: 11,
-  l5: 10, l8: 11,
+  k3: 9, k5: 10,
+  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
+  l8: 11,
   m3: 9, m5: 10,
-  b10: 12, b12: 14, b14: 15,
-  c10: 12, c12: 14, c14: 15,
-  a10: 12,
-  d12: 14
+  n1: 5, n2: 5, n3: 5,
+  a10: 12, b10: 12, c10: 12,
+  b12: 14,
+  b14: 15, c14: 15
 };
 
 
@@ -52,17 +52,20 @@ const cellToWordMap: Record<string, number> = {
 const intersections: Record<string, number[]> = {
     b2: [8, 1], // Word 8 (V) intersects Word 1 (H)
     c2: [2, 8], // Word 2 (H) intersects Word 8 (V)
+    c8: [6, 11], // Word 6 (H) intersects Word 11 (V)
+    c10: [6, 12], // Word 6 (H) intersects Word 12 (V)
+    c12: [6, 14], // Word 6 (H) intersects Word 14 (V)
+    c14: [6, 15], // Word 6 (H) intersects Word 15 (V)
+    g11: [13, 7], // Word 13 (V) intersects Word 7 (H)
+    h11: [13, 4], // Word 13 (V) intersects Word 4 (H)
+    i11: [13, 9], // Word 13 (V) intersects Word 9 (V) - complex
     j3: [3, 9], // Word 3 (H) intersects Word 9 (V)
+    j8: [7, 11], // Word 7 (H) intersects Word 11 (V)
+    j11: [7, 13], // Word 7 (H) intersects Word 13 (V)
     l3: [4, 9], // Word 4 (H) intersects Word 9 (V)
-    n3: [5, 9], // Word 5 (H) intersects Word 9 (V)
     l5: [4, 10], // Word 4 (H) intersects Word 10 (V)
-    c8: [6, 11], // Word 6 (V) intersects Word 11(H)
-    j8: [7, 11], // Word 7 (H) intersects Word 11(H) -> This might be complex logic
-    l8: [4, 11], // Word 4 (H) intersects Word 11(H)
-    c10: [6, 12], // Word 6 (V) intersects Word 12(H)
-    j11: [7, 13], // Word 7 (H) intersects Word 13(V)
-    c12: [6, 14], // Word 6 (V) intersects Word 14(H)
-    c14: [6, 15], // Word 6 (V) intersects Word 15(H)
+    l8: [4, 11], // Word 4 (H) intersects Word 11 (V)
+    n3: [5, 9], // Word 5 (H) intersects Word 9 (V)
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -104,12 +107,12 @@ const wordIdToCells = (() => {
             const bNum = parseInt(bNumStr, 10);
             
             const word = words.find(w => w.id === Number(wordId));
-            // A simple heuristic for orientation, can be improved
-            const isVertical = word ? word.id === 8 || word.id === 9 || word.id === 10 || word.id === 11 || word.id === 13 : false;
             
+            const isVertical = word ? [8, 9, 10, 11, 13].includes(word.id) : false;
+
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
-                if (aNum !== bNum) return aNum - bNum;
+                 if (aNum !== bNum) return aNum - bNum;
                 return aLetter.localeCompare(bLetter);
             } else {
                 // For horizontal words, sort by letter first, then number
@@ -345,7 +348,7 @@ function MasterString() {
         .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
         .join('');
     
-    const allSlots = fullCypherString.split('');
+    const digitPairs = fullCypherString.match(/.{1,2}/g) || [];
 
     return (
         <Card>
@@ -356,17 +359,26 @@ function MasterString() {
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="grid grid-cols-8 md:grid-cols-12 lg:grid-cols-16 gap-2">
-                    {allSlots.map((digit, index) => (
-                        <div key={index} className="flex flex-col items-center p-1 rounded-md bg-muted">
-                            <div className="font-mono text-lg font-bold tracking-wider">
-                                {digit === '_' ? '_' : digit}
+                <div className="grid grid-cols-8 md:grid-cols-8 lg:grid-cols-8 gap-2">
+                    {digitPairs.map((pair, index) => {
+                        const label1 = String(index * 2 + 1).padStart(3, '0');
+                        const label2 = String(index * 2 + 2).padStart(3, '0');
+                        return (
+                            <div key={index} className="flex flex-col items-center p-1 rounded-md bg-muted">
+                                <div className="font-mono text-lg font-bold tracking-wider">
+                                    {pair}
+                                </div>
+                                <div className="flex justify-center gap-1">
+                                    <div className="font-mono text-[10px] text-muted-foreground">
+                                        {label1}
+                                    </div>
+                                     <div className="font-mono text-[10px] text-muted-foreground">
+                                        {label2}
+                                    </div>
+                                </div>
                             </div>
-                            <div className="font-mono text-[10px] text-muted-foreground">
-                                {String(index + 1).padStart(3, '0')}
-                            </div>
-                        </div>
-                    ))}
+                        )
+                    })}
                 </div>
             </CardContent>
         </Card>
@@ -548,3 +560,5 @@ export default function CypherPage() {
     </div>
   );
 }
+
+    
