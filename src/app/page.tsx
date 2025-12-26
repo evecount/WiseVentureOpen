@@ -26,10 +26,8 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c3: 2,
   j1: 3, j2: 3,
-  l1: 4, l2: 4, l3: 4, l4: 4, l6: 4, l7: 4, l9: 4,
+  l1: 4, l2: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
-  c6: 6, c7: 6, c9: 6, c13: 6,
-  d12: 14,
   b14: 15,
 };
 
@@ -43,42 +41,50 @@ const intersections: Record<string, number[]> = {
     a10: [12],
     b10: [12],
     c10: [6, 12],
+    c6: [6],
+    c7: [6],
     c8: [6],
+    c9: [6],
     c11: [6, 13],
-    c14: [6, 15],
-    e8: [11],
-    f8: [11],
-    g8: [11],
-    h8: [11],
-    i8: [11],
-    j8: [7, 11],
-    k8: [11],
-    l8: [4, 11],
-    j3: [3, 9],
-    e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], k3: [9], m3: [9],
-    l3: [4, 9],
-    n3: [5, 9],
-    d5: [10],
-    e5: [9, 10],
-    f5: [9, 10],
-    g5: [9, 10],
-    h5: [9, 10],
-    i5: [9, 10],
-    j5: [10],
-    k5: [10],
-    l5: [4, 10],
-    m5: [10],
-    b12: [14],
     c12: [6, 14],
+    c13: [6],
+    c14: [6, 15],
+    d5: [10],
+    d12: [14],
+    b12: [14],
+    e5: [9, 10],
+    e8: [11],
     e12: [14],
+    f5: [9, 10],
+    f8: [11],
     f12: [14],
+    g5: [9, 10],
+    g8: [11],
     g11: [13],
+    h3: [9],
+    h5: [9, 10],
+    h8: [11],
     h11: [13],
+    i3: [9],
+    i5: [9, 10],
+    i8: [11],
     i11: [13],
-    j11: [7, 13],
+    j3: [3, 9],
+    j5: [10],
     j7: [7],
+    j8: [7, 11],
     j9: [7],
     j10: [7],
+    j11: [7, 13],
+    k3: [9],
+    k5: [10],
+    k8: [11],
+    l3: [4, 9],
+    l5: [4, 10],
+    l8: [4, 11],
+    m3: [9],
+    m5: [10],
+    n3: [5, 9],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -132,7 +138,7 @@ const wordIdToCells = (() => {
                 return aLetter.localeCompare(bLetter);
             } else {
                 // For horizontal words, sort by letter first, then number
-                if (aLetter.localeCompare(bLetter) !== 0) return aLetter.localeCompare(bLetter);
+                if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
                 return aNum - bNum;
             }
         });
@@ -606,5 +612,7 @@ export default function CypherPage() {
 
 
 
+
+    
 
     
