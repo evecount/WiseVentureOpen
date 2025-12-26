@@ -26,14 +26,13 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c3: 2,
   j1: 3, j2: 3,
-  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
+  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
   c6: 6, c7: 6, c9: 6, c13: 6,
   j7: 7, j9: 7, j10: 7,
   a10: 12,
-  g11: 13, h11: 13,
   d12: 14,
-  b14: 15, c14: 15,
+  b14: 15,
 };
 
 
@@ -43,8 +42,9 @@ const intersections: Record<string, number[]> = {
     b2: [8],
     c2: [2, 8],
     d2: [8],
-    c10: [6, 12],
     b10: [12],
+    a10: [12],
+    c10: [6, 12],
     c8: [6, 11],
     e8: [11], 
     f8: [11], 
@@ -54,8 +54,6 @@ const intersections: Record<string, number[]> = {
     j8: [7, 11],
     k8: [11],
     l8: [4, 11],
-    j11: [7, 13],
-    i11: [11, 13],
     j3: [3, 9],
     e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], k3: [9], m3: [9],
     l3: [4, 9],
@@ -75,6 +73,11 @@ const intersections: Record<string, number[]> = {
     e12: [14],
     f12: [14],
     c11: [6, 13],
+    g11: [13],
+    h11: [13],
+    i11: [11, 13],
+    j11: [7, 13],
+    c14: [6, 15],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -123,9 +126,9 @@ const wordIdToCells = (() => {
             if (isVertical) {
                 // For vertical words, sort by letter first, then number
                  if (aLetter.localeCompare(bLetter) !== 0) {
-                     return aLetter.localeCompare(bLetter);
+                     return aNum - bNum;
                  }
-                return aNum - bNum;
+                return aLetter.localeCompare(bLetter);
             } else {
                 // For horizontal words, sort by number first, then letter
                 if (aNum !== bNum) return aNum - bNum;
@@ -599,3 +602,4 @@ export default function CypherPage() {
     
 
     
+
