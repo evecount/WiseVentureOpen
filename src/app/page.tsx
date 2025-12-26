@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -27,7 +28,7 @@ const cellToWordMap: Record<string, number> = {
   j1: 3, j2: 3, j3: 3,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   n1: 5, n2: 5, n3: 5,
-  c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6,
+  c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6, c15: 6,
   j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
   b2: 8, d2: 8, g8: 8,
   e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9, j3: 9, n3: 9, l3: 9,
@@ -330,38 +331,37 @@ function MasterString() {
     return '__';
   };
 
+  const fullCypherString = words
+    .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
+    .join('');
+
+  const chunkString = (str: string, size: number) => {
+    const numChunks = Math.ceil(str.length / size);
+    const chunks = new Array(numChunks);
+    for (let i = 0, o = 0; i < numChunks; ++i, o += size) {
+      chunks[i] = str.substr(o, size);
+    }
+    return chunks;
+  };
+  
+  // 176 slots is 88 letters. 88*2 = 176.
+  // 11 rows of 16 slots means each row has 8 letters.
+  const stringChunks = chunkString(fullCypherString, 16);
+
+
   return (
     <Card>
       <CardHeader>
         <CardTitle>Master String</CardTitle>
         <CardDescription>
-          Numerical representation of each word. (A=01, B=02, etc.)
+          The entire cypher represented as a 176-digit string, in 11 rows of 16.
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="space-y-4">
-          {words.map((word) => {
-            return (
-              <div
-                key={word.id}
-                className='flex items-center justify-between rounded-lg p-3 bg-muted/20'
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex flex-wrap gap-x-1 gap-y-2">
-                    {Array.from({ length: word.length }).map((_, i) => (
-                      <div key={i} className="flex flex-col items-center">
-                        <div
-                          className="flex h-8 w-8 items-center justify-center font-mono text-sm"
-                        >
-                          {letterToDigits(word.solution[i])}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            );
-          })}
+        <div className="font-mono text-lg break-all tracking-widest bg-muted p-4 rounded-lg space-y-2">
+            {stringChunks.map((chunk, index) => (
+                <div key={index}>{chunk.replace(/(.{2})/g, '$1 ').trim()}</div>
+            ))}
         </div>
       </CardContent>
     </Card>
