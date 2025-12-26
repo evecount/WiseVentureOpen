@@ -36,27 +36,40 @@ const cellToWordMap: Record<string, number[]> = {
   // Word 7 (7 letters)
   j7: [7], j8: [7, 11], j9: [7], j10: [7], j11: [7, 13], j12: [7], j13: [7],
   // Word 8 (4 letters)
-  b2: [8], d2: [8],
+  a2: [8], b2: [8], c2: [8], d2: [8],
   // Word 9 (10 letters)
-  e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], k3: [9], m3: [9],
+  e3: [9], f3: [9], g3: [9], h3: [9], i3: [9], k3: [9], l3: [9], m3: [9], n3: [9], j3: [9],
   // Word 10 (10 letters)
-  d5: [10], e5: [10], f5: [10], g5: [10], h5: [10], i5: [10], j5: [10], k5: [10], m5: [10],
+  d5: [10], e5: [10], f5: [10], g5: [10], h5: [10], i5: [10], j5: [10], k5: [10], l5: [10], m5: [10],
   // Word 11 (10 letters)
-  d8: [11], e8: [11], f8: [11], g8: [11], h8: [11], i8: [11], k8: [11],
+  d8: [11], e8: [11], f8: [11], g8: [11], h8: [11], i8: [11], j8: [11], k8: [11], l8: [11], c8: [11],
   // Word 12 (3 letters)
-  a10: [12], b10: [12],
+  a10: [12], b10: [12], c10: [12],
   // Word 13 (4 letters)
-  g11: [13], h11: [13], i11: [13],
+  g11: [13], h11: [13], i11: [13], j11: [13],
   // Word 14 (5 letters)
-  b12: [14], d12: [14], e12: [14], f12: [14],
+  b12: [14], c12: [14], d12: [14], e12: [14], f12: [14],
   // Word 15 (2 letters)
-  b14: [15],
+  b14: [15], c14: [15],
 };
+
 
 const wordIdToCells: Record<number, string[]> = words.reduce((acc, word) => {
   acc[word.id] = Object.entries(cellToWordMap)
     .filter(([, wIds]) => wIds.includes(word.id))
-    .map(([cell]) => cell);
+    .map(([cell]) => cell)
+    // Custom sort to ensure cells are in logical reading order
+    .sort((a, b) => {
+      const aLetter = a.match(/[a-z]+/)![0];
+      const aNum = parseInt(a.match(/[0-9]+/)![0]);
+      const bLetter = b.match(/[a-z]+/)![0];
+      const bNum = parseInt(b.match(/[0-9]+/)![0]);
+
+      if (aNum !== bNum) {
+        return aNum - bNum;
+      }
+      return aLetter.localeCompare(bLetter);
+    });
   return acc;
 }, {} as Record<number, string[]>);
 
@@ -76,18 +89,8 @@ function MinesweeperGrid() {
     const cellsForWord = wordIdToCells[word.id] || [];
     cellsForWord.forEach((cell, index) => {
       if (word.solution[index]) {
-        // Find the correct index in the original word definition for multi-word cells
-        const originalIndex = word.solution.findIndex((_, i) => {
-            const cellIdForIndex = cellsForWord[i];
-            return cellIdForIndex === cell;
-        });
-
-        const letterIndexInWord = cellsForWord.indexOf(cell);
-        if (letterIndexInWord !== -1 && word.solution[letterIndexInWord]) {
-           if (!solvedLettersMap[cell]) {
-                solvedLettersMap[cell] = word.solution[letterIndexInWord];
-           }
-        }
+        // This logic correctly maps solution index to cell
+        solvedLettersMap[cell] = word.solution[index];
       }
     });
   });
@@ -331,12 +334,16 @@ export default function CypherPage() {
                         #{word.id.toString().padStart(2, '0')}
                       </Badge>
                       <div className="flex gap-1">
-                        {Array.from({ length: word.length }).map((_, i) => (
-                          <div
-                            key={i}
-                            className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
-                          >
-                            {word.solution[i] || ''}
+                        {(wordIdToCells[word.id] || []).map((cell, i) => (
+                           <div key={i} className="flex flex-col items-center">
+                            <div
+                                className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl"
+                            >
+                                {word.solution[i] || ''}
+                            </div>
+                            <div className="text-[9px] font-mono uppercase text-muted-foreground">
+                                {cell}
+                            </div>
                           </div>
                         ))}
                       </div>
