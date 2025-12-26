@@ -26,8 +26,12 @@ const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c3: 2,
   j1: 3, j2: 3,
-  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
+  l1: 4, l2: 4, l3: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
+  c6: 6, c7: 6, c8: 6, c9: 6,
+  g11: 13, h11: 13, i11: 13,
+  b12: 14, d12: 14, e12: 14, f12: 14,
+  b14: 15,
 };
 
 
@@ -39,17 +43,18 @@ const intersections: Record<string, number[]> = {
     l5: [4, 10],
     n3: [5, 9],
     c10: [6, 12],
-    c11: [6, 13],
     c12: [6, 14],
-    c14: [6, 15],
     j8: [7, 11],
     j11: [7, 13],
+    d5: [10],
     e5: [9, 10],
     f5: [9, 10],
-    g3: [9],
     g5: [9, 10],
     h5: [9, 10],
     i5: [9, 10],
+    j5: [9, 10],
+    k5: [9, 10],
+    m5: [10],
     e8: [11],
     f8: [11],
     g8: [11],
@@ -57,9 +62,8 @@ const intersections: Record<string, number[]> = {
     i8: [11],
     k8: [11],
     l8: [4, 11],
-    g11: [13],
-    h11: [13],
-    i11: [13],
+    a10: [12],
+    c14: [6, 15]
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -85,7 +89,7 @@ const wordIdToCells = (() => {
     [ 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'].forEach(c => addCellToWord(6, c));
     [ 'j7', 'j8', 'j9', 'j10', 'j11'].forEach(c => addCellToWord(7, c));
     [ 'a2', 'b2', 'c2', 'd2'].forEach(c => addCellToWord(8, c));
-    [ 'g3', 'h3', 'i3', 'j3', 'k3', 'm3', 'n3' ].forEach(c => addCellToWord(9, c));
+    [ 'e5', 'f5', 'g5', 'h5', 'i5', 'j3', 'j5', 'k5', 'm5', 'n3' ].forEach(c => addCellToWord(9, c));
     [ 'd5', 'e5', 'f5', 'g5', 'h5', 'i5', 'j5', 'k5', 'l5', 'm5'].forEach(c => addCellToWord(10, c));
     [ 'e8', 'f8', 'g8', 'h8', 'i8', 'j8', 'k8', 'l8'].forEach(c => addCellToWord(11, c));
     [ 'a10', 'b10', 'c10'].forEach(c => addCellToWord(12, c));
@@ -110,7 +114,8 @@ const wordIdToCells = (() => {
             const word = words.find(w => w.id === Number(wordId));
             
             // Explicitly define vertical words
-            const isVertical = word ? [6, 8, 9, 11].includes(word.id) : false;
+            const verticalWordIds = [6, 8, 9, 11];
+            const isVertical = word ? verticalWordIds.includes(word.id) : false;
 
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
@@ -119,7 +124,7 @@ const wordIdToCells = (() => {
                 }
                 return aLetter.localeCompare(bLetter);
             } else {
-                // For horizontal words, sort by letter first, then number
+                // For horizontal words, sort by number first (if same letter), then by letter
                 if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
                 return aNum - bNum;
             }
@@ -587,5 +592,7 @@ export default function CypherPage() {
     </div>
   );
 }
+
+    
 
     
