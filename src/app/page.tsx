@@ -25,34 +25,29 @@ import { TriangleAlert } from 'lucide-react';
 const cellToWordMap: Record<string, number> = {
   a1: 1, a3: 1, a4: 1, a5: 1,
   a2: 1,
-  b2: 8, d2: 8,
+  d2: 8,
   c1: 2, c3: 2,
-  c6: 6, c7: 6, c9: 6, c13: 6,
+  c6: 6, c7: 6, c9: 6, c13: 6, c15: 6,
   d5: 10,
-  d12: 14,
-  e3: 9, e5: 10,
-  f3: 9, f5: 10,
-  g3: 9, g5: 10,
-  h3: 9, h5: 10,
-  i3: 9, i5: 10,
-  j1: 3, j2: 3, j3: 3,
-  j5: 10,
-  k3: 9, k5: 10,
+  e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9,
+  j1: 3, j2: 3,
+  k5: 10,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
-  m3: 9, m5: 10,
+  m5: 10,
   n1: 5, n2: 5,
   a10: 12,
-  b12: 14,
   b14: 15, c14: 15,
-  e8: 11, f8: 11, g8: 11, h8: 11, i8: 11, k8: 11,
+  e8: 11, f8: 11, g8: 11, h8: 11, i8: 11, k8: 11, l8: 11,
   j7: 7, j9: 7, j10: 7,
-  g11: 13, h11: 13,
-  f12: 14,
+  h11: 13, 
+  d12: 14,
 };
 
 
 // Define intersections separately for clarity and correct processing.
 const intersections: Record<string, number[]> = {
+    a2: [1, 8],
+    b2: [8],
     c2: [2, 8],
     c10: [6, 12],
     c12: [6, 14],
@@ -61,12 +56,20 @@ const intersections: Record<string, number[]> = {
     j3: [3, 9],
     l3: [4, 9],
     l5: [4, 10],
-    l8: [4, 11],
     n3: [5, 9],
-    b10: [12], // B10 is only part of Word 12.
-    c8: [6, 11], // Word 6 (vertical) and Word 11 (horizontal)
-    e12: [14], // E12 is an intersection, let's define it here
-    i11: [13],
+    b10: [12],
+    c8: [6, 11],
+    e5: [9, 10],
+    e12: [14],
+    f5: [9, 10],
+    g5: [9, 10],
+    h5: [9, 10],
+    i5: [9, 10],
+    j5: [9, 10],
+    g11: [9, 13],
+    i11: [11, 13],
+    b12: [14],
+    f12: [14],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -589,3 +592,4 @@ export default function CypherPage() {
     
 
     
+
