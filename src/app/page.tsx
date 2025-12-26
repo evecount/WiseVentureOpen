@@ -238,6 +238,12 @@ export default function CypherPage() {
     }
   };
 
+  const handleSelectWord = (word: Word) => {
+    setSelectedWord(word);
+    setAiResponse(null);
+    setAiError(null);
+  }
+
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <header>
@@ -272,7 +278,7 @@ export default function CypherPage() {
                         ? 'bg-accent'
                         : 'hover:bg-accent/50'
                     )}
-                    onClick={() => setSelectedWord(word)}
+                    onClick={() => handleSelectWord(word)}
                   >
                     <div className="flex items-center gap-4">
                       <Badge variant="outline" className="text-lg font-mono">
@@ -300,8 +306,8 @@ export default function CypherPage() {
         </div>
         <div className="space-y-6 lg:col-span-1">
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <div className="space-y-1.5">
+            <CardHeader>
+               <div className="space-y-1.5">
                 <CardTitle className="flex items-center gap-2">
                   <BookOpen className="h-5 w-5" />
                   Probabilistic Solver
@@ -316,10 +322,6 @@ export default function CypherPage() {
                   </CardDescription>
                 )}
               </div>
-              <Button onClick={handleFindWords} disabled={isFindingWords} size="sm">
-                {isFindingWords ? <LoaderCircle className="animate-spin" /> : <Wand2 />}
-                Find Words
-              </Button>
             </CardHeader>
             <CardContent>
               {selectedWord ? (
@@ -349,14 +351,20 @@ export default function CypherPage() {
             </CardContent>
           </Card>
            <Card>
-            <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                    <Wand2 className="h-5 w-5 text-primary" />
-                    AI Word Finder
-                </CardTitle>
-                <CardDescription>
-                    Potential words based on constraints for the selected word.
-                </CardDescription>
+            <CardHeader className="flex flex-row items-center justify-between">
+                <div className="space-y-1.5">
+                    <CardTitle className="flex items-center gap-2">
+                        <Wand2 className="h-5 w-5 text-primary" />
+                        AI Word Finder
+                    </CardTitle>
+                    <CardDescription>
+                        AI suggestions for the selected word based on constraints.
+                    </CardDescription>
+                </div>
+                 <Button onClick={handleFindWords} disabled={isFindingWords || !selectedWord} size="sm">
+                    {isFindingWords ? <LoaderCircle className="animate-spin" /> : <Wand2 />}
+                    Find Words
+                </Button>
             </CardHeader>
             <CardContent>
                 {isFindingWords && (
@@ -389,9 +397,14 @@ export default function CypherPage() {
                         </p>
                     )
                 )}
-                {!isFindingWords && !aiResponse && !aiError && (
+                {!isFindingWords && !aiResponse && !aiError && selectedWord && (
                     <p className="text-sm text-muted-foreground">
                         Click the &quot;Find Words&quot; button to ask the AI for suggestions.
+                    </p>
+                )}
+                 {!selectedWord && (
+                    <p className="text-sm text-muted-foreground">
+                      Select a word to use the AI Word Finder.
                     </p>
                 )}
             </CardContent>
@@ -422,3 +435,5 @@ export default function CypherPage() {
     </div>
   );
 }
+
+    
