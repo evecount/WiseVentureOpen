@@ -33,11 +33,11 @@ const cellToWordMap: Record<string, number> = {
   e3: 9, e5: 10, e8: 11, e12: 14,
   f3: 9, f5: 10, f8: 11, f12: 14,
   g3: 9, g5: 10, g8: 11, g11: 13,
-  h3: 9, h5: 10, h8: 11, i8: 11, k8: 11,
-  i3: 9, i5: 10, i11: 13,
+  h3: 9, h5: 10, h8: 11,
+  i3: 9, i5: 10, i8: 11, i11: 13,
   j1: 3, j2: 3, j3: 3,
-  j5: 10, j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
-  k3: 9, k5: 10,
+  j5: 10, j7: 7, j8: 7, j9: 7, j10: 7, j11: 7,
+  k3: 9, k5: 10, k8: 11,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   m3: 9, m5: 10,
   n1: 5, n2: 5, n3: 5,
@@ -55,7 +55,6 @@ const intersections: Record<string, number[]> = {
     c10: [6, 12], // Word 6 (H) intersects Word 12 (V)
     c12: [6, 14], // Word 6 (H) intersects Word 14 (V)
     c14: [6, 15], // Word 6 (H) intersects Word 15 (V)
-    g11: [13, 7], // Word 13 (V) intersects Word 7 (H)
     i11: [13, 9], // Word 13 (V) intersects Word 9 (V) - complex
     j3: [3, 9], // Word 3 (H) intersects Word 9 (V)
     j8: [7, 11], // Word 7 (H) intersects Word 11 (V)
@@ -569,7 +568,3 @@ export default function CypherPage() {
     </div>
   );
 }
-
-    
-
-    
