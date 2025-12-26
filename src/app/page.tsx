@@ -304,7 +304,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                    <Badge variant="secondary" className="font-mono">
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
-                  <div className="flex gap-1 border-2 border-dotted border-sky-500 rounded-md p-1">
+                  <div className="flex gap-1">
                     {Array.from({ length: word.length }).map((_, i) => {
                         const cellId = cellsForWord[i] || null;
                         const isIntersection = cellId ? intersectionCells.includes(cellId) : false;
@@ -348,52 +348,46 @@ function MasterString() {
         return '__';
     };
 
-    const fullCypherString = words
-        .flatMap(word => {
-            const cellsForWord = wordIdToCells[word.id] || [];
-            return Array.from({ length: word.length }).map((_, i) => {
-                const cellId = cellsForWord[i];
-                if (cellId) {
-                    const wordIndex = words.findIndex(w => w.id === word.id);
-                    const letterIndex = i;
-                    // Find the correct letter from the solution array.
-                    // This assumes the solution array and cellsForWord are in the same order.
-                    const letter = words[wordIndex].solution[letterIndex];
-                    return letterToDigits(letter);
-                }
-                return '__';
-            });
-        })
-        .join('');
-    
-    const digitPairs = fullCypherString.match(/.{1,2}/g) || [];
+    let globalIndex = 0;
 
     return (
         <Card>
             <CardHeader>
                 <CardTitle>Master String</CardTitle>
                 <CardDescription>
-                    Numerical representation of all 176 slots.
+                    Numerical representation of all word slots, grouped by word.
                 </CardDescription>
             </CardHeader>
             <CardContent>
-                <div className="grid grid-cols-8 md:grid-cols-8 lg:grid-cols-8 gap-2">
-                    {digitPairs.map((pair, index) => {
-                        const label1 = String(index * 2 + 1).padStart(3, '0');
-                        const label2 = String(index * 2 + 2).padStart(3, '0');
+                <div className="flex flex-wrap gap-2">
+                    {words.map(word => {
+                        const digitPairs = Array.from({ length: word.length }).map((_, i) => {
+                            return letterToDigits(word.solution[i]);
+                        });
+
                         return (
-                            <div key={index} className="flex flex-col items-center p-1 rounded-md bg-muted">
-                                <div className="font-mono text-lg font-bold tracking-wider">
-                                    {pair}
-                                </div>
-                                <div className="flex justify-center gap-1">
-                                    <div className="font-mono text-[10px] text-muted-foreground">
-                                        {label1}
-                                    </div>
-                                     <div className="font-mono text-[10px] text-muted-foreground">
-                                        {label2}
-                                    </div>
-                                </div>
+                            <div key={word.id} className="border-2 border-dotted border-sky-500 rounded-md p-1 flex flex-wrap gap-1 items-center">
+                                 <Badge variant="secondary" className="font-mono text-xs">#{word.id}</Badge>
+                                {digitPairs.map((pair, index) => {
+                                    const label1 = String(globalIndex * 2 + 1).padStart(3, '0');
+                                    const label2 = String(globalIndex * 2 + 2).padStart(3, '0');
+                                    globalIndex++;
+                                    return (
+                                        <div key={index} className="flex flex-col items-center p-1 rounded-md bg-muted">
+                                            <div className="font-mono text-lg font-bold tracking-wider">
+                                                {pair}
+                                            </div>
+                                            <div className="flex justify-center gap-1">
+                                                <div className="font-mono text-[10px] text-muted-foreground">
+                                                    {label1}
+                                                </div>
+                                                 <div className="font-mono text-[10px] text-muted-foreground">
+                                                    {label2}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    )
+                                })}
                             </div>
                         )
                     })}
@@ -579,9 +573,3 @@ export default function CypherPage() {
     </div>
   );
 }
-
-    
-
-    
-
-    
