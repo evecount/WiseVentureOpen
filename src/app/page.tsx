@@ -20,88 +20,99 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { TriangleAlert } from 'lucide-react';
 
+// Simplified map: each cell maps to its primary (usually horizontal) word.
 const cellToWordMap: Record<string, number> = {
-  // Horizontal Words
   a1: 1, a2: 1, a3: 1, a4: 1, a5: 1,
   c1: 2, c2: 2, c3: 2,
   j1: 3, j2: 3, j3: 3,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   n1: 5, n2: 5, n3: 5,
+  c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6,
   j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
-  e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9, // Word 9 (part of intersection)
-  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, j5: 10, k5: 10, m5: 10, // Word 10 (part of intersection)
-  a10: 12, b10: 12,
-  g11: 13, h11: 13, i11: 13,
-  b12: 14, d12: 14, e12: 14, f12: 14,
-  b14: 15,
-
-  // Vertical Words
-  c6: 6, c7: 6, c9: 6, c11: 6, c13: 6, // Word 6
-  b2: 8, d2: 8, // Word 8
+  b2: 8, d2: 8, g8: 8,
+  e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9, j3: 9, n3: 9, l3: 9,
+  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, j5: 10, k5: 10, m5: 10, l5: 10,
+  f8: 11, h8: 11, l8: 11,
+  a10: 12, b10: 12, c10: 12,
+  g11: 13, h11: 13, i11: 13, j11: 13,
+  b12: 14, d12: 14, e12: 14, f12: 14, c12: 14,
+  b14: 15, c14: 15,
 };
 
-// Define intersections separately for clarity
+
+// Define intersections separately for clarity and correct processing.
 const intersections: Record<string, number[]> = {
-    a2: [1, 8],
-    c2: [2, 8],
-    j3: [3, 9],
-    n3: [5, 9],
-    l3: [4, 9],
-    l5: [4, 10],
-    l8: [4, 11],
-    c8: [6, 11],
-    j8: [7, 11],
-    c10: [6, 12],
-    c12: [6, 14],
-    j11: [7, 13],
-    c14: [6, 15],
+    b2: [8, 1], // Word 8 (V) intersects Word 1 (H)
+    c2: [2, 8], // Word 2 (H) intersects Word 8 (V)
+    j3: [3, 9], // Word 3 (H) intersects Word 9 (V)
+    l3: [4, 9], // Word 4 (H) intersects Word 9 (V)
+    n3: [5, 9], // Word 5 (H) intersects Word 9 (V)
+    l5: [4, 10], // Word 4 (H) intersects Word 10 (V)
+    c8: [6, 11], // Word 6 (V) intersects Word 11(H)
+    j8: [7, 11], // Word 7 (H) intersects Word 11(H) -> This might be complex logic
+    l8: [4, 11], // Word 4 (H) intersects Word 11(H)
+    c10: [6, 12], // Word 6 (V) intersects Word 12(H)
+    j11: [7, 13], // Word 7 (H) intersects Word 13(V)
+    c12: [6, 14], // Word 6 (V) intersects Word 14(H)
+    c14: [6, 15], // Word 6 (V) intersects Word 15(H)
 };
 
-
-const allWordCells = words.reduce((acc, word) => {
-    acc[word.id] = [];
-    return acc;
-}, {} as Record<number, string[]>);
-
-// Populate from primary map
-for (const cell in cellToWordMap) {
-    const wordId = cellToWordMap[cell];
-    if (allWordCells[wordId]) {
-        allWordCells[wordId].push(cell);
+// This logic generates a map of Word ID -> Array of its cell IDs
+const wordIdToCells = (() => {
+    const map: Record<number, string[]> = {};
+    for (let i = 1; i <= 15; i++) {
+        map[i] = [];
     }
-}
 
-// Populate from intersections
-for (const cell in intersections) {
-    const wordIds = intersections[cell];
-    for (const wordId of wordIds) {
-        if (allWordCells[wordId] && !allWordCells[wordId].includes(cell)) {
-            allWordCells[wordId].push(cell);
+    // Populate from primary map
+    for (const cell in cellToWordMap) {
+        const wordId = cellToWordMap[cell];
+        if (map[wordId] && !map[wordId].includes(cell)) {
+            map[wordId].push(cell);
         }
     }
-}
 
-const wordIdToCells: Record<number, string[]> = Object.entries(allWordCells).reduce((acc, [wordId, cells]) => {
-    const sortedCells = cells.sort((a, b) => {
-        const aMatch = a.match(/([a-z]+)(\d+)/);
-        const bMatch = b.match(/([a-z]+)(\d+)/);
-
-        if (!aMatch || !bMatch) return 0;
-
-        const [, aLetter, aNumStr] = aMatch;
-        const [, bLetter, bNumStr] = bMatch;
-        const aNum = parseInt(aNumStr, 10);
-        const bNum = parseInt(bNumStr, 10);
-
-        // Sort primarily by number, then by letter
-        if (aNum !== bNum) {
-            return aNum - bNum;
+    // Populate from intersections
+    for (const cell in intersections) {
+        const wordIds = intersections[cell];
+        for (const wordId of wordIds) {
+            if (map[wordId] && !map[wordId].includes(cell)) {
+                map[wordId].push(cell);
+            }
         }
-        return aLetter.localeCompare(bLetter);
-    });
-    acc[Number(wordId)] = sortedCells;
-    return acc;
-}, {} as Record<number, string[]>);
+    }
+    
+    // Sort cells for each word
+    for (const wordId in map) {
+        map[wordId].sort((a, b) => {
+            const aMatch = a.match(/([a-z]+)(\d+)/);
+            const bMatch = b.match(/([a-z]+)(\d+)/);
+
+            if (!aMatch || !bMatch) return 0;
+
+            const [, aLetter, aNumStr] = aMatch;
+            const [, bLetter, bNumStr] = bMatch;
+            const aNum = parseInt(aNumStr, 10);
+            const bNum = parseInt(bNumStr, 10);
+            
+            const word = words.find(w => w.id === Number(wordId));
+            // A simple heuristic for orientation, can be improved
+            const isVertical = word ? (word.id >= 6 && word.id <= 9) || word.id === 13 : false; 
+            
+            if (isVertical) {
+                // For vertical words, sort by number first, then letter
+                if (aNum !== bNum) return aNum - bNum;
+                return aLetter.localeCompare(bLetter);
+            } else {
+                // For horizontal words, sort by letter first, then number
+                if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
+                return aNum - bNum;
+            }
+        });
+    }
+
+    return map;
+})();
 
 
 function MinesweeperGrid() {
@@ -118,8 +129,7 @@ function MinesweeperGrid() {
   words.forEach(word => {
     const cellsForWord = wordIdToCells[word.id] || [];
     cellsForWord.forEach((cell, index) => {
-      if (word.solution[index]) {
-        // This logic correctly maps solution index to cell
+      if (word.solution[index] && !solvedLettersMap[cell]) {
         solvedLettersMap[cell] = word.solution[index];
       }
     });
@@ -314,6 +324,57 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
 }
 
 
+function MasterString() {
+  const letterToDigits = (letter: string): string => {
+    if (letter && letter.match(/[A-Z]/)) {
+      const code = letter.charCodeAt(0) - 'A'.charCodeAt(0) + 1;
+      return code.toString().padStart(2, '0');
+    }
+    return '__';
+  };
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Master String</CardTitle>
+        <CardDescription>
+          Numerical representation of each word. (A=01, B=02, etc.)
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="space-y-4">
+          {words.map((word) => {
+            return (
+              <div
+                key={word.id}
+                className='flex items-center justify-between rounded-lg p-3 bg-muted/20'
+              >
+                <div className="flex items-center gap-4">
+                  <Badge variant="outline" className="text-lg font-mono">
+                    #{word.id.toString().padStart(2, '0')}
+                  </Badge>
+                  <div className="flex flex-wrap gap-x-1 gap-y-2">
+                    {Array.from({ length: word.length }).map((_, i) => (
+                      <div key={i} className="flex flex-col items-center">
+                        <div
+                          className="flex h-8 w-8 items-center justify-center font-mono text-sm"
+                        >
+                          {letterToDigits(word.solution[i])}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+
 export default function CypherPage() {
   const [selectedWord, setSelectedWord] = useState<Word | null>(words[0]);
   const [isFindingWords, setIsFindingWords] = useState(false);
@@ -394,59 +455,15 @@ export default function CypherPage() {
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="lg:col-span-1">
           <MinesweeperGrid />
         </div>
-        <div className="lg:col-span-1">
+        <div className="lg:col-span-1 space-y-6">
           <WordList selectedWord={selectedWord} onSelectWord={handleSelectWord} />
+          <MasterString />
         </div>
-        <div className="space-y-6 lg:col-span-1">
-          <Card>
-            <CardHeader>
-               <div className="space-y-1.5">
-                <CardTitle className="flex items-center gap-2">
-                  <BookOpen className="h-5 w-5" />
-                  Probabilistic Solver
-                </CardTitle>
-                {selectedWord ? (
-                  <CardDescription>
-                    Potential solutions for Word #{selectedWord.id}
-                  </CardDescription>
-                ) : (
-                  <CardDescription>
-                    Select a word to see potential solutions.
-                  </CardDescription>
-                )}
-              </div>
-            </CardHeader>
-            <CardContent>
-              {selectedWord ? (
-                selectedWord.solves.length > 0 ? (
-                  <div className="flex flex-wrap gap-2">
-                    {selectedWord.solves.map((solve, i) => (
-                      <Badge
-                        key={i}
-                        variant="secondary"
-                        className="font-mono text-base"
-                      >
-                        {solve}
-                      </Badge>
-                    ))}
-                  </div>
-                ) : (
-                  <p className="text-sm text-muted-foreground">
-                    No potential solutions identified yet for this word based
-                    on current rules.
-                  </p>
-                )
-              ) : (
-                <p className="text-sm text-muted-foreground">
-                  Select a word from the grid to begin.
-                </p>
-              )}
-            </CardContent>
-          </Card>
+        <div className="space-y-6 lg:col-span-2">
            <Card>
             <CardHeader className="flex flex-row items-center justify-between">
                 <div className="space-y-1.5">
