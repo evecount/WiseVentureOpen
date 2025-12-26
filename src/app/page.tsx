@@ -28,73 +28,38 @@ const cellToWordMap: Record<string, number> = {
   j1: 3, j2: 3,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   n1: 5, n2: 5,
-  b14: 15,
 };
 
 
 // Define intersections separately for clarity and correct processing.
 const intersections: Record<string, number[]> = {
     a2: [1, 8],
-    b2: [8],
     c2: [2, 8],
-    d2: [8],
-
-    c6: [6],
-    c7: [6],
-    c8: [6],
-    c9: [6],
-    c10: [6, 12],
-    c11: [6, 13], // Corrected
-    c12: [6, 14],
-    c13: [6],
-    c14: [6, 15],
-
-    j7: [7],
-    j8: [7, 11],
-    j9: [7],
-    j10: [7],
-    j11: [7, 13], // Corrected
-
-    h3: [9],
-    i3: [9],
     j3: [3, 9],
-    k3: [9],
-    m3: [9],
+    l5: [4, 10],
     n3: [5, 9],
-
-    d5: [10],
-    e5: [9, 10], // Corrected
-    f5: [9, 10], // Corrected
-    g5: [9, 10], // Corrected
-    h5: [9, 10], // Corrected
-    i5: [9, 10], // Corrected
-    j5: [10],
-    k5: [10],
-    l5: [4, 10], // Corrected
-    m5: [10],
-
-    e8: [11], // Corrected
-    f8: [11], // Corrected
-    g8: [11], // Corrected
-    h8: [11], // Corrected
-    i8: [11], // Corrected
-    k8: [11], // Corrected
-    l8: [4, 11], // Corrected
-    
-    a10: [12],
-    b10: [12],
-    c10: [6, 12], // Corrected
-
-    g11: [13], // Corrected
-    h11: [13], // Corrected
-    i11: [13], // Corrected
-    j11: [7, 13], // Corrected
-
-    b12: [14], // Corrected
-    c12: [6, 14], // Corrected
-    d12: [14], // Corrected
-    e12: [14], // Corrected
-    f12: [14], // Corrected
+    c10: [6, 12],
+    c11: [6, 13],
+    c12: [6, 14],
+    c14: [6, 15],
+    j8: [7, 11],
+    j11: [7, 13],
+    e5: [9, 10],
+    f5: [9, 10],
+    g3: [9],
+    g5: [9, 10],
+    h5: [9, 10],
+    i5: [9, 10],
+    e8: [11],
+    f8: [11],
+    g8: [11],
+    h8: [11],
+    i8: [11],
+    k8: [11],
+    l8: [4, 11],
+    g11: [13],
+    h11: [13],
+    i11: [13],
 };
 
 // This logic generates a map of Word ID -> Array of its cell IDs
@@ -104,24 +69,31 @@ const wordIdToCells = (() => {
         map[i] = [];
     }
     
-    // Populate from primary map
-    for (const cell in cellToWordMap) {
-        const wordId = cellToWordMap[cell];
-        if (map[wordId] && !map[wordId].includes(cell)) {
-            map[wordId].push(cell);
+    // Helper to add a cell to a word if it's not already there
+    const addCellToWord = (wordId: number, cellId: string) => {
+        if (map[wordId] && !map[wordId].includes(cellId)) {
+            map[wordId].push(cellId);
         }
-    }
+    };
 
-    // Populate from intersections
-    for (const cell in intersections) {
-        const wordIds = intersections[cell];
-        for (const wordId of wordIds) {
-            if (map[wordId] && !map[wordId].includes(cell)) {
-                map[wordId].push(cell);
-            }
-        }
-    }
-    
+    // Words defined by continuous ranges
+    [ 'a1', 'a2', 'a3', 'a4', 'a5'].forEach(c => addCellToWord(1, c));
+    [ 'c1', 'c2', 'c3'].forEach(c => addCellToWord(2, c));
+    [ 'j1', 'j2', 'j3'].forEach(c => addCellToWord(3, c));
+    [ 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9'].forEach(c => addCellToWord(4, c));
+    [ 'n1', 'n2', 'n3'].forEach(c => addCellToWord(5, c));
+    [ 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'].forEach(c => addCellToWord(6, c));
+    [ 'j7', 'j8', 'j9', 'j10', 'j11'].forEach(c => addCellToWord(7, c));
+    [ 'a2', 'b2', 'c2', 'd2'].forEach(c => addCellToWord(8, c));
+    [ 'g3', 'h3', 'i3', 'j3', 'k3', 'm3', 'n3' ].forEach(c => addCellToWord(9, c));
+    [ 'd5', 'e5', 'f5', 'g5', 'h5', 'i5', 'j5', 'k5', 'l5', 'm5'].forEach(c => addCellToWord(10, c));
+    [ 'e8', 'f8', 'g8', 'h8', 'i8', 'j8', 'k8', 'l8'].forEach(c => addCellToWord(11, c));
+    [ 'a10', 'b10', 'c10'].forEach(c => addCellToWord(12, c));
+    [ 'g11', 'h11', 'i11', 'j11'].forEach(c => addCellToWord(13, c));
+    [ 'b12', 'c12', 'd12', 'e12', 'f12'].forEach(c => addCellToWord(14, c));
+    [ 'b14', 'c14'].forEach(c => addCellToWord(15, c));
+
+
     // Sort cells for each word
     for (const wordId in map) {
         map[wordId].sort((a, b) => {
@@ -138,7 +110,7 @@ const wordIdToCells = (() => {
             const word = words.find(w => w.id === Number(wordId));
             
             // Explicitly define vertical words
-            const isVertical = word ? [6, 7, 8, 9, 10, 11].includes(word.id) : false;
+            const isVertical = word ? [6, 8, 9, 11].includes(word.id) : false;
 
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
@@ -212,7 +184,7 @@ function MinesweeperGrid() {
               {/* Grid cells */}
               {colLabels.map((colLabel) => {
                 const cellId = `${colLabel}${rowLabel}`;
-                const isWorkingCell = workingCells.includes(cellId);
+                const isWorkingCell = Object.values(wordIdToCells).flat().includes(cellId);
                 const isNotB = lockedCells[cellId] === 'B';
                 const isNotE = lockedCells[cellId] === 'E';
                 const isNotG = lockedCells[cellId] === 'G';
