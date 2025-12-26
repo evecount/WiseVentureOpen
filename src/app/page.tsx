@@ -33,11 +33,11 @@ const cellToWordMap: Record<string, number> = {
   d5: 10,
   e3: 9, e5: 10, e8: 11, e12: 14,
   f3: 9, f5: 10, f8: 11, f12: 14,
-  g3: 9, g5: 10, g8: 8, g11: 13,
+  g3: 9, g5: 10, g8: 11, g11: 13,
   h3: 9, h5: 10, h8: 11, h11: 13,
-  i3: 9, i5: 10, i11: 13,
+  i3: 9, i5: 10, i8: 11, i11: 13,
   j5: 10, j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
-  k3: 9, k5: 10,
+  k3: 9, k5: 10, k8: 11,
   l5: 10, l8: 11,
   m3: 9, m5: 10,
   b10: 12, b12: 14, b14: 15,
@@ -104,7 +104,7 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             // A simple heuristic for orientation, can be improved
-            const isVertical = word ? (word.id >= 6 && word.id <= 9) || word.id === 13 : false; 
+            const isVertical = word ? word.id === 8 || word.id === 9 || word.id === 10 || word.id === 13 : false; 
             
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
