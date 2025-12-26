@@ -41,13 +41,13 @@ const cellToWordMap: Record<string, number> = {
 const intersections: Record<string, number[]> = {
     a2: [1, 8],
     c2: [2, 8],
+    c10: [6, 12],
+    c12: [6, 14],
     j3: [3, 9],
     l3: [4, 9],
     n3: [5, 9],
-    c10: [6, 12],
-    c12: [6, 14],
-    c14: [6, 15],
     l5: [4, 10],
+    c14: [6, 15],
     j8: [7, 11],
     l8: [4, 11],
     j11: [7, 13]
@@ -101,8 +101,8 @@ const wordIdToCells = (() => {
             const word = words.find(w => w.id === Number(wordId));
             
             // Explicitly define vertical words
-            const verticalWordIds = [6, 7, 8, 11, 12, 14, 15]; 
-            const isVertical = word ? verticalWordIds.includes(word.id) : false;
+            const verticalWordIds = [8, 11, 12, 14, 15];
+            const isVertical = word ? verticalWordIds.includes(word.id) : aLetter === bLetter;
 
 
             if (isVertical) {
@@ -112,7 +112,7 @@ const wordIdToCells = (() => {
                 }
                 return aLetter.localeCompare(bLetter);
             } else {
-                // For horizontal words, sort by number first (if same letter), then by letter
+                // For horizontal words, sort by letter first, then by number
                 if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
                 return aNum - bNum;
             }
@@ -218,7 +218,7 @@ function MinesweeperGrid() {
                     )}
                   >
                     {solvedLetter ? (
-                       <span className="text-xl font-bold font-mono text-background mix-blend-difference">
+                       <span className="text-xl font-bold font-mono text-black">
                           {solvedLetter}
                         </span>
                     ) : (
