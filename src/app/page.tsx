@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -332,49 +333,42 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
 
 
 function MasterString() {
-  const letterToDigits = (letter: string): string => {
-    if (letter && letter.match(/[A-Z]/)) {
-      const code = letter.charCodeAt(0) - 'A'.charCodeAt(0) + 1;
-      return code.toString().padStart(2, '0');
-    }
-    return '__';
-  };
+    const letterToDigits = (letter: string): string => {
+        if (letter && letter.match(/[A-Z]/)) {
+            const code = letter.charCodeAt(0) - 'A'.charCodeAt(0) + 1;
+            return code.toString().padStart(2, '0');
+        }
+        return '__';
+    };
 
-  const fullCypherString = words
-    .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
-    .join('');
+    const allSlots = words.flatMap(word => 
+        Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i]))
+    );
 
-  const chunkedString = (str: string, size: number) => {
-      const numChunks = Math.ceil(str.length / size);
-      const chunks = new Array(numChunks);
-      for (let i = 0, o = 0; i < numChunks; ++i, o += size) {
-          chunks[i] = str.substr(o, size);
-      }
-      return chunks;
-  }
-
-  const chunks = chunkedString(fullCypherString, 16);
-
-
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Master String</CardTitle>
-        <CardDescription>
-          Numerical representation of all 176 slots. (A=01, B=02, etc.)
-        </CardDescription>
-      </CardHeader>
-      <CardContent>
-        <div className="flex flex-col gap-2 rounded-lg bg-muted p-4">
-          {chunks.map((chunk, i) => (
-             <div key={i} className="font-mono text-sm tracking-widest break-all">
-                {chunk.match(/.{1,2}/g)?.join(' ')}
-             </div>
-          ))}
-        </div>
-      </CardContent>
-    </Card>
-  );
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Master String</CardTitle>
+                <CardDescription>
+                    Numerical representation of all 176 slots, labeled 001-176.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                <div className="grid grid-cols-8 md:grid-cols-12 lg:grid-cols-16 gap-2">
+                    {allSlots.map((slotValue, index) => (
+                        <div key={index} className="flex flex-col items-center p-1 rounded-md bg-muted">
+                            <div className="font-mono text-lg font-bold tracking-wider">
+                                {slotValue}
+                            </div>
+                            <div className="font-mono text-[10px] text-muted-foreground">
+                                {String(index + 1).padStart(3, '0')}
+                            </div>
+                        </div>
+                    ))}
+                </div>
+            </CardContent>
+        </Card>
+    );
 }
 
 

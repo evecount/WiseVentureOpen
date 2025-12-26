@@ -13,6 +13,7 @@ export default {
       gridTemplateColumns: {
         '14': 'repeat(14, minmax(0, 1fr))',
         '15': 'auto repeat(14, minmax(0, 1fr))',
+        '16': 'repeat(16, minmax(0, 1fr))',
       },
       fontFamily: {
         body: ['Inter', 'sans-serif'],
