@@ -56,7 +56,7 @@ const intersections: Record<string, number[]> = {
     c12: [6, 14], // Word 6 (H) intersects Word 14 (V)
     c14: [6, 15], // Word 6 (H) intersects Word 15 (V)
     g11: [13, 7], // Word 13 (V) intersects Word 7 (H)
-    h11: [13, 4], // Word 13 (V) intersects Word 4 (H)
+    h11: [13], // Word 13 (V) intersects Word 4 (H)
     i11: [13, 9], // Word 13 (V) intersects Word 9 (V) - complex
     j3: [3, 9], // Word 3 (H) intersects Word 9 (V)
     j8: [7, 11], // Word 7 (H) intersects Word 11 (V)
@@ -344,7 +344,18 @@ function MasterString() {
     };
 
     const fullCypherString = words
-        .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
+        .flatMap(word => {
+            const cellsForWord = wordIdToCells[word.id] || [];
+            return Array.from({ length: word.length }).map((_, i) => {
+                const cellId = cellsForWord[i];
+                if (cellId) {
+                    const wordIndex = words.findIndex(w => w.id === word.id);
+                    const letterIndex = i;
+                    return letterToDigits(words[wordIndex].solution[letterIndex]);
+                }
+                return '__';
+            });
+        })
         .join('');
     
     const digitPairs = fullCypherString.match(/.{1,2}/g) || [];
