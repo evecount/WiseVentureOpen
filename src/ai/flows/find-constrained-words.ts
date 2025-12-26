@@ -53,10 +53,11 @@ Word Length: {{length}}
 Pattern: "{{pattern}}" (where '_' is a wildcard for any letter)
 
 Constraints (a letter at a given index CANNOT be one of these):
+{{#if constraints.length}}
 {{#each constraints}}
 - At index {{index}}: NOT in [{{#each not}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}]
 {{/each}}
-{{#if (eq constraints.length 0)}}
+{{else}}
 - No constraints.
 {{/if}}
 
