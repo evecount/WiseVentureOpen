@@ -28,7 +28,7 @@ const cellToWordMap: Record<string, number> = {
   j1: 3, j2: 3,
   l1: 4, l2: 4, l3: 4, l4: 4, l6: 4, l7: 4, l9: 4,
   n1: 5, n2: 5,
-  c6: 6, c7: 6, c9: 6, c13: 6, c14: 6,
+  c6: 6, c7: 6, c9: 6, c13: 6,
   d12: 14,
   b14: 15,
 };
@@ -43,8 +43,9 @@ const intersections: Record<string, number[]> = {
     a10: [12],
     b10: [12],
     c10: [6, 12],
-    c8: [6, 11],
+    c8: [6],
     c11: [6, 13],
+    c14: [6, 15],
     e8: [11],
     f8: [11],
     g8: [11],
@@ -120,8 +121,8 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             
-            const isVertical = word ? [8, 9, 10, 11, 6, 7].includes(word.id) : false;
-
+            // Words 6, 7, 8, 9, 10, 11 are vertical
+            const isVertical = word ? [6, 7, 8, 9, 10, 11].includes(word.id) : false;
 
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
@@ -604,3 +605,6 @@ export default function CypherPage() {
     
 
 
+
+
+    
