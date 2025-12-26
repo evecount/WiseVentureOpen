@@ -9,12 +9,43 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Lightbulb, BookOpen, Lock } from 'lucide-react';
+import { Lightbulb, BookOpen, Lock, Wand2, LoaderCircle } from 'lucide-react';
 import { useState } from 'react';
 import { words, hints, lockedCells } from '@/lib/data';
 import type { Word } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import React from 'react';
+import { findConstrainedWords, type FindConstrainedWordsOutput } from '@/ai/flows/find-constrained-words';
+import { Button } from '@/components/ui/button';
+import { useToast } from '@/hooks/use-toast';
+import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
+import { TriangleAlert } from 'lucide-react';
+
+const cellToWordMap: Record<string, number> = {
+  a1: 1, a2: 1, a3: 1, a4: 1, a5: 1,
+  c1: 2, c2: 2, c3: 2,
+  j1: 3, j2: 3, j3: 3,
+  l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4,
+  n1: 5, n2: 5, n3: 5,
+  c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6,
+  j7: 7, j8: 7, j9: 7, j10: 7, j11: 7,
+  a2: 8, b2: 8, c2: 8, d2: 8,
+  e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, j3: 9, k3: 9, l3: 9, m3: 9, n3: 9,
+  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, j5: 10, k5: 10,
+  c8: 11, d8: 11, e8: 11, f8: 11, g8: 11, h8: 11, i8: 11, j8: 11, k8: 11, l8: 11,
+  a10: 12, b10: 12, c10: 12,
+  g11: 13, h11: 13, i11: 13, j11: 13,
+  b12: 14, c12: 14, d12: 14, e12: 14,
+  b14: 15, c14: 15,
+};
+
+const wordIdToCells: Record<number, string[]> = words.reduce((acc, word) => {
+  acc[word.id] = Object.entries(cellToWordMap)
+    .filter(([, wId]) => wId === word.id)
+    .map(([cell]) => cell);
+  return acc;
+}, {} as Record<number, string[]>);
+
 
 function MinesweeperGrid() {
   const gridSize = 14;
@@ -23,38 +54,7 @@ function MinesweeperGrid() {
   );
   const rowLabels = Array.from({ length: gridSize }, (_, i) => i + 1);
 
-  const workingCells = [
-    // Word 1
-    'a1', 'a2', 'a3', 'a4', 'a5',
-    // Word 2
-    'c1', 'c2', 'c3',
-    // Word 3
-    'j1', 'j2', 'j3',
-    // Word 4
-    'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9',
-    // Word 5
-    'n1', 'n2', 'n3',
-    // Word 6
-    'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14',
-    // Word 7
-    'j7', 'j8', 'j9', 'j10', 'j11',
-    // Word 8
-    'a2', 'b2', 'c2', 'd2',
-    // Word 9
-    'e3', 'f3', 'g3', 'h3', 'i3', 'j3', 'k3', 'l3', 'm3', 'n3',
-    // Word 10
-    'd5', 'e5', 'f5', 'g5', 'h5', 'i5', 'j5', 'k5', 'l5', 'm5',
-    // Word 11
-    'c8', 'd8', 'e8', 'f8', 'g8', 'h8', 'i8', 'j8', 'k8', 'l8',
-    // Word 12
-    'a10', 'b10', 'c10',
-    // Word 13
-    'g11', 'h11', 'i11', 'j11',
-    // Word 14
-    'b12', 'c12', 'd12', 'e12', 'f12',
-    // Word 15
-    'b14', 'c14',
-  ];
+  const workingCells = Object.keys(cellToWordMap);
 
   return (
     <Card>
@@ -179,6 +179,64 @@ function LockedCellsCard() {
 
 export default function CypherPage() {
   const [selectedWord, setSelectedWord] = useState<Word | null>(words[0]);
+  const [isFindingWords, setIsFindingWords] = useState(false);
+  const [aiResponse, setAiResponse] = useState<FindConstrainedWordsOutput | null>(null);
+  const [aiError, setAiError] = useState<string | null>(null);
+  const { toast } = useToast();
+
+  const handleFindWords = async () => {
+    if (!selectedWord) {
+      toast({
+        variant: "destructive",
+        title: "No word selected",
+        description: "Please select a word from the grid first.",
+      });
+      return;
+    }
+
+    setIsFindingWords(true);
+    setAiResponse(null);
+    setAiError(null);
+
+    try {
+      const cellsForWord = wordIdToCells[selectedWord.id];
+      const constraints = cellsForWord.reduce((acc, cell, index) => {
+        if (lockedCells[cell]) {
+          const existingConstraint = acc.find(c => c.index === index);
+          if (existingConstraint) {
+            existingConstraint.not.push(lockedCells[cell]);
+          } else {
+            acc.push({ index, not: [lockedCells[cell]] });
+          }
+        }
+        return acc;
+      }, [] as { index: number; not: string[] }[]);
+
+      const pattern = selectedWord.solution.map(l => l || '_').join('');
+
+      const result = await findConstrainedWords({
+        length: selectedWord.length,
+        pattern,
+        constraints,
+      });
+
+      setAiResponse(result);
+      toast({
+        title: "AI Analysis Complete",
+        description: `Found ${result.words.length} potential words for Word #${selectedWord.id}.`,
+      });
+    } catch (e: any) {
+      console.error(e);
+      setAiError(e.message || "An unknown error occurred while finding words.");
+      toast({
+        variant: "destructive",
+        title: "AI Error",
+        description: "Could not find words. Check your API key and browser console for details.",
+      });
+    } finally {
+      setIsFindingWords(false);
+    }
+  };
 
   return (
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
@@ -242,20 +300,26 @@ export default function CypherPage() {
         </div>
         <div className="space-y-6 lg:col-span-1">
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <BookOpen className="h-5 w-5" />
-                Probabilistic Solver
-              </CardTitle>
-              {selectedWord ? (
-                <CardDescription>
-                  Potential solutions for Word #{selectedWord.id}
-                </CardDescription>
-              ) : (
-                <CardDescription>
-                  Select a word to see potential solutions.
-                </CardDescription>
-              )}
+            <CardHeader className="flex flex-row items-center justify-between">
+              <div className="space-y-1.5">
+                <CardTitle className="flex items-center gap-2">
+                  <BookOpen className="h-5 w-5" />
+                  Probabilistic Solver
+                </CardTitle>
+                {selectedWord ? (
+                  <CardDescription>
+                    Potential solutions for Word #{selectedWord.id}
+                  </CardDescription>
+                ) : (
+                  <CardDescription>
+                    Select a word to see potential solutions.
+                  </CardDescription>
+                )}
+              </div>
+              <Button onClick={handleFindWords} disabled={isFindingWords} size="sm">
+                {isFindingWords ? <LoaderCircle className="animate-spin" /> : <Wand2 />}
+                Find Words
+              </Button>
             </CardHeader>
             <CardContent>
               {selectedWord ? (
@@ -284,6 +348,54 @@ export default function CypherPage() {
               )}
             </CardContent>
           </Card>
+           <Card>
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <Wand2 className="h-5 w-5 text-primary" />
+                    AI Word Finder
+                </CardTitle>
+                <CardDescription>
+                    Potential words based on constraints for the selected word.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                {isFindingWords && (
+                    <div className="flex items-center gap-2 text-muted-foreground">
+                        <LoaderCircle className="animate-spin h-4 w-4" />
+                        <span>AI is thinking...</span>
+                    </div>
+                )}
+                {aiError && (
+                    <Alert variant="destructive">
+                        <TriangleAlert className="h-4 w-4" />
+                        <AlertTitle>AI Word Finder Error</AlertTitle>
+                        <AlertDescription className="font-mono text-xs break-all">
+                            {aiError}
+                        </AlertDescription>
+                    </Alert>
+                )}
+                {aiResponse && (
+                    aiResponse.words.length > 0 ? (
+                        <div className="flex flex-wrap gap-2">
+                            {aiResponse.words.map((word, i) => (
+                                <Badge key={i} variant="outline" className="font-mono text-base">
+                                    {word}
+                                </Badge>
+                            ))}
+                        </div>
+                    ) : (
+                        <p className="text-sm text-muted-foreground">
+                            The AI could not find any words matching the current constraints.
+                        </p>
+                    )
+                )}
+                {!isFindingWords && !aiResponse && !aiError && (
+                    <p className="text-sm text-muted-foreground">
+                        Click the &quot;Find Words&quot; button to ask the AI for suggestions.
+                    </p>
+                )}
+            </CardContent>
+           </Card>
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
