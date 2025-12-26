@@ -105,7 +105,7 @@ const wordIdToCells = (() => {
             
             const word = words.find(w => w.id === Number(wordId));
             // A simple heuristic for orientation, can be improved
-            const isVertical = word ? word.id === 8 || word.id === 9 || word.id === 10 || word.id === 13 : false; 
+            const isVertical = word ? word.id === 8 || word.id === 9 || word.id === 10 || word.id === 11 || word.id === 13 : false;
             
             if (isVertical) {
                 // For vertical words, sort by number first, then letter
@@ -341,9 +341,11 @@ function MasterString() {
         return '__';
     };
 
-    const allSlots = words.flatMap(word => 
-        Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i]))
-    );
+    const fullCypherString = words
+        .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
+        .join('');
+    
+    const allSlots = fullCypherString.split('');
 
     return (
         <Card>
@@ -355,10 +357,10 @@ function MasterString() {
             </CardHeader>
             <CardContent>
                 <div className="grid grid-cols-8 md:grid-cols-12 lg:grid-cols-16 gap-2">
-                    {allSlots.map((slotValue, index) => (
+                    {allSlots.map((digit, index) => (
                         <div key={index} className="flex flex-col items-center p-1 rounded-md bg-muted">
                             <div className="font-mono text-lg font-bold tracking-wider">
-                                {slotValue}
+                                {digit === '_' ? '_' : digit}
                             </div>
                             <div className="font-mono text-[10px] text-muted-foreground">
                                 {String(index + 1).padStart(3, '0')}
