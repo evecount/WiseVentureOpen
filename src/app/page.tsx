@@ -345,7 +345,7 @@ function MasterString() {
             const code = letter.charCodeAt(0) - 'A'.charCodeAt(0) + 1;
             return code.toString().padStart(2, '0');
         }
-        return '__';
+        return '00';
     };
 
     let globalIndex = 0;
