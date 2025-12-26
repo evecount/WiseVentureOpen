@@ -1,4 +1,3 @@
-
 'use client';
 
 import {
@@ -28,16 +27,23 @@ const cellToWordMap: Record<string, number> = {
   j1: 3, j2: 3, j3: 3,
   l1: 4, l2: 4, l3: 4, l4: 4, l5: 4, l6: 4, l7: 4, l8: 4, l9: 4,
   n1: 5, n2: 5, n3: 5,
+  b2: 8,
   c6: 6, c7: 6, c8: 6, c9: 6, c10: 6, c11: 6, c12: 6, c13: 6, c14: 6, c15: 6,
-  j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
-  b2: 8, d2: 8, g8: 8,
-  e3: 9, f3: 9, g3: 9, h3: 9, i3: 9, k3: 9, m3: 9, j3: 9, n3: 9, l3: 9,
-  d5: 10, e5: 10, f5: 10, g5: 10, h5: 10, i5: 10, j5: 10, k5: 10, m5: 10, l5: 10,
-  f8: 11, h8: 11, l8: 11,
-  a10: 12, b10: 12, c10: 12,
-  g11: 13, h11: 13, i11: 13, j11: 13,
-  b12: 14, d12: 14, e12: 14, f12: 14, c12: 14,
-  b14: 15, c14: 15,
+  d2: 8,
+  d5: 10,
+  e3: 9, e5: 10, e8: 11, e12: 14,
+  f3: 9, f5: 10, f8: 11, f12: 14,
+  g3: 9, g5: 10, g8: 8, g11: 13,
+  h3: 9, h5: 10, h8: 11, h11: 13,
+  i3: 9, i5: 10, i11: 13,
+  j5: 10, j7: 7, j8: 7, j9: 7, j10: 7, j11: 7, j12: 7, j13: 7,
+  k3: 9, k5: 10,
+  l5: 10, l8: 11,
+  m3: 9, m5: 10,
+  b10: 12, b12: 14, b14: 15,
+  c10: 12, c12: 14, c14: 15,
+  a10: 12,
+  d12: 14
 };
 
 
@@ -294,6 +300,9 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                 onClick={() => onSelectWord(word)}
               >
                 <div className="flex items-center gap-4">
+                   <Badge variant="secondary" className="font-mono">
+                    #{word.id.toString().padStart(2, '0')}
+                  </Badge>
                   <div className="flex gap-1">
                     {Array.from({ length: word.length }).map((_, i) => (
                       <div key={i} className="flex flex-col items-center">
@@ -335,18 +344,16 @@ function MasterString() {
     .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
     .join('');
 
-  const chunkString = (str: string, size: number) => {
-    const numChunks = Math.ceil(str.length / size);
-    const chunks = new Array(numChunks);
-    for (let i = 0, o = 0; i < numChunks; ++i, o += size) {
-      chunks[i] = str.substr(o, size);
-    }
-    return chunks;
-  };
-  
-  // 176 slots is 88 letters. 88*2 = 176.
-  // 11 rows of 16 slots means each row has 8 letters.
-  const stringChunks = chunkString(fullCypherString, 16);
+  const chunkedString = (str: string, size: number) => {
+      const numChunks = Math.ceil(str.length / size);
+      const chunks = new Array(numChunks);
+      for (let i = 0, o = 0; i < numChunks; ++i, o += size) {
+          chunks[i] = str.substr(o, size);
+      }
+      return chunks;
+  }
+
+  const chunks = chunkedString(fullCypherString, 16);
 
 
   return (
@@ -354,14 +361,16 @@ function MasterString() {
       <CardHeader>
         <CardTitle>Master String</CardTitle>
         <CardDescription>
-          The entire cypher represented as a 176-digit string, in 11 rows of 16.
+          Numerical representation of all 176 slots. (A=01, B=02, etc.)
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="font-mono text-lg break-all tracking-widest bg-muted p-4 rounded-lg space-y-2">
-            {stringChunks.map((chunk, index) => (
-                <div key={index}>{chunk.replace(/(.{2})/g, '$1 ').trim()}</div>
-            ))}
+        <div className="flex flex-col gap-2 rounded-lg bg-muted p-4">
+          {chunks.map((chunk, i) => (
+             <div key={i} className="font-mono text-sm tracking-widest break-all">
+                {chunk.match(/.{1,2}/g)?.join(' ')}
+             </div>
+          ))}
         </div>
       </CardContent>
     </Card>
