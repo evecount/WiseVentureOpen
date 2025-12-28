@@ -21,6 +21,7 @@ import {
 import { hints, words } from '@/lib/data';
 import { BrainCircuit, LoaderCircle, Lightbulb } from 'lucide-react';
 import type { Word } from '@/lib/types';
+import { AppHeader } from '@/components/layout/header';
 
 export default function BOB3Page() {
   const [theme, setTheme] = useState('');
@@ -39,6 +40,8 @@ export default function BOB3Page() {
   };
 
   return (
+    <>
+    <AppHeader />
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <header>
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -110,7 +113,7 @@ export default function BOB3Page() {
 
         {/* Right column for analysis */}
         <div className="space-y-6">
-           <Card className="sticky top-4">
+           <Card className="sticky top-20">
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
                         <BrainCircuit className="h-5 w-5 text-primary"/>
@@ -146,5 +149,6 @@ export default function BOB3Page() {
         </div>
       </div>
     </div>
+    </>
   );
 }

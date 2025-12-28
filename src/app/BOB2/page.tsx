@@ -17,6 +17,7 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { cn } from '@/lib/utils';
 import { Check, Frown, HelpCircle } from 'lucide-react';
+import { AppHeader } from '@/components/layout/header';
 
 // A simple placeholder for scoring logic
 const scoreCandidate = (candidate: string, solution: string) => {
@@ -51,6 +52,8 @@ export default function BOB2Page() {
   }
 
   return (
+    <>
+    <AppHeader />
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
        <header>
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -64,7 +67,7 @@ export default function BOB2Page() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Column 1: Solution Board */}
         <div className="md:col-span-1 space-y-4">
-            <Card className="sticky top-4">
+            <Card className="sticky top-20">
                 <CardHeader>
                     <CardTitle>Solution Board</CardTitle>
                     <CardDescription>Select a word to see candidates.</CardDescription>
@@ -142,5 +145,6 @@ export default function BOB2Page() {
         </div>
       </div>
     </div>
+    </>
   );
 }

@@ -15,6 +15,7 @@ import { words, hints, lockedCells } from '@/lib/data';
 import type { Word } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import React from 'react';
+import { AppHeader } from '@/components/layout/header';
 
 const allPuzzleCells: string[] = Array.from(new Set(words.flatMap(word => word.coordinates))).sort((a, b) => {
     const aMatch = a.match(/([a-z]+)(\d+)/);
@@ -67,7 +68,7 @@ function EliminationGrid() {
 
                 let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
                 if (isWorkingCell) {
-                  cellColor = notConstraint ? 'bg-accent' : 'bg-white';
+                  cellColor = notConstraint ? 'bg-accent/30' : 'bg-background';
                 }
 
                 return (
@@ -75,11 +76,12 @@ function EliminationGrid() {
                     key={cellId}
                     className={cn(
                       'relative flex w-full items-center justify-center rounded-sm aspect-square',
-                      cellColor
+                      cellColor,
+                      notConstraint && 'shadow-inner shadow-destructive/50'
                     )}
                   >
                     {solvedLetter && (
-                       <span className="text-xl font-bold font-mono text-black">
+                       <span className="text-xl font-bold font-mono text-foreground">
                           {solvedLetter}
                         </span>
                     )}
@@ -137,7 +139,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                         const solvedLetter = word.word[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
-                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-black">
+                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-foreground">
                               {solvedLetter}
                             </div>
                             <div className="text-[9px] font-mono uppercase text-muted-foreground">
@@ -199,6 +201,8 @@ export default function CypherBoardPage() {
   }
 
   return (
+    <>
+    <AppHeader />
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="lg:col-span-1">
@@ -210,5 +214,6 @@ export default function CypherBoardPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

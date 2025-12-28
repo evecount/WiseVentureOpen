@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -9,6 +10,7 @@ import {
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { CheckCircle, XCircle } from 'lucide-react';
+import { AppHeader } from '@/components/layout/header';
 
 const word1Rules = [
     { rule: "The 2nd and 10th letters must be identical (The 'Key').", valid: true },
@@ -28,6 +30,8 @@ const word2Rules = [
 
 export default function NewPage() {
   return (
+    <>
+    <AppHeader />
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <header>
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -73,5 +77,6 @@ export default function NewPage() {
         </Card>
       </div>
     </div>
+    </>
   );
 }

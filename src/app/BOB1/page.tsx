@@ -19,6 +19,7 @@ import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { Word } from '@/lib/types';
 import Link from 'next/link';
+import { AppHeader } from '@/components/layout/header';
 
 interface LogEntry {
     type: 'info' | 'error' | 'success' | 'system';
@@ -32,14 +33,18 @@ const getWordConstraints = (word: Word | undefined) => {
         return { pattern: '', constraints: [] };
     }
     const constraints = word.coordinates.reduce((acc, cell, index) => {
-        if (lockedCells[cell]) {
+        const lockedLetter = lockedCells[cell];
+        if (lockedLetter) {
+            // Find if a constraint for this index already exists
             const existingConstraint = acc.find(c => c.index === index);
             if (existingConstraint) {
-                if (!existingConstraint.not.includes(lockedCells[cell])) {
-                    existingConstraint.not.push(lockedCells[cell]);
+                // Add the letter to the 'not' array if it's not already there
+                if (!existingConstraint.not.includes(lockedLetter)) {
+                    existingConstraint.not.push(lockedLetter);
                 }
             } else {
-                acc.push({ index, not: [lockedCells[cell]] });
+                // Create a new constraint for this index
+                acc.push({ index, not: [lockedLetter] });
             }
         }
         return acc;
@@ -99,6 +104,9 @@ export default function BOB1Page() {
             const word10Data = getWordConstraints(word10);
             const word14Data = getWordConstraints(word14);
 
+            appendLog({ type: 'info', message: `Word #10 Pattern: ${word10Data.pattern}`});
+            appendLog({ type: 'info', message: `Word #14 Pattern: ${word14Data.pattern}`});
+
             const result = await solveInterlockingWords({
                 word10_pattern: word10Data.pattern as string & { length: 10 },
                 word10_constraints: word10Data.constraints,
@@ -113,7 +121,6 @@ export default function BOB1Page() {
                     message: `Found ${result.solutions.length} solution pair(s): ${solutionPairs}`,
                 });
                 
-                // Save results for Word #10 and Word #14
                 const wordsFor10 = result.solutions.map(s => s.word10);
                 const wordsFor14 = result.solutions.map(s => s.word14);
                 saveResultsToLocalStorage(10, wordsFor10);
@@ -154,6 +161,8 @@ export default function BOB1Page() {
 
 
     return (
+        <>
+        <AppHeader />
         <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
             <header>
                 <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -259,5 +268,6 @@ export default function BOB1Page() {
                 </div>
             </div>
         </div>
+        </>
     );
 }

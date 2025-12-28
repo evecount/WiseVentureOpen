@@ -3,12 +3,7 @@ export interface Word {
     id: number;
     word: string;
     hint: string;
-    coordinates: {
-        start: string;
-        end: string;
-    } | string[];
-    // This will be dynamically generated
-    cells?: string[]; 
+    coordinates: string[];
 }
 
 export interface GridCell {

@@ -20,6 +20,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { TriangleAlert } from 'lucide-react';
+import Link from 'next/link';
+import { AppHeader } from '@/components/layout/header';
 
 const allPuzzleCells: string[] = Array.from(new Set(words.flatMap(word => word.coordinates))).sort((a, b) => {
     const aMatch = a.match(/([a-z]+)(\d+)/);
@@ -39,7 +41,6 @@ function EliminationGrid() {
   const solvedLettersMap: Record<string, string> = {};
   words.forEach(word => {
     word.coordinates.forEach((cell, index) => {
-      // Use the new word.word string for the solution
       if (word.word[index]) {
         solvedLettersMap[cell] = word.word[index];
       }
@@ -71,9 +72,9 @@ function EliminationGrid() {
                 const notConstraint = lockedCells[cellId];
                 const solvedLetter = solvedLettersMap[cellId];
 
-                let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
+                let cellColor = 'bg-card-foreground/10'; 
                 if (isWorkingCell) {
-                  cellColor = notConstraint ? 'bg-accent' : 'bg-white';
+                  cellColor = notConstraint ? 'bg-accent/30' : 'bg-background';
                 }
 
                 return (
@@ -81,11 +82,12 @@ function EliminationGrid() {
                     key={cellId}
                     className={cn(
                       'relative flex w-full items-center justify-center rounded-sm aspect-square',
-                      cellColor
+                      cellColor,
+                      notConstraint && 'shadow-inner shadow-destructive/50'
                     )}
                   >
                     {solvedLetter && (
-                       <span className="text-xl font-bold font-mono text-black">
+                       <span className="text-xl font-bold font-mono text-foreground">
                           {solvedLetter}
                         </span>
                     )}
@@ -143,7 +145,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                         const solvedLetter = word.word[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
-                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-black">
+                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-foreground">
                               {solvedLetter}
                             </div>
                             <div className="text-[9px] font-mono uppercase text-muted-foreground">
@@ -266,87 +268,90 @@ export default function CypherPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
-      <header>
-        <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
-          Cypher Master
-        </h1>
-        <p className="text-sm text-muted-foreground">
-          The decrambling and elimination grid.
-        </p>
-      </header>
+    <>
+      <AppHeader />
+      <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
+        <header>
+          <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
+            Cypher Master
+          </h1>
+          <p className="text-sm text-muted-foreground">
+            The decrambling and elimination grid.
+          </p>
+        </header>
 
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="lg:col-span-1">
-          <EliminationGrid />
-        </div>
-        <div className="lg:col-span-1 space-y-6">
-          <WordList selectedWord={selectedWord} onSelectWord={handleSelectWord} />
-        </div>
-        <div className="space-y-6 lg:col-span-2">
-           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-                <div className="space-y-1.5">
-                    <CardTitle className="flex items-center gap-2">
-                        <Wand2 className="h-5 w-5 text-primary" />
-                        AI Word Finder
-                    </CardTitle>
-                    <CardDescription>
-                        AI suggestions for the selected word based on constraints.
-                    </CardDescription>
-                </div>
-                 <Button onClick={handleFindWords} disabled={isFindingWords || !selectedWord} size="sm">
-                    {isFindingWords ? <LoaderCircle className="animate-spin" /> : <Wand2 />}
-                    Find Words
-                </Button>
-            </CardHeader>
-            <CardContent>
-                {isFindingWords && (
-                    <div className="flex items-center gap-2 text-muted-foreground">
-                        <LoaderCircle className="animate-spin h-4 w-4" />
-                        <span>AI is thinking...</span>
-                    </div>
-                )}
-                {aiError && (
-                    <Alert variant="destructive">
-                        <TriangleAlert className="h-4 w-4" />
-                        <AlertTitle>AI Word Finder Error</AlertTitle>
-                        <AlertDescription className="font-mono text-xs break-all">
-                            {aiError}
-                        </AlertDescription>
-                    </Alert>
-                )}
-                {aiResponse && (
-                    aiResponse.words.length > 0 ? (
-                        <div className="flex flex-wrap gap-2">
-                            {aiResponse.words.map((word, i) => (
-                                <Badge key={i} variant="outline" className="font-mono text-base">
-                                    {word}
-                                </Badge>
-                            ))}
-                        </div>
-                    ) : (
-                        <p className="text-sm text-muted-foreground">
-                            The AI could not find any words matching the current constraints.
-                        </p>
-                    )
-                )
-                }
-                {!isFindingWords && !aiResponse && !aiError && selectedWord && (
-                    <p className="text-sm text-muted-foreground">
-                        Click the &quot;Find Words&quot; button to ask the AI for suggestions.
-                    </p>
-                )}
-                 {!selectedWord && (
-                    <p className="text-sm text-muted-foreground">
-                      Select a word to use the AI Word Finder.
-                    </p>
-                )}
-            </CardContent>
-           </Card>
-          <HintsCard />
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <div className="lg:col-span-1">
+            <EliminationGrid />
+          </div>
+          <div className="lg:col-span-1 space-y-6">
+            <WordList selectedWord={selectedWord} onSelectWord={handleSelectWord} />
+          </div>
+          <div className="space-y-6 lg:col-span-2">
+            <Card>
+              <CardHeader className="flex flex-row items-center justify-between">
+                  <div className="space-y-1.5">
+                      <CardTitle className="flex items-center gap-2">
+                          <Wand2 className="h-5 w-5 text-primary" />
+                          AI Word Finder
+                      </CardTitle>
+                      <CardDescription>
+                          AI suggestions for the selected word based on constraints.
+                      </CardDescription>
+                  </div>
+                  <Button onClick={handleFindWords} disabled={isFindingWords || !selectedWord} size="sm">
+                      {isFindingWords ? <LoaderCircle className="animate-spin" /> : <Wand2 />}
+                      Find Words
+                  </Button>
+              </CardHeader>
+              <CardContent>
+                  {isFindingWords && (
+                      <div className="flex items-center gap-2 text-muted-foreground">
+                          <LoaderCircle className="animate-spin h-4 w-4" />
+                          <span>AI is thinking...</span>
+                      </div>
+                  )}
+                  {aiError && (
+                      <Alert variant="destructive">
+                          <TriangleAlert className="h-4 w-4" />
+                          <AlertTitle>AI Word Finder Error</AlertTitle>
+                          <AlertDescription className="font-mono text-xs break-all">
+                              {aiError}
+                          </AlertDescription>
+                      </Alert>
+                  )}
+                  {aiResponse && (
+                      aiResponse.words.length > 0 ? (
+                          <div className="flex flex-wrap gap-2">
+                              {aiResponse.words.map((word, i) => (
+                                  <Badge key={i} variant="outline" className="font-mono text-base">
+                                      {word}
+                                  </Badge>
+                              ))}
+                          </div>
+                      ) : (
+                          <p className="text-sm text-muted-foreground">
+                              The AI could not find any words matching the current constraints.
+                          </p>
+                      )
+                  )
+                  }
+                  {!isFindingWords && !aiResponse && !aiError && selectedWord && (
+                      <p className="text-sm text-muted-foreground">
+                          Click the &quot;Find Words&quot; button to ask the AI for suggestions.
+                      </p>
+                  )}
+                  {!selectedWord && (
+                      <p className="text-sm text-muted-foreground">
+                        Select a word to use the AI Word Finder.
+                      </p>
+                  )}
+              </CardContent>
+            </Card>
+            <HintsCard />
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

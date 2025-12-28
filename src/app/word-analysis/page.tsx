@@ -10,9 +10,12 @@ import {
 import { Button } from '@/components/ui/button';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
+import { AppHeader } from '@/components/layout/header';
 
 export default function WordAnalysisDirectory() {
   return (
+    <>
+    <AppHeader />
     <div className="p-4 md:p-6 lg:p-8">
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -41,5 +44,6 @@ export default function WordAnalysisDirectory() {
         ))}
       </div>
     </div>
+    </>
   );
 }

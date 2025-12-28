@@ -15,6 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Binary, DatabaseZap, Lightbulb } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
+import { AppHeader } from '@/components/layout/header';
 
 const ALGORITHMS = [
     {
@@ -114,6 +115,8 @@ export default function WordAnalysisPage() {
   }
 
   return (
+    <>
+    <AppHeader />
     <div className="p-4 md:p-6 lg:p-8">
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -180,5 +183,6 @@ export default function WordAnalysisPage() {
         </Card>
       </div>
     </div>
+    </>
   );
 }

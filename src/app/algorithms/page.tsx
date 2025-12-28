@@ -13,6 +13,7 @@ import { Separator } from '@/components/ui/separator';
 import { Binary, DatabaseZap, Lightbulb } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { AppHeader } from '@/components/layout/header';
 
 const algorithms = [
   {
@@ -61,6 +62,8 @@ const algorithms = [
 
 export default function AlgorithmsPage() {
   return (
+    <>
+    <AppHeader />
     <div className="p-4 md:p-6 lg:p-8">
       <header className="mb-6">
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
@@ -110,5 +113,6 @@ export default function AlgorithmsPage() {
         ))}
       </div>
     </div>
+    </>
   );
 }
