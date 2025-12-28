@@ -33,7 +33,7 @@ const wordIdToCells = (() => {
     [ 'a1', 'a2', 'a3', 'a4', 'a5'].forEach(c => addCellToWord(1, c));
     [ 'c1', 'c2', 'c3'].forEach(c => addCellToWord(2, c));
     [ 'j1', 'j2', 'j3'].forEach(c => addCellToWord(3, c));
-    [ 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9'].forEach(c => addCellToWord(4, c));
+    [ 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10'].forEach(c => addCellToWord(4, c));
     [ 'n1', 'n2', 'n3'].forEach(c => addCellToWord(5, c));
     [ 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'].forEach(c => addCellToWord(6, c));
     [ 'j7', 'j8', 'j9', 'j10', 'j11'].forEach(c => addCellToWord(7, c));
@@ -140,7 +140,7 @@ function EliminationGrid() {
                     )}
                   >
                     {solvedLetter && (
-                       <span className="text-xl font-bold font-mono text-foreground">
+                       <span className="text-xl font-bold font-mono text-black">
                           {solvedLetter}
                         </span>
                     )}
