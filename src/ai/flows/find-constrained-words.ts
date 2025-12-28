@@ -53,16 +53,15 @@ const prompt = ai.definePrompt({
   name: 'findConstrainedWordsPrompt',
   input: {schema: FindConstrainedWordsInputSchema},
   output: {schema: FindConstrainedWordsOutputSchema},
-  prompt: `You are a meticulous and comprehensive English vocabulary expert, assisting a user in solving a word puzzle. Your primary function is to generate an exhaustive list of all possible English words that strictly adhere to a given set of rules.
+  prompt: `You are an English vocabulary expert. Your primary function is to generate an exhaustive list of all possible valid English words that strictly adhere to a given set of rules. Your search must be thorough.
 
-Your search must be thorough. Consider all forms of English words, including common, less common, and even informal words (like 'DOGGY'), as long as they are valid.
+**Primary Goal: Generate a list of real English words.**
 
-**Rules for Word Generation:**
-
-1.  **Word Length:** The word must be exactly {{length}} letters long.
-2.  **Letter Pattern:** The word must match the pattern "{{pattern}}". The underscore character '_' is a wildcard that can represent any letter.
-3.  **Negative Constraints:** The word must *not* violate any of the following negative constraints. A letter at a specific index CANNOT be one of the specified letters.
-4.  **Letter Relationships:** The word must adhere to the following relationships between letters.
+The words must follow these rules:
+1.  **Length:** The word must be exactly {{length}} letters long.
+2.  **Pattern:** The word must match the pattern "{{pattern}}". Underscores (_) are wildcards for any letter.
+3.  **Negative Constraints:** The letter at a specific index CANNOT be one of the specified letters.
+4.  **Letter Relationships:** Letters at specified indices must be the same.
 
 **Constraints:**
 {{#if constraints.length}}
@@ -70,7 +69,7 @@ Your search must be thorough. Consider all forms of English words, including com
 - At index {{index}}, the letter **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 {{else}}
-- There are no negative constraints for this word.
+- There are no negative constraints.
 {{/if}}
 
 **Relationships:**
@@ -79,11 +78,10 @@ Your search must be thorough. Consider all forms of English words, including com
 - The letter at index {{indexA}} must be the same as the letter at index {{indexB}}.
 {{/each}}
 {{else}}
-- There are no required letter relationships for this word.
+- There are no letter relationships.
 {{/if}}
 
-**Your Task:**
-Review all rules meticulously. Generate and return a complete list of all English words that satisfy every single one of these conditions. Do not omit any valid words.
+Review all rules and generate a complete list of all valid English words that satisfy every condition.
 `,
 });
 
