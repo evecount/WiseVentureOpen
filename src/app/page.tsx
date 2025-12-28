@@ -133,7 +133,7 @@ function EliminationGrid() {
 
                 let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
                 if (isWorkingCell) {
-                  cellColor = notConstraint ? 'bg-secondary' : 'bg-white';
+                  cellColor = notConstraint ? 'bg-muted/30' : 'bg-white';
                 }
 
                 return (
@@ -202,7 +202,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                         const notConstraint = cellId ? lockedCells[cellId] : null;
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
-                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl">
+                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-black">
                               {word.solution[i] || ''}
                             </div>
                             <div className="text-[9px] font-mono uppercase text-muted-foreground">
