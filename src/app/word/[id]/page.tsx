@@ -9,6 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Binary, DatabaseZap, Lightbulb } from 'lucide-react';
 import { useEffect, useState } from 'react';
@@ -87,33 +88,47 @@ export default function WordAnalysisPage() {
       </header>
 
       <div className="space-y-6">
-        {results.map((result, index) => (
-            <Card key={index}>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <result.icon className="h-5 w-5" />
-                        {result.name}
-                    </CardTitle>
-                    <CardDescription>
-                        Version {result.version} found {result.words.length} candidates.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                        {result.words.map((candidate, i) => (
-                            <Badge key={i} variant="outline" className="font-mono text-base">
-                                {candidate}
-                            </Badge>
-                        ))}
+        <Card>
+            <CardHeader>
+                <CardTitle>Algorithm Results</CardTitle>
+                <CardDescription>
+                    Candidate words found by each solver algorithm for Word #{word.id}.
+                </CardDescription>
+            </CardHeader>
+            <CardContent>
+                {results.length > 0 ? (
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Algorithm</TableHead>
+                                <TableHead>Candidate Words</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {results.map((result, index) => (
+                                <TableRow key={index}>
+                                    <TableCell className="font-medium whitespace-nowrap">
+                                        <div className="flex items-center gap-2">
+                                            <result.icon className="h-4 w-4" />
+                                            <span>{result.name} (v{result.version})</span>
+                                        </div>
+                                    </TableCell>
+                                    <TableCell>
+                                        <div className="flex flex-wrap gap-1 font-mono text-sm">
+                                            {result.words.join(', ')}
+                                        </div>
+                                    </TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                ) : (
+                    <div className="flex items-center justify-center h-48 border-2 border-dashed rounded-lg">
+                        <p className="text-muted-foreground">No candidate words found yet. Run an algorithm to populate this list.</p>
                     </div>
-                </CardContent>
-            </Card>
-        ))}
-         {results.length === 0 && (
-            <div className="flex items-center justify-center h-48 border-2 border-dashed rounded-lg">
-                <p className="text-muted-foreground">No candidate words found yet. Run an algorithm to populate this list.</p>
-            </div>
-         )}
+                )}
+            </CardContent>
+        </Card>
       </div>
     </div>
   );
