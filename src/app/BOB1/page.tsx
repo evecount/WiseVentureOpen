@@ -121,8 +121,8 @@ function BlankEliminationGrid() {
             const constraint = lockedCells[cellId];
             
             const getBackgroundColor = () => {
+                if (!constraint && isWorkingCell) return 'bg-white';
                 if (!isWorkingCell) return 'bg-card-foreground/10';
-                if (!constraint) return 'bg-white';
     
                 switch(constraint) {
                     case 'B': return 'bg-destructive';
