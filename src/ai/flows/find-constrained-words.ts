@@ -53,11 +53,14 @@ const prompt = ai.definePrompt({
   name: 'findConstrainedWordsPrompt',
   input: {schema: FindConstrainedWordsInputSchema},
   output: {schema: FindConstrainedWordsOutputSchema},
-  prompt: `You are an English vocabulary expert. Your primary function is to generate an exhaustive list of all possible valid English words that strictly adhere to a given set of rules. Your search must be thorough.
+  prompt: `You are an English vocabulary expert. Your task is to generate a list of valid English words that strictly adhere to a given set of rules.
 
-**Primary Goal: Generate a list of real English words.**
+**Your Thought Process:**
+1.  First, consider all possible letter combinations that match the length, pattern, and all constraints (the "alphabet soup").
+2.  Second, from that complete list of combinations, filter it down to include only words that are real, valid English words.
+3.  Your final output must ONLY contain the list of valid English words.
 
-The words must follow these rules:
+**The Rules:**
 1.  **Length:** The word must be exactly {{length}} letters long.
 2.  **Pattern:** The word must match the pattern "{{pattern}}". Underscores (_) are wildcards for any letter.
 3.  **Negative Constraints:** The letter at a specific index CANNOT be one of the specified letters.
@@ -81,7 +84,7 @@ The words must follow these rules:
 - There are no letter relationships.
 {{/if}}
 
-Review all rules and generate a complete list of all valid English words that satisfy every condition.
+Based on this two-step process, provide the final, filtered list of all valid English words that satisfy every condition.
 `,
 });
 
