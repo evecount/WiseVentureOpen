@@ -9,12 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Bot, LoaderCircle, Terminal, GitBranch } from 'lucide-react';
+import { Bot, LoaderCircle, Terminal, GitBranch, Lock } from 'lucide-react';
 import { findConstrainedWords } from '@/ai/flows/find-constrained-words';
 import { words, lockedCells } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
+import { cn } from '@/lib/utils';
 
 // This logic generates a map of Word ID -> Array of its cell IDs
 const wordIdToCells = (() => {
@@ -209,6 +210,14 @@ export default function BOB1Page() {
         appendLog({ type: 'system', message: 'Analysis complete.' });
         setIsAnalyzing(false);
     };
+    
+    const getBadgeVariant = (value: string) => {
+        if (['B', 'E'].includes(value)) return 'destructive';
+        if (value === 'G') return 'default';
+        if (value === 'J') return 'accent';
+        return 'secondary';
+    };
+
 
     return (
         <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
@@ -221,69 +230,94 @@ export default function BOB1Page() {
                 </p>
             </header>
             
-            <Card>
-                <CardHeader className="flex flex-row items-start justify-between">
-                    <div>
-                        <CardTitle className="flex items-center gap-2">
-                            <GitBranch className="h-5 w-5" />
-                           Algorithm Version
-                        </CardTitle>
-                        <CardDescription>The current logic driving the BOB1 solver.</CardDescription>
-                    </div>
-                     <Badge variant="outline">v1.1</Badge>
-                </CardHeader>
-                <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
-                   <p>
-                        This brute-force method intelligently prioritizes words with the highest number of "NOT" constraints. It calls a robust AI model, instructing it to be meticulous and consider a wide vocabulary (including informal words) to find all possible English words that fit the pattern and negative constraints.
-                   </p>
-                </CardContent>
-            </Card>
-
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Terminal className="h-5 w-5" />
-                        Algorithm Log
-                    </CardTitle>
-                    <CardDescription>
-                        A real-time log of the AI&apos;s analysis process.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button onClick={handleStart} disabled={isAnalyzing}>
-                        {isAnalyzing ? (
-                            <>
-                                <LoaderCircle className="animate-spin" />
-                                <span>Analyzing...</span>
-                            </>
-                        ) : (
-                            <>
-                                <Bot className="mr-2" />
-                                Start Brute-Force Algorithm
-                            </>
-                        )}
-                    </Button>
-                    <ScrollArea className="h-96 w-full mt-4 p-4 border rounded-md font-mono text-sm">
-                        {log.map((entry, index) => (
-                            <div key={index} className="flex items-start gap-3">
-                                <span className="text-muted-foreground">
-                                    {entry.wordId ? `W${entry.wordId.toString().padStart(2,'0')}:` : 'SYS:'}
-                                </span>
-                                <p className={
-                                    entry.type === 'error' ? 'text-destructive' :
-                                    entry.type === 'success' ? 'text-green-400' :
-                                    entry.type === 'system' ? 'text-amber-400' : ''
-                                }>
-                                    {entry.message}
-                                </p>
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div className="lg:col-span-2 space-y-6">
+                    <Card>
+                        <CardHeader className="flex flex-row items-start justify-between">
+                            <div>
+                                <CardTitle className="flex items-center gap-2">
+                                    <GitBranch className="h-5 w-5" />
+                                   Algorithm Version
+                                </CardTitle>
+                                <CardDescription>The current logic driving the BOB1 solver.</CardDescription>
                             </div>
-                        ))}
-                        {log.length === 0 && (
-                            <p className="text-muted-foreground">Log is empty. Click the button to start the analysis.</p>
-                        )}
-                    </ScrollArea>
-                </CardContent>
-            </Card>
+                             <Badge variant="outline">v1.1</Badge>
+                        </CardHeader>
+                        <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
+                           <p>
+                                This brute-force method intelligently prioritizes words with the highest number of "NOT" constraints. It calls a robust AI model, instructing it to be meticulous and consider a wide vocabulary (including informal words) to find all possible English words that fit the pattern and negative constraints.
+                           </p>
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2">
+                                <Terminal className="h-5 w-5" />
+                                Algorithm Log
+                            </CardTitle>
+                            <CardDescription>
+                                A real-time log of the AI&apos;s analysis process.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <Button onClick={handleStart} disabled={isAnalyzing}>
+                                {isAnalyzing ? (
+                                    <>
+                                        <LoaderCircle className="animate-spin" />
+                                        <span>Analyzing...</span>
+                                    </>
+                                ) : (
+                                    <>
+                                        <Bot className="mr-2" />
+                                        Start Brute-Force Algorithm
+                                    </>
+                                )}
+                            </Button>
+                            <ScrollArea className="h-96 w-full mt-4 p-4 border rounded-md font-mono text-sm">
+                                {log.map((entry, index) => (
+                                    <div key={index} className="flex items-start gap-3">
+                                        <span className="text-muted-foreground">
+                                            {entry.wordId ? `W${entry.wordId.toString().padStart(2,'0')}:` : 'SYS:'}
+                                        </span>
+                                        <p className={
+                                            entry.type === 'error' ? 'text-destructive' :
+                                            entry.type === 'success' ? 'text-green-400' :
+                                            entry.type === 'system' ? 'text-amber-400' : ''
+                                        }>
+                                            {entry.message}
+                                        </p>
+                                    </div>
+                                ))}
+                                {log.length === 0 && (
+                                    <p className="text-muted-foreground">Log is empty. Click the button to start the analysis.</p>
+                                )}
+                            </ScrollArea>
+                        </CardContent>
+                    </Card>
+                </div>
+                <div className="lg:col-span-1">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2">
+                            <Lock className="h-5 w-5" />
+                            Locked Cells
+                            </CardTitle>
+                            <CardDescription>
+                            Constraints applied to specific cells.
+                            </CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <div className="flex flex-wrap gap-2">
+                            {Object.entries(lockedCells).map(([cell, value]) => (
+                                <Badge key={cell} variant={getBadgeVariant(value)} className={cn("font-mono text-xs", value === 'E' && 'bg-destructive-bright text-destructive-foreground', value === 'G' && 'bg-primary text-primary-foreground', value === 'J' && 'bg-accent text-accent-foreground', value === 'K' && 'bg-lime-green-500 text-black', value === 'M' && 'bg-dark-green-500 text-white', value === 'N' && 'bg-light-green-500 text-black', value === 'O' && 'bg-teal-500 text-white', value === 'Q' && 'bg-sky-blue-500 text-black', value === 'T' && 'bg-cyan-500 text-black', value === 'U' && 'bg-dark-blue-500 text-white', value === 'V' && 'bg-violet-500 text-white', value === 'X' && 'bg-deep-purple-500 text-white', value === 'Z' && 'bg-hot-pink-500 text-black')}>
+                                {cell.toUpperCase()}: NOT {value}
+                                </Badge>
+                            ))}
+                            </div>
+                        </CardContent>
+                    </Card>
+                </div>
+            </div>
         </div>
     );
 }
