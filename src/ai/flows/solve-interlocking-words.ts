@@ -51,22 +51,21 @@ const prompt = ai.definePrompt({
 Think step-by-step and validate each rule meticulously.
 
 **Rules for Word 1:**
-1.  **Length:** The word **MUST** be exactly 10 letters long.
-2.  **Perfect Form:** The structure must follow the pattern: [L1][K][L3][L3][L5][L6][L7][L8][L9][K].
-3.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"** (represented as K).
-4.  **The Double:** The 3rd and 4th letters must be identical (represented as L3).
-5.  **Distinct Set:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
-6.  **Cross-Exclusion:** None of the letters in the "Distinct Set" (L5, L7, L8, L9) can be the same as the **"Key"** letter (K) or the letter from "The Double" (L3).
-7.  **Pattern:** It must match the pattern "{{word1_pattern}}".
-8.  **Constraints:** It must adhere to these negative constraints:
+1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{K}][L_3][L_3][L_5][L_6][L_7][L_8][L_9][\\mathbf{K}]$.
+2.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"** (represented as K).
+3.  **The Double:** The 3rd and 4th letters must be identical (represented as L3).
+4.  **Distinct Set:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
+5.  **Cross-Exclusion:** The letters in the "Distinct Set" (L5, L7, L8, L9) **MUST NOT** be the same as the "Key" letter (K) or the "Double" letter (L3).
+6.  **Pattern:** It must match the pattern "{{word1_pattern}}".
+7.  **Constraints:** It must adhere to these negative constraints:
 {{#each word1_constraints}}
     - The letter at index {{index}} cannot be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 
 **Rules for Word 2:**
-1.  **Length:** The word **MUST** be exactly 5 letters long.
+1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{A}][\\mathbf{K}][L_4][\\mathbf{A}]$.
 2.  **The Link:** The 3rd letter of Word 2 must be the same as the **"Key"** from Word 1.
-3.  **Symmetry:** The 2nd and 5th letters must be identical. This is the **"Alpha"**.
+3.  **Symmetry (The Alpha):** The 2nd and 5th letters must be identical. This is the **"Alpha"** (A).
 4.  **Exclusion:** The letters at positions 1, 3, and 4 must NOT be the **"Alpha"** letter.
 5.  **No Shared Letters:** The **"Key"** (at L3) is the ONLY letter that Word 2 shares with Word 1.
 6.  **Pattern:** It must match the pattern "{{word2_pattern}}".
