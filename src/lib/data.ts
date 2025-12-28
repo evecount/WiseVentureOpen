@@ -12,10 +12,10 @@ export const words: Word[] = [
     { id: 8, length: 4, solution: ['', '', '', ''], solves: [] },
     { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 10, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 11, length: 8, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
+    { id: 11, length: 8, solution: ['', '', '', '', '', '', '', ''], solves: [] },
     { id: 12, length: 3, solution: ['', '', ''], solves: [] },
     { id: 13, length: 4, solution: ['', '', '', ''], solves: [] },
-    { id: 14, length: 5, solution: ['', '', '', ''], solves: [] },
+    { id: 14, length: 5, solution: ['', '', '', '', ''], solves: [] },
     { id: 15, length: 2, solution: ['', ''], solves: [] },
 ];
 
@@ -51,6 +51,7 @@ export const lockedCells: Record<string, string> = {
     "l5": "O",
     "l6": "E",
     "l9": "P",
+    "e5": "Z",
     "f5": "G",
     "g5": "G",
     "h5": "M",
@@ -72,6 +73,9 @@ export const lockedCells: Record<string, string> = {
     "b10": "E",
     "a10": "O",
     "b14": "T",
+    "b12": "I",
+    "c12": "E",
+    "d12": "Z",
     "e12": "K",
     "f12": "E",
 };
