@@ -92,26 +92,7 @@ const solveInterlockingWordsFlow = ai.defineFlow(
   },
   async (input) => {
     // We will ask the AI to generate a raw response, then we will validate it.
-    const {output} = await prompt(input, { output: { schema: z.any() } });
-
-    const rawOutput = output;
-
-    // Now, we programmatically validate and filter the AI's output.
-    // This is a much more reliable way to enforce the length constraints.
-    if (rawOutput && typeof rawOutput === 'object' && 'solutions' in rawOutput && Array.isArray(rawOutput.solutions)) {
-        const validSolutions = rawOutput.solutions.filter(sol => {
-            if (typeof sol !== 'object' || !sol || !sol.word10 || !sol.word14) {
-                return false;
-            }
-            const isWord10Valid = typeof sol.word10 === 'string' && sol.word10.length === 10;
-            const isWord14Valid = typeof sol.word14 === 'string' && sol.word14.length === 5;
-            return isWord10Valid && isWord14Valid;
-        });
-
-        return { solutions: validSolutions };
-    }
-
-    // If the output is not in the expected shape, return an empty array.
-    return { solutions: [] };
+    const {output} = await prompt(input);
+    return output!;
   }
 );
