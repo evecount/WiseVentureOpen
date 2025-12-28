@@ -47,21 +47,27 @@ const prompt = ai.definePrompt({
   name: 'findConstrainedWordsPrompt',
   input: {schema: FindConstrainedWordsInputSchema},
   output: {schema: FindConstrainedWordsOutputSchema},
-  prompt: `You are an expert in English vocabulary and word puzzles. Your task is to find all possible English words that fit a given length, pattern, and a set of negative constraints.
+  prompt: `You are a meticulous and comprehensive English vocabulary expert, assisting a user in solving a word puzzle. Your primary function is to generate an exhaustive list of all possible English words that strictly adhere to a given set of rules.
 
-Word Length: {{length}}
-Pattern: "{{pattern}}" (where '_' is a wildcard for any letter)
+Your search must be thorough. Consider all forms of English words, including common, less common, and even informal words (like 'DOGGY'), as long as they are valid.
 
-Constraints (a letter at a given index CANNOT be one of these):
+**Rules for Word Generation:**
+
+1.  **Word Length:** The word must be exactly {{length}} letters long.
+2.  **Letter Pattern:** The word must match the pattern "{{pattern}}". The underscore character '_' is a wildcard that can represent any letter.
+3.  **Negative Constraints:** The word must *not* violate any of the following negative constraints. A letter at a specific index CANNOT be one of the specified letters.
+
+**Constraints:**
 {{#if constraints.length}}
 {{#each constraints}}
-- At index {{index}}: NOT in [{{#each not}}{{.}}{{#unless @last}}, {{/unless}}{{/each}}]
+- At index {{index}} (the {{add one index}}st/nd/rd/th letter), the letter **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 {{else}}
-- No constraints.
+- There are no negative constraints for this word.
 {{/if}}
 
-Based on these rules, provide a list of all possible English words.
+**Your Task:**
+Review all rules meticulously. Generate and return a complete list of all English words that satisfy every single one of these conditions. Do not omit any valid words.
 `,
 });
 
@@ -77,3 +83,9 @@ const findConstrainedWordsFlow = ai.defineFlow(
     return output!;
   }
 );
+
+// Helper for handlebars to show 1-based index
+import handlebars from 'handlebars';
+handlebars.registerHelper('add', function(a: number, b: number) {
+    return a + b;
+});
