@@ -9,14 +9,15 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Bot, LoaderCircle, Terminal, TriangleAlert } from 'lucide-react';
-import { findConstrainedWords, type FindConstrainedWordsOutput } from '@/ai/flows/find-constrained-words';
+import { Bot, LoaderCircle, Terminal, TriangleAlert, BookLock } from 'lucide-react';
+import { findConstrainedWords } from '@/ai/flows/find-constrained-words';
 import { words, lockedCells } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { ScrollArea } from '@/components/ui/scroll-area';
 
 // This logic generates a map of Word ID -> Array of its cell IDs
-// NOTE: This is duplicated from the main page for now. We can refactor it into a shared lib later.
 const wordIdToCells = (() => {
     const map: Record<number, string[]> = {};
     for (let i = 1; i <= 15; i++) {
@@ -76,6 +77,15 @@ const wordIdToCells = (() => {
     return map;
 })();
 
+const allPuzzleCells: string[] = Array.from(new Set(Object.values(wordIdToCells).flat())).sort((a, b) => {
+    const aMatch = a.match(/([a-z]+)(\d+)/);
+    const bMatch = b.match(/([a-z]+)(\d+)/);
+    if (!aMatch || !bMatch) return 0;
+    const [, aLetter, aNumStr] = aMatch;
+    const [, bLetter, bNumStr] = bMatch;
+    if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
+    return parseInt(aNumStr, 10) - parseInt(bNumStr, 10);
+});
 
 export default function BOB1Page() {
   const [isRunning, setIsRunning] = useState(false);
@@ -193,8 +203,39 @@ export default function BOB1Page() {
           </div>
         </CardContent>
       </Card>
+      <Card>
+        <CardHeader>
+            <CardTitle className="flex items-center gap-2">
+                <BookLock className="h-5 w-5" />
+                Locked Cell Constraints
+            </CardTitle>
+            <CardDescription>
+                A complete list of all 176 cells in the puzzle and their "NOT" constraints.
+            </CardDescription>
+        </CardHeader>
+        <CardContent>
+            <ScrollArea className="h-96">
+                <Table>
+                    <TableHeader className="sticky top-0 bg-card">
+                        <TableRow>
+                            <TableHead className="w-1/3">Cell ID</TableHead>
+                            <TableHead className="w-2/3">Constraint (NOT)</TableHead>
+                        </TableRow>
+                    </TableHeader>
+                    <TableBody>
+                        {allPuzzleCells.map((cellId) => (
+                            <TableRow key={cellId}>
+                                <TableCell className="font-mono uppercase">{cellId}</TableCell>
+                                <TableCell className="font-mono font-bold text-destructive">
+                                    {lockedCells[cellId] || '-'}
+                                </TableCell>
+                            </TableRow>
+                        ))}
+                    </TableBody>
+                </Table>
+            </ScrollArea>
+        </CardContent>
+      </Card>
     </div>
   );
 }
-
-    
