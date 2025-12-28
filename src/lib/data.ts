@@ -2,21 +2,21 @@
 import type { Word, GridCell } from './types';
 
 export const words: Word[] = [
-    { id: 1, length: 5, solution: ['R', 'E', 'I', 'G', 'N'], solves: [] },
-    { id: 2, length: 3, solution: ['R', 'E', 'D'], solves: [] },
-    { id: 3, length: 3, solution: ['J', 'E', 'T'], solves: [] },
-    { id: 4, length: 10, solution: ['S', 'H', 'I', 'P', 'W', 'R', 'I', 'G', 'H', 'T'], solves: [] },
-    { id: 5, length: 3, solution: ['M', 'A', 'P'], solves: [] },
-    { id: 6, length: 9, solution: ['E', 'X', 'P', 'A', 'N', 'S', 'I', 'O', 'N'], solves: [] },
-    { id: 7, length: 5, solution: ['F', 'A', 'I', 'R', 'Y'], solves: [] },
-    { id: 8, length: 4, solution: ['L', 'E', 'A', 'D'], solves: [] },
-    { id: 9, length: 10, solution: ['I', 'N', 'N', 'O', 'V', 'A', 'T', 'I', 'O', 'N'], solves: [] },
-    { id: 10, length: 10, solution: ['A', 'D', 'H', 'E', 'R', 'E', 'N', 'C', 'E', 'S'], solves: [] },
-    { id: 11, length: 8, solution: ['C', 'I', 'T', 'I', 'Z', 'E', 'N', 'S'], solves: [] },
-    { id: 12, length: 3, solution: ['W', 'I', 'T'], solves: [] },
-    { id: 13, length: 4, solution: ['P', 'I', 'E', 'R'], solves: [] },
-    { id: 14, length: 5, solution: ['V', 'A', 'L', 'O', 'R'], solves: [] },
-    { id: 15, length: 2, solution: ['O', 'N'], solves: [] },
+    { id: 1, length: 5, hint: 'Think of royalty', solution: ['R', 'E', 'I', 'G', 'N'], solves: [] },
+    { id: 2, length: 3, hint: 'Observe the colour', solution: ['R', 'E', 'D'], solves: [] },
+    { id: 3, length: 3, hint: '', solution: ['J', 'E', 'T'], solves: [] },
+    { id: 4, length: 10, hint: 'Analyse the harbour', solution: ['S', 'H', 'I', 'P', 'W', 'R', 'I', 'G', 'H', 'T'], solves: [] },
+    { id: 5, length: 3, hint: 'Discover the journey', solution: ['M', 'A', 'P'], solves: [] },
+    { id: 6, length: 9, hint: 'Think about growth', solution: ['E', 'X', 'P', 'A', 'N', 'S', 'I', 'O', 'N'], solves: [] },
+    { id: 7, length: 5, hint: 'You may find it in children\'s books', solution: ['F', 'A', 'I', 'R', 'Y'], solves: [] },
+    { id: 8, length: 4, hint: 'Something is dense', solution: ['L', 'E', 'A', 'D'], solves: [] },
+    { id: 9, length: 10, hint: 'History was made', solution: ['I', 'N', 'N', 'O', 'V', 'A', 'T', 'I', 'O', 'N'], solves: [] },
+    { id: 10, length: 10, hint: 'Follow the rules', solution: ['A', 'D', 'H', 'E', 'R', 'E', 'N', 'C', 'E', 'S'], solves: [] },
+    { id: 11, length: 8, hint: 'Think about the population', solution: ['C', 'I', 'T', 'I', 'Z', 'E', 'N', 'S'], solves: [] },
+    { id: 12, length: 3, hint: 'Zero in on the humour', solution: ['W', 'I', 'T'], solves: [] },
+    { id: 13, length: 4, hint: 'Think of something fierce', solution: ['P', 'I', 'E', 'R'], solves: [] },
+    { id: 14, length: 5, hint: 'Some time you just need to be brave', solution: ['V', 'A', 'L', 'O', 'R'], solves: [] },
+    { id: 15, length: 2, hint: '', solution: ['O', 'N'], solves: [] },
 ];
 
 export const hints: string[] = [
