@@ -32,6 +32,7 @@ export const hints: string[] = [
     'Discover the journey',
     'Some time you just need to be brave',
     'Analyse the harbour',
+    'History was made',
 ];
 
 export const lockedCells: Record<string, string> = {
