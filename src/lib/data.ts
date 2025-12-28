@@ -6,91 +6,91 @@ export const wordData: Omit<Word, 'cells'>[] = [
     id: 1,
     word: "REIGN",
     hint: "Think of royalty",
-    coordinates: { start: "a1", end: "a5" },
+    coordinates: { start: "A1", end: "A5" },
   },
   {
     id: 2,
     word: "RED",
     hint: "Observe the colour",
-    coordinates: { start: "c1", end: "c3" },
+    coordinates: { start: "C1", end: "C3" },
   },
   {
     id: 3,
     word: "JET",
     hint: "Intersection",
-    coordinates: { start: "j1", end: "j3" },
+    coordinates: { start: "J1", end: "J3" },
   },
   {
     id: 4,
     word: "SHIPWRIGHT",
     hint: "Analyse the harbour",
-    coordinates: { start: "l1", end: "l10" },
+    coordinates: { start: "L1", end: "L10" },
   },
   {
     id: 5,
     word: "MAP",
     hint: "Discover the journey",
-    coordinates: { start: "n1", end: "n3" },
+    coordinates: { start: "N1", end: "N3" },
   },
   {
     id: 6,
     word: "EXPANSION",
     hint: "Think about growth",
-    coordinates: { start: "c6", end: "k6" },
+    coordinates: { start: "C6", end: "K6" },
   },
   {
     id: 7,
     word: "FAIRY",
     hint: "You may find it in children's books",
-    coordinates: { start: "j7", end: "n7" },
+    coordinates: { start: "J7", end: "N7" },
   },
   {
     id: 8,
-    word: "LEAD",
+    word: "KEEL",
     hint: "Something is dense",
-    coordinates: { start: "a2", end: "d2" },
+    coordinates: { start: "B2", end: "E2" },
   },
   {
     id: 9,
     word: "INNOVATION",
     hint: "History was made",
-    coordinates: { start: "e3", end: "n3" },
+    coordinates: { start: "E3", end: "N3" },
   },
   {
     id: 10,
     word: "ADHERENCES",
-    hint: "Follow the rules",
-    coordinates: { start: "d5", end: "m5" },
+    hint: "Some time you just need to be brave",
+    coordinates: { start: "D5", end: "M5" },
   },
   {
     id: 11,
     word: "CITIZENS",
     hint: "Think about the population",
-    coordinates: { start: "e8", end: "l8" },
+    coordinates: { start: "E8", end: "L8" },
   },
   {
     id: 12,
     word: "WIT",
     hint: "Zero in on the humour",
-    coordinates: { start: "a10", end: "c10" },
+    coordinates: { start: "A10", end: "C10" },
   },
   {
     id: 13,
     word: "PIER",
     hint: "Analyse the harbour",
-    coordinates: { start: "g11", end: "j11" },
+    coordinates: { start: "G11", end: "J11" },
   },
   {
     id: 14,
     word: "VALOR",
-    hint: "Be brave",
-    coordinates: { start: "b12", end: "f12" },
+    hint: "Follow the rules",
+    coordinates: { start: "B12", end: "F12" },
   },
   {
     id: 15,
     word: "ON",
     hint: "Intersection",
-    coordinates: { start: "b14", end: "c14" },
+    coordinates: { start: "B14", end: "C14" },
   }
 ];
 
@@ -128,7 +128,6 @@ export function expandCoordinates(start: string, end: string): string[] {
 
 export const words: Word[] = wordData.map(w => ({
     ...w,
-    length: w.word.length,
     coordinates: expandCoordinates(w.coordinates.start, w.coordinates.end),
 }));
 

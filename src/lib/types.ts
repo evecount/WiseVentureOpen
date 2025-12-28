@@ -6,7 +6,7 @@ export interface Word {
     coordinates: {
         start: string;
         end: string;
-    };
+    } | string[];
     // This will be dynamically generated
     cells?: string[]; 
 }
