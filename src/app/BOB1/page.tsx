@@ -34,7 +34,7 @@ const wordIdToCells = (() => {
     [ 'a1', 'a2', 'a3', 'a4', 'a5'].forEach(c => addCellToWord(1, c));
     [ 'c1', 'c2', 'c3'].forEach(c => addCellToWord(2, c));
     [ 'j1', 'j2', 'j3'].forEach(c => addCellToWord(3, c));
-    [ 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9'].forEach(c => addCellToWord(4, c));
+    [ 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10'].forEach(c => addCellToWord(4, c));
     [ 'n1', 'n2', 'n3'].forEach(c => addCellToWord(5, c));
     [ 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'].forEach(c => addCellToWord(6, c));
     [ 'j7', 'j8', 'j9', 'j10', 'j11'].forEach(c => addCellToWord(7, c));
@@ -103,9 +103,20 @@ export default function BOB1Page() {
     setAiError(null);
 
     try {
-        for (const targetWord of words) {
+        const getConstraintCount = (word: typeof words[0]) => {
+            const cells = wordIdToCells[word.id] || [];
+            return cells.filter(cellId => lockedCells[cellId]).length;
+        };
+
+        const sortedWords = [...words].sort((a, b) => {
+            return getConstraintCount(b) - getConstraintCount(a);
+        });
+
+        log('Prioritizing words with the most constraints.');
+
+        for (const targetWord of sortedWords) {
             log(`-----`);
-            log(`Analyzing Word #${targetWord.id}...`);
+            log(`Analyzing Word #${targetWord.id} (Constraints: ${getConstraintCount(targetWord)})...`);
 
             const cellsForWord = wordIdToCells[targetWord.id] || [];
             const constraints = cellsForWord.reduce((acc, cell, index) => {
