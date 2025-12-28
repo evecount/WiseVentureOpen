@@ -1,3 +1,4 @@
+
 'use server';
 /**
  * @fileOverview Defines a Genkit flow for solving a complex, two-word interlocking puzzle.
@@ -89,7 +90,31 @@ const solveInterlockingWordsFlow = ai.defineFlow(
     outputSchema: SolveInterlockingWordsOutputSchema,
   },
   async (input) => {
-    const {output} = await prompt(input);
-    return output!;
+    // We will ask the AI to generate a raw response, then we will validate it.
+    const llmResponse = await ai.generate({
+      prompt: prompt.compile(input),
+      // Ask for a more general JSON object, as the model struggles with the strict schema.
+      output: { schema: z.any() }, 
+    });
+
+    const rawOutput = llmResponse.output();
+
+    // Now, we programmatically validate and filter the AI's output.
+    // This is a much more reliable way to enforce the length constraints.
+    if (rawOutput && typeof rawOutput === 'object' && 'solutions' in rawOutput && Array.isArray(rawOutput.solutions)) {
+        const validSolutions = rawOutput.solutions.filter(sol => {
+            if (typeof sol !== 'object' || !sol.word1 || !sol.word2) {
+                return false;
+            }
+            const isWord1Valid = typeof sol.word1 === 'string' && sol.word1.length === 10;
+            const isWord2Valid = typeof sol.word2 === 'string' && sol.word2.length === 5;
+            return isWord1Valid && isWord2Valid;
+        });
+
+        return { solutions: validSolutions };
+    }
+
+    // If the output is not in the expected shape, return an empty array.
+    return { solutions: [] };
   }
 );
