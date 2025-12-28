@@ -59,11 +59,6 @@ Think step-by-step and validate each rule meticulously.
 {{#each word1_constraints}}
     - The letter at index {{index}} cannot be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
-7.  **Example:** The word "METTLESOME" is a valid Word 1.
-    - **Key:** E (L2 and L10)
-    - **Double:** T (L3 and L4)
-    - **Distinct Set:** {L, S, O, M} (L5, L7, L8, L9) are all unique.
-    - **Cross-Exclusion:** None of {L, S, O, M} are E or T.
 
 **Rules for Word 2 (5 letters):**
 1.  **The Link:** The 3rd letter of Word 2 must be the same as the **"Key"** from Word 1.
