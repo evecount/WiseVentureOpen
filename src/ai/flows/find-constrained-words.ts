@@ -59,16 +59,15 @@ Your output must NOT contain made-up words, proper nouns, abbreviations, or any 
 Here are the rules:
 1.  **Length:** The word must be exactly {{length}} letters long.
 2.  **Pattern:** The word must match the pattern "{{pattern}}". Underscores (_) are wildcards for any letter.
-3.  **Letter Relationships:**
-{{#if letterRelationships.length}}
+3.  **Letter Relationships:** The letters at the specified positions must be identical.
+{{#if letterRelationships}}
 {{#each letterRelationships}}
     - The letter at index {{indexA}} **must be identical** to the letter at index {{indexB}}.
 {{/each}}
-{{else}}
-    - There are no letter relationships.
 {{/if}}
-4.  **Negative Constraints:**
-{{#if constraints.length}}
+4.  **Distinct Letters Rule:** For a 10-letter word, the letters at the 2nd, 3rd, 5th, 7th, 8th, and 9th positions must all be distinct from each other. A word like "METTLESOME" fits this rule because the letters E(2), T(3), L(5), S(7), O(8), and M(9) are all different.
+5.  **Negative Constraints:**
+{{#if constraints}}
 {{#each constraints}}
     - The letter at index {{index}} **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
