@@ -2,7 +2,7 @@
 "use client";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Puzzle, Bot, DatabaseZap } from "lucide-react";
+import { Puzzle, Bot, DatabaseZap, Lightbulb } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ const navLinks = [
     { href: "/", label: "Grid", icon: Puzzle },
     { href: "/BOB1", label: "BOB1", icon: Bot },
     { href: "/BOB2", label: "BOB2", icon: DatabaseZap },
+    { href: "/BOB3", label: "BOB3", icon: Lightbulb },
 ];
 
 export function AppHeader() {

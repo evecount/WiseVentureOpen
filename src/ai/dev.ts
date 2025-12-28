@@ -4,3 +4,4 @@ import '@/ai/flows/text-to-speech.ts';
 import '@/ai/flows/generate-bot-response.ts';
 import '@/ai/tools/calendar-tools.ts';
 import '@/ai/flows/find-constrained-words.ts';
+import '@/ai/flows/analyze-theme.ts';
