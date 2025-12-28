@@ -29,6 +29,12 @@ const ALGORITHMS = [
         icon: Binary,
     },
     {
+        id: "BOB1.2",
+        name: "BOB1: Brute-Force Solver",
+        version: "2.0",
+        icon: Binary,
+    },
+    {
         id: "BOB2",
         name: "BOB2: Index-Based Solver",
         version: "1.0",
@@ -169,5 +175,3 @@ export default function WordAnalysisPage() {
     </div>
   );
 }
-
-    
