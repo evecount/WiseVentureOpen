@@ -139,10 +139,10 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                         const solvedLetter = word.word[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
-                            <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-foreground">
+                            <div className={cn("flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl", selectedWord?.id === word.id ? 'text-black' : 'text-foreground')}>
                               {solvedLetter}
                             </div>
-                            <div className="text-[9px] font-mono uppercase text-muted-foreground">
+                            <div className={cn("text-[9px] font-mono uppercase", selectedWord?.id === word.id ? 'text-black/70' : 'text-muted-foreground')}>
                                 {cellId || '--'}
                             </div>
                             <div className={cn(
@@ -156,7 +156,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                     })}
                   </div>
                 </div>
-                <div className="text-sm text-muted-foreground">
+                <div className={cn("text-sm", selectedWord?.id === word.id ? 'text-black/70' : 'text-muted-foreground')}>
                   {wordLength} letters
                 </div>
               </div>
