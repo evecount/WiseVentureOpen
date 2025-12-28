@@ -236,7 +236,7 @@ export default function BOB1Page() {
                 <CardDescription>
                     The final solution will be displayed here once found.
                 </CardDescription>
-            </CardHeader>
+            </Header>
             <CardContent>
                 <BlankEliminationGrid />
             </CardContent>
