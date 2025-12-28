@@ -1,3 +1,4 @@
+
 'use client';
 
 import {
@@ -21,7 +22,7 @@ const algorithms = [
       {
         version: '2.0',
         id: 'BOB1.2',
-        notes: 'Current version. Intelligently prioritizes words with the most constraints first. Instructs the AI to be meticulous and use a wide vocabulary.',
+        notes: 'Adds support for letterRelationships, allowing the AI to find words where letters at different positions must be the same. This is currently hardcoded for Word #10.',
       },
       {
         version: '1.1',
