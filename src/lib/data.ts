@@ -53,7 +53,6 @@ export const lockedCells: Record<string, string> = {
     "l5": "O",
     "l6": "E",
     "l9": "P",
-    "d5": "D",
     "e5": "Z",
     "f5": "G",
     "g5": "G",
@@ -68,7 +67,7 @@ export const lockedCells: Record<string, string> = {
     "g11": "B",
     "h8": "B",
     "g8": "U",
-    f8: "N",
+    "f8": "N",
     "e8": "O",
     "c8": "Q",
     "c11": "Q",
@@ -78,9 +77,9 @@ export const lockedCells: Record<string, string> = {
     "b12": "I",
     "c12": "E",
     "d12": "Z",
-    "b14": "T",
     "e12": "K",
-    "f12": "E"
+    "f12": "E",
+    "b14": "T"
 };
 
 
