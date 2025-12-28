@@ -14,3 +14,4 @@ import '@/ai/tools/calendar-tools.ts';
 import '@/ai/flows/find-constrained-words.ts';
 import '@/ai/flows/analyze-theme.ts';
 import '@/ai/flows/solve-interlocking-words.ts';
+import '@/ai/flows/solve-cypher-v1.ts';
