@@ -1,6 +1,7 @@
+
 'use client';
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -78,88 +79,207 @@ const wordIdToCells = (() => {
 })();
 
 const allPuzzleCells: string[] = Array.from(new Set(Object.values(wordIdToCells).flat())).sort((a, b) => {
-    const aMatch = a.match-child]:border-0", className)}
-    {...props}
-  />
-))
-TableBody.displayName = "TableBody"
+    const aMatch = a.match(/([a-z]+)(\d+)/);
+    const bMatch = b.match(/([a-z]+)(\d+)/);
+    if (!aMatch || !bMatch) return 0;
+    const [, aLetter, aNumStr] = aMatch;
+    const [, bLetter, bNumStr] = bMatch;
+    if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
+    return parseInt(aNumStr, 10) - parseInt(bNumStr, 10);
+});
 
-const TableFooter = React.forwardRef<
-  HTMLTableSectionElement,
-  React.HTMLAttributes<HTMLTableSectionElement>
->(({ className, ...props }, ref) => (
-  <tfoot
-    ref={ref}
-    className={cn(
-      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
-      className
-    )}
-    {...props}
-  />
-))
-TableFooter.displayName = "TableFooter"
+interface LogEntry {
+    type: 'info' | 'error' | 'success' | 'system';
+    message: string;
+    wordId?: number;
+    wordCount?: number;
+}
 
-const TableRow = React.forwardRef<
-  HTMLTableRowElement,
-  React.HTMLAttributes<HTMLTableRowElement>
->(({ className, ...props }, ref) => (
-  <tr
-    ref={ref}
-    className={cn(
-      "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
-      className
-    )}
-    {...props}
-  />
-))
-TableRow.displayName = "TableRow"
+export default function BOB1Page() {
+    const [isAnalyzing, setIsAnalyzing] = useState(false);
+    const [log, setLog] = useState<LogEntry[]>([]);
+    const { toast } = useToast();
 
-const TableHead = React.forwardRef<
-  HTMLTableCellElement,
-  React.ThHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <th
-    ref={ref}
-    className={cn(
-      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
-      className
-    )}
-    {...props}
-  />
-))
-TableHead.displayName = "TableHead"
+    const appendLog = (entry: LogEntry) => {
+        setLog(prev => [...prev, entry]);
+    };
 
-const TableCell = React.forwardRef<
-  HTMLTableCellElement,
-  React.TdHTMLAttributes<HTMLTableCellElement>
->(({ className, ...props }, ref) => (
-  <td
-    ref={ref}
-    className={cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className)}
-    {...props}
-  />
-))
-TableCell.displayName = "TableCell"
+    const sortedWords = useMemo(() => {
+        return [...words].sort((a, b) => {
+            const aCells = wordIdToCells[a.id] || [];
+            const bCells = wordIdToCells[b.id] || [];
+            const aConstraintCount = aCells.filter(cell => lockedCells[cell]).length;
+            const bConstraintCount = bCells.filter(cell => lockedCells[cell]).length;
+            const aPercentage = a.length > 0 ? (aConstraintCount / a.length) * 100 : 0;
+            const bPercentage = b.length > 0 ? (bConstraintCount / b.length) * 100 : 0;
+            
+            return bPercentage - aPercentage;
+        });
+    }, []);
 
-const TableCaption = React.forwardRef<
-  HTMLTableCaptionElement,
-  React.HTMLAttributes<HTMLTableCaptionElement>
->(({ className, ...props }, ref) => (
-  <caption
-    ref={ref}
-    className={cn("mt-4 text-sm text-muted-foreground", className)}
-    {...props}
-  />
-))
-TableCaption.displayName = "TableCaption"
+    const saveResults = (algorithmId: string, wordId: number, foundWords: string[]) => {
+        try {
+            const allResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
+            if (!allResults[algorithmId]) {
+                allResults[algorithmId] = {};
+            }
+            if (!allResults[algorithmId][wordId]) {
+                allResults[algorithmId][wordId] = [];
+            }
 
-export {
-  Table,
-  TableHeader,
-  TableBody,
-  TableFooter,
-  TableHead,
-  TableRow,
-  TableCell,
-  TableCaption,
+            const newRun = {
+                timestamp: Date.now(),
+                words: foundWords,
+            };
+
+            allResults[algorithmId][wordId].push(newRun);
+
+            localStorage.setItem('algorithmResults', JSON.stringify(allResults));
+        } catch (e) {
+            console.error("Failed to save to localStorage", e);
+        }
+    };
+
+
+    const handleStart = async () => {
+        setIsAnalyzing(true);
+        setLog([{ type: 'system', message: 'Starting Brute-Force Algorithm v1.0...' }]);
+
+        for (const word of sortedWords) {
+            appendLog({ type: 'info', message: `Analyzing Word #${word.id} (Length: ${word.length})`, wordId: word.id });
+
+            try {
+                const cellsForWord = wordIdToCells[word.id] || [];
+                const constraints = cellsForWord.reduce((acc, cell, index) => {
+                    if (lockedCells[cell]) {
+                        const existingConstraint = acc.find(c => c.index === index);
+                        if (existingConstraint) {
+                            if (!existingConstraint.not.includes(lockedCells[cell])) {
+                                existingConstraint.not.push(lockedCells[cell]);
+                            }
+                        } else {
+                            acc.push({ index, not: [lockedCells[cell]] });
+                        }
+                    }
+                    return acc;
+                }, [] as { index: number; not: string[] }[]);
+
+                const pattern = word.solution.map(l => l || '_').join('');
+
+                const result = await findConstrainedWords({
+                    length: word.length,
+                    pattern,
+                    constraints,
+                });
+
+                if (result.words.length > 0) {
+                    saveResults("BOB1", word.id, result.words);
+                    appendLog({
+                        type: 'success',
+                        message: `Found ${result.words.length} candidates: ${result.words.join(', ')}`,
+                        wordId: word.id,
+                        wordCount: result.words.length
+                    });
+                } else {
+                     appendLog({
+                        type: 'info',
+                        message: `No words found for Word #${word.id}.`,
+                        wordId: word.id,
+                        wordCount: 0
+                    });
+                }
+
+            } catch (e: any) {
+                console.error(e);
+                const errorMessage = e.message || 'An unknown error occurred.';
+                appendLog({ type: 'error', message: `Error analyzing Word #${word.id}: ${errorMessage}`, wordId: word.id });
+                toast({
+                    variant: "destructive",
+                    title: `AI Error for Word #${word.id}`,
+                    description: "Could not find words. Check API key and console.",
+                });
+            }
+             await new Promise(resolve => setTimeout(resolve, 500));
+        }
+
+        appendLog({ type: 'system', message: 'Analysis complete.' });
+        setIsAnalyzing(false);
+    };
+
+    return (
+        <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
+            <header>
+                <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
+                BOB1: Brute-Force Solver
+                </h1>
+                <p className="text-sm text-muted-foreground">
+                An intelligent brute-force approach to the cypher, prioritizing by constraints.
+                </p>
+            </header>
+            
+            <Card>
+                <CardHeader className="flex flex-row items-start justify-between">
+                    <div>
+                        <CardTitle className="flex items-center gap-2">
+                            <GitBranch className="h-5 w-5" />
+                           Algorithm Version
+                        </CardTitle>
+                        <CardDescription>The current logic driving the BOB1 solver.</CardDescription>
+                    </div>
+                     <Badge variant="outline">v1.0</Badge>
+                </CardHeader>
+                <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
+                   <p>
+                        The initial approach is a brute-force method. It intelligently prioritizes words with the highest number of "NOT" constraints first. For each word, it constructs a pattern and a list of negative constraints, then calls an AI model to find all possible English words that fit.
+                   </p>
+                </CardContent>
+            </Card>
+
+            <Card>
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                        <Terminal className="h-5 w-5" />
+                        Algorithm Log
+                    </CardTitle>
+                    <CardDescription>
+                        A real-time log of the AI&apos;s analysis process.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button onClick={handleStart} disabled={isAnalyzing}>
+                        {isAnalyzing ? (
+                            <>
+                                <LoaderCircle className="animate-spin" />
+                                <span>Analyzing...</span>
+                            </>
+                        ) : (
+                            <>
+                                <Bot className="mr-2" />
+                                Start Brute-Force Algorithm
+                            </>
+                        )}
+                    </Button>
+                    <ScrollArea className="h-96 w-full mt-4 p-4 border rounded-md font-mono text-sm">
+                        {log.map((entry, index) => (
+                            <div key={index} className="flex items-start gap-3">
+                                <span className="text-muted-foreground">
+                                    {entry.wordId ? `W${entry.wordId.toString().padStart(2,'0')}:` : 'SYS:'}
+                                </span>
+                                <p className={
+                                    entry.type === 'error' ? 'text-destructive' :
+                                    entry.type === 'success' ? 'text-green-400' :
+                                    entry.type === 'system' ? 'text-amber-400' : ''
+                                }>
+                                    {entry.message}
+                                </p>
+                            </div>
+                        ))}
+                        {log.length === 0 && (
+                            <p className="text-muted-foreground">Log is empty. Click the button to start the analysis.</p>
+                        )}
+                    </ScrollArea>
+                </CardContent>
+            </Card>
+        </div>
+    );
 }
