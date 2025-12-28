@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -96,7 +97,7 @@ export default function BOB3Page() {
                     <SelectContent>
                       {words.map((word: Word) => (
                         <SelectItem key={word.id} value={word.id.toString()}>
-                          Word #{word.id} ({word.length} letters)
+                          Word #{word.id} ({word.word.length} letters)
                         </SelectItem>
                       ))}
                     </SelectContent>

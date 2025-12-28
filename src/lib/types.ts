@@ -1,11 +1,14 @@
 
 export interface Word {
     id: number;
-    length: number;
-    hint?: string;
-    solution: string[];
-    solves: string[];
-    coordinates: string[];
+    word: string;
+    hint: string;
+    coordinates: {
+        start: string;
+        end: string;
+    };
+    // This will be dynamically generated
+    cells?: string[]; 
 }
 
 export interface GridCell {

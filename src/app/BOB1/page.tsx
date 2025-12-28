@@ -45,7 +45,7 @@ const getWordConstraints = (word: Word | undefined) => {
         return acc;
     }, [] as { index: number; not: string[] }[]);
 
-    const pattern = word.solution.map(l => l || '_').join('');
+    const pattern = word.word.split('').map(l => l || '_').join('');
     return { pattern, constraints };
 };
 

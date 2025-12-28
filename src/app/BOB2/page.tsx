@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState } from 'react';
@@ -18,7 +19,7 @@ import { cn } from '@/lib/utils';
 import { Check, Frown, HelpCircle } from 'lucide-react';
 
 // A simple placeholder for scoring logic
-const scoreCandidate = (candidate: string, solution: string[]) => {
+const scoreCandidate = (candidate: string, solution: string) => {
     let score = 0;
     let conflicts = 0;
     for (let i = 0; i < candidate.length; i++) {
@@ -39,8 +40,9 @@ export default function BOB2Page() {
 
   const getCandidatesForWord = (word: Word) => {
     const candidates: {word: string, hint: string}[] = [];
+    const wordLength = word.word.length;
     wordIndex.forEach(hintGroup => {
-        const wordsForLength = hintGroup.words[word.length.toString() as keyof typeof hintGroup.words] || [];
+        const wordsForLength = hintGroup.words[wordLength.toString() as keyof typeof hintGroup.words] || [];
         wordsForLength.forEach(w => {
             candidates.push({ word: w.toUpperCase(), hint: hintGroup.hint });
         });
@@ -79,9 +81,9 @@ export default function BOB2Page() {
                             >
                                 <Badge variant="secondary" className="mr-3">#{word.id.toString().padStart(2, '0')}</Badge>
                                 <div className="flex gap-1 font-mono text-lg">
-                                    {Array.from({length: word.length}).map((_, i) => (
+                                    {Array.from({length: word.word.length}).map((_, i) => (
                                         <span key={i} className="flex items-center justify-center h-8 w-6 border-b-2">
-                                            {word.solution[i]}
+                                            {word.word[i]}
                                         </span>
                                     ))}
                                 </div>
@@ -109,7 +111,7 @@ export default function BOB2Page() {
                                 {getCandidatesForWord(selectedWord)
                                 .map(candidate => ({
                                     ...candidate,
-                                    score: scoreCandidate(candidate.word, selectedWord.solution),
+                                    score: scoreCandidate(candidate.word, selectedWord.word),
                                 }))
                                 .sort((a, b) => b.score - a.score)
                                 .map((scoredCandidate, index) => (

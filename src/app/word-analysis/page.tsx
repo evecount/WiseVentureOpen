@@ -27,7 +27,7 @@ export default function WordAnalysisDirectory() {
           <Card key={word.id}>
             <CardHeader>
               <CardTitle>Word #{word.id}</CardTitle>
-              <CardDescription>{word.length} letters</CardDescription>
+              <CardDescription>{word.word.length} letters</CardDescription>
             </CardHeader>
             <CardContent>
               <Button asChild>

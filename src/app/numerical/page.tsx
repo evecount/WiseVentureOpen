@@ -22,7 +22,7 @@ const letterToDigits = (letter: string): string => {
 // Main page component
 export default function NumericalPage() {
   const fullCypherString = words
-    .flatMap(word => Array.from({ length: word.length }).map((_, i) => letterToDigits(word.solution[i])))
+    .flatMap(word => Array.from({ length: word.word.length }).map((_, i) => letterToDigits(word.word[i])))
     .join('');
 
   const chunkString = (str: string, size: number) => {

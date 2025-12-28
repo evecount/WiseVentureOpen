@@ -9,7 +9,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Lightbulb, Lock, Wand2, LoaderCircle } from 'lucide-react';
+import { Lightbulb, Wand2, LoaderCircle } from 'lucide-react';
 import { useState } from 'react';
 import { words, hints, lockedCells } from '@/lib/data';
 import type { Word } from '@/lib/types';
@@ -39,8 +39,9 @@ function EliminationGrid() {
   const solvedLettersMap: Record<string, string> = {};
   words.forEach(word => {
     word.coordinates.forEach((cell, index) => {
-      if (word.solution[index]) {
-        solvedLettersMap[cell] = word.solution[index];
+      // Use the new word.word string for the solution
+      if (word.word[index]) {
+        solvedLettersMap[cell] = word.word[index];
       }
     });
   });
@@ -119,6 +120,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
       <CardContent>
         <div className="space-y-4">
           {words.map((word) => {
+            const wordLength = word.word.length;
             return (
               <div
                 key={word.id}
@@ -135,10 +137,10 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
                   <div className="flex gap-1">
-                    {Array.from({ length: word.length }).map((_, i) => {
+                    {Array.from({ length: wordLength }).map((_, i) => {
                         const cellId = word.coordinates[i] || null;
                         const notConstraint = cellId ? lockedCells[cellId] : null;
-                        const solvedLetter = word.solution[i] || '';
+                        const solvedLetter = word.word[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
                             <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-black">
@@ -159,7 +161,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                   </div>
                 </div>
                 <div className="text-sm text-muted-foreground">
-                  {word.length} letters
+                  {wordLength} letters
                 </div>
               </div>
             );
@@ -231,10 +233,10 @@ export default function CypherPage() {
         return acc;
       }, [] as { index: number; not: string[] }[]);
 
-      const pattern = selectedWord.solution.map(l => l || '_').join('');
+      const pattern = selectedWord.word.split('').map(l => l ? l : '_').join('');
 
       const result = await findConstrainedWords({
-        length: selectedWord.length,
+        length: selectedWord.word.length,
         pattern,
         constraints,
       });

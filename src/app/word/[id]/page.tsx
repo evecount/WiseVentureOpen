@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useParams, notFound } from 'next/navigation';
@@ -119,7 +120,7 @@ export default function WordAnalysisPage() {
           Analysis for Word #{word.id}
         </h1>
         <p className="text-sm text-muted-foreground">
-          A collection of candidate words from all solver algorithms.
+          A collection of candidate words from all solver algorithms for the word "{word.word}".
         </p>
       </header>
 
