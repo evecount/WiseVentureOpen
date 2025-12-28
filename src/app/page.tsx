@@ -173,7 +173,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Word List & Constraints</CardTitle>
+        <CardTitle>Word List &amp; Constraints</CardTitle>
         <CardDescription>Click a word to see its constraints and use the AI Word Finder.</CardDescription>
       </CardHeader>
       <CardContent>
