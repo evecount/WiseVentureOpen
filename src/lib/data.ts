@@ -1,7 +1,7 @@
 
 import type { Word } from './types';
 
-export const wordData: Omit<Word, 'cells'>[] = [
+export const wordData: Omit<Word, 'cells' | 'coordinates'> & { coordinates: { start: string, end: string }}[] = [
   { id: 1, word: "REIGN", hint: "Think of royalty", coordinates: { start: "A1", end: "A5" } },
   { id: 2, word: "RED", hint: "Observe the colour", coordinates: { start: "C1", end: "C3" } },
   { id: 3, word: "JET", hint: "Intersection", coordinates: { start: "J1", end: "J3" } },
@@ -9,13 +9,13 @@ export const wordData: Omit<Word, 'cells'>[] = [
   { id: 5, word: "MAP", hint: "Discover the journey", coordinates: { start: "N1", end: "N3" } },
   { id: 6, word: "EXPANSION", hint: "Think about growth", coordinates: { start: "C6", end: "C14" } },
   { id: 7, word: "FAIRY", hint: "Children's books", coordinates: { start: "J7", end: "J11" } },
-  { id: 8, word: "KEEL", hint: "Something is dense", coordinates: { start: "B2", end: "E2" } },
+  { id: 8, word: "KEEL", hint: "Something is dense", coordinates: { start: "A2", end: "D2" } },
   { id: 9, word: "INNOVATION", hint: "History was made", coordinates: { start: "E3", end: "N3" } },
-  { id: 10, word: "ADHERENCES", hint: "Brave (Hint swap)", coordinates: { start: "D5", end: "M5" } },
+  { id: 10, word: "ADHERENCES", hint: "Follow the rules", coordinates: { start: "D5", end: "M5" } },
   { id: 11, word: "CITIZENS", hint: "The population", coordinates: { start: "E8", end: "L8" } },
   { id: 12, word: "WIT", hint: "Zero in on the humour", coordinates: { start: "A10", end: "C10" } },
   { id: 13, word: "PIER", hint: "Analyse the harbour", coordinates: { start: "G11", end: "J11" } },
-  { id: 14, word: "VALOR", hint: "Rules (Hint swap)", coordinates: { start: "B12", end: "F12" } },
+  { id: 14, word: "VALOR", hint: "Be brave", coordinates: { start: "B12", end: "F12" } },
   { id: 15, word: "ON", hint: "Intersection", coordinates: { start: "B14", end: "C14" } }
 ];
 
