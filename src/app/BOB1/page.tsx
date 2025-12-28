@@ -127,6 +127,7 @@ function BlankEliminationGrid() {
                 switch(constraint) {
                     case 'A': return 'bg-yellow-300';
                     case 'B': return 'bg-destructive';
+                    case 'D': return 'bg-orange-500';
                     case 'E': return 'bg-destructive-bright';
                     case 'G': return 'bg-primary';
                     case 'J': return 'bg-accent';
@@ -135,6 +136,7 @@ function BlankEliminationGrid() {
                     case 'N': return 'bg-light-green-500';
                     case 'O': return 'bg-teal-500';
                     case 'Q': return 'bg-sky-blue-500';
+                    case 'S': return 'bg-slate-400';
                     case 'T': return 'bg-cyan-500';
                     case 'U': return 'bg-dark-blue-500';
                     case 'V': return 'bg-violet-500';
