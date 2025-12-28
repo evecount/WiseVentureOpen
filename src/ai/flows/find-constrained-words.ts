@@ -60,7 +60,7 @@ Your search must be thorough. Consider all forms of English words, including com
 **Constraints:**
 {{#if constraints.length}}
 {{#each constraints}}
-- At index {{index}} (the {{add one index}}st/nd/rd/th letter), the letter **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
+- At index {{index}} (the {{add index 1}}st/nd/rd/th letter), the letter **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 {{else}}
 - There are no negative constraints for this word.
@@ -69,12 +69,6 @@ Your search must be thorough. Consider all forms of English words, including com
 **Your Task:**
 Review all rules meticulously. Generate and return a complete list of all English words that satisfy every single one of these conditions. Do not omit any valid words.
 `,
-  customize: (prompt) => {
-    prompt.handlebars.registerHelper('add', function(a: number, b: number) {
-      return a + b;
-    });
-    return prompt;
-  }
 });
 
 
