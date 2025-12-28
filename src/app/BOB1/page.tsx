@@ -123,15 +123,15 @@ export default function BOB1Page() {
         setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Interlocking Word Solver...` }]);
 
         const word1 = words.find(w => w.id === 10);
-        const word2 = words.find(w => w.id === 2);
+        const word2 = words.find(w => w.id === 14);
 
         if (!word1 || !word2) {
-            appendLog({ type: 'error', message: 'Could not find Word #10 or Word #2 in data.' });
+            appendLog({ type: 'error', message: 'Could not find Word #10 or Word #14 in data.' });
             setIsAnalyzing(false);
             return;
         }
 
-        appendLog({ type: 'info', message: 'Analyzing Word #10 (as Word 1) and Word #2 (as Word 2).' });
+        appendLog({ type: 'info', message: 'Analyzing Word #10 (as Word 1) and Word #14 (as Word 2).' });
 
         try {
             const word1Data = getWordConstraints(word1);
@@ -212,7 +212,7 @@ export default function BOB1Page() {
                            <strong>Current Logic:</strong>
                            <ul>
                                 <li>Word 1 (10 letters): Based on Word #10 from the grid.</li>
-                                <li>Word 2 (5 letters): Based on Word #2 from the grid.</li>
+                                <li>Word 2 (5 letters): Based on Word #14 from the grid.</li>
                                 <li>The AI attempts to find solution pairs that satisfy all the complex rules defined in the "Interlocking Word Logic Table".</li>
                            </ul>
                         </CardContent>

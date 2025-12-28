@@ -53,7 +53,7 @@ Think step-by-step and validate each rule meticulously.
 1.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"**.
 2.  **The Double:** The 3rd and 4th letters must be identical.
 3.  **Distinct Set:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
-4.  **Cross-Exclusion:** None of the letters in the "Distinct Set" (from rule #3) can be the same as the **"Key"** letter or the letter from the "The Double" (position 3).
+4.  **Cross-Exclusion:** None of the letters in the "Distinct Set" (from rule #3) can be the same as the **"Key"** letter or the letter from "The Double" (position 3).
 5.  **Pattern:** It must match the pattern "{{word1_pattern}}".
 6.  **Constraints:** It must adhere to these negative constraints:
 {{#each word1_constraints}}
