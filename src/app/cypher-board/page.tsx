@@ -128,7 +128,7 @@ function EliminationGrid() {
 
                 let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
                 if (isWorkingCell) {
-                  cellColor = notConstraint ? 'bg-muted/30' : 'bg-white';
+                  cellColor = notConstraint ? 'bg-accent/20' : 'bg-white';
                 }
 
                 return (
