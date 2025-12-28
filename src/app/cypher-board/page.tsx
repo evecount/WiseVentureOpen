@@ -117,19 +117,20 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
         <div className="space-y-4">
           {words.map((word) => {
             const wordLength = word.word.length;
+            const isSelected = selectedWord?.id === word.id;
             return (
               <div
                 key={word.id}
                 className={cn(
                   'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
-                  selectedWord?.id === word.id
-                    ? 'bg-yellow-400 text-black'
+                  isSelected
+                    ? 'bg-yellow-400'
                     : 'hover:bg-accent/50'
                 )}
                 onClick={() => onSelectWord(word)}
               >
                 <div className="flex items-center gap-4">
-                   <Badge variant="secondary" className="font-mono">
+                   <Badge variant={isSelected ? 'default' : 'secondary'} className={cn(isSelected && 'bg-black text-white')}>
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
                   <div className="flex gap-1">
@@ -139,10 +140,10 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                         const solvedLetter = word.word[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
-                            <div className={cn("flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl", selectedWord?.id === word.id ? 'text-black' : 'text-foreground')}>
+                            <div className={cn("flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl", isSelected ? 'text-black' : 'text-foreground')}>
                               {solvedLetter}
                             </div>
-                            <div className={cn("text-[9px] font-mono uppercase", selectedWord?.id === word.id ? 'text-black/70' : 'text-muted-foreground')}>
+                            <div className={cn("text-[9px] font-mono uppercase", isSelected ? 'text-black/70' : 'text-muted-foreground')}>
                                 {cellId || '--'}
                             </div>
                             <div className={cn(
@@ -156,7 +157,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                     })}
                   </div>
                 </div>
-                <div className={cn("text-sm", selectedWord?.id === word.id ? 'text-black/70' : 'text-muted-foreground')}>
+                <div className={cn("text-sm", isSelected ? 'text-black/70' : 'text-muted-foreground')}>
                   {wordLength} letters
                 </div>
               </div>
