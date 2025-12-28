@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -10,13 +9,12 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Bot, LoaderCircle, Terminal, TriangleAlert, BookLock, Binary, GitBranch } from 'lucide-react';
+import { Bot, LoaderCircle, Terminal, GitBranch } from 'lucide-react';
 import { findConstrainedWords } from '@/ai/flows/find-constrained-words';
 import { words, lockedCells } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
 
 // This logic generates a map of Word ID -> Array of its cell IDs
 const wordIdToCells = (() => {
@@ -95,6 +93,8 @@ interface LogEntry {
     wordCount?: number;
 }
 
+const ALGORITHM_ID = "BOB1.1";
+
 export default function BOB1Page() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [log, setLog] = useState<LogEntry[]>([]);
@@ -113,18 +113,22 @@ export default function BOB1Page() {
             const aPercentage = a.length > 0 ? (aConstraintCount / a.length) * 100 : 0;
             const bPercentage = b.length > 0 ? (bConstraintCount / b.length) * 100 : 0;
             
-            return bPercentage - aPercentage;
+            if (bPercentage !== aPercentage) {
+              return bPercentage - aPercentage;
+            }
+            // If percentages are equal, prioritize shorter words, as they are often easier to solve
+            return a.length - b.length;
         });
     }, []);
 
-    const saveResults = (algorithmId: string, wordId: number, foundWords: string[]) => {
+    const saveResults = (wordId: number, foundWords: string[]) => {
         try {
             const allResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
-            if (!allResults[algorithmId]) {
-                allResults[algorithmId] = {};
+            if (!allResults[ALGORITHM_ID]) {
+                allResults[ALGORITHM_ID] = {};
             }
-            if (!allResults[algorithmId][wordId]) {
-                allResults[algorithmId][wordId] = [];
+            if (!allResults[ALGORITHM_ID][wordId]) {
+                allResults[ALGORITHM_ID][wordId] = [];
             }
 
             const newRun = {
@@ -132,7 +136,7 @@ export default function BOB1Page() {
                 words: foundWords,
             };
 
-            allResults[algorithmId][wordId].push(newRun);
+            allResults[ALGORITHM_ID][wordId].push(newRun);
 
             localStorage.setItem('algorithmResults', JSON.stringify(allResults));
         } catch (e) {
@@ -143,7 +147,7 @@ export default function BOB1Page() {
 
     const handleStart = async () => {
         setIsAnalyzing(true);
-        setLog([{ type: 'system', message: 'Starting Brute-Force Algorithm v1.0...' }]);
+        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver...` }]);
 
         for (const word of sortedWords) {
             appendLog({ type: 'info', message: `Analyzing Word #${word.id} (Length: ${word.length})`, wordId: word.id });
@@ -173,10 +177,10 @@ export default function BOB1Page() {
                 });
 
                 if (result.words.length > 0) {
-                    saveResults("BOB1", word.id, result.words);
+                    saveResults(word.id, result.words);
                     appendLog({
                         type: 'success',
-                        message: `Found ${result.words.length} candidates: ${result.words.join(', ')}`,
+                        message: `Found ${result.words.length} candidates: ${result.words.slice(0, 50).join(', ')}${result.words.length > 50 ? '...' : ''}`,
                         wordId: word.id,
                         wordCount: result.words.length
                     });
@@ -226,11 +230,11 @@ export default function BOB1Page() {
                         </CardTitle>
                         <CardDescription>The current logic driving the BOB1 solver.</CardDescription>
                     </div>
-                     <Badge variant="outline">v1.0</Badge>
+                     <Badge variant="outline">v1.1</Badge>
                 </CardHeader>
                 <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
                    <p>
-                        The initial approach is a brute-force method. It intelligently prioritizes words with the highest number of "NOT" constraints first. For each word, it constructs a pattern and a list of negative constraints, then calls an AI model to find all possible English words that fit.
+                        This brute-force method intelligently prioritizes words with the highest number of "NOT" constraints. It calls a robust AI model, instructing it to be meticulous and consider a wide vocabulary (including informal words) to find all possible English words that fit the pattern and negative constraints.
                    </p>
                 </CardContent>
             </Card>
@@ -283,3 +287,5 @@ export default function BOB1Page() {
         </div>
     );
 }
+
+    
