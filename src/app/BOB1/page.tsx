@@ -118,10 +118,11 @@ function BlankEliminationGrid() {
           {colLabels.map((colLabel) => {
             const cellId = `${colLabel}${rowLabel}`;
             const isWorkingCell = Object.values(wordIdToCells).flat().includes(cellId);
-            const constraint = lockedCells[cellId];
             
             const getBackgroundColor = () => {
                 if (!isWorkingCell) return 'bg-card-foreground/10';
+
+                const constraint = lockedCells[cellId];
                 if (!constraint) return 'bg-white';
     
                 switch(constraint) {
