@@ -1,22 +1,22 @@
 
-import type { Word, GridCell } from './types';
+import type { Word } from './types';
 
 export const words: Word[] = [
-    { id: 1, length: 5, hint: 'Think of royalty', solution: ['R', 'E', 'I', 'G', 'N'], solves: [] },
-    { id: 2, length: 3, hint: 'Observe the colour', solution: ['R', 'E', 'D'], solves: [] },
-    { id: 3, length: 3, hint: '', solution: ['J', 'E', 'T'], solves: [] },
-    { id: 4, length: 10, hint: 'Analyse the harbour', solution: ['S', 'H', 'I', 'P', 'W', 'R', 'I', 'G', 'H', 'T'], solves: [] },
-    { id: 5, length: 3, hint: 'Discover the journey', solution: ['M', 'A', 'P'], solves: [] },
-    { id: 6, length: 9, hint: 'Think about growth', solution: ['E', 'X', 'P', 'A', 'N', 'S', 'I', 'O', 'N'], solves: [] },
-    { id: 7, length: 5, hint: 'You may find it in children\'s books', solution: ['F', 'A', 'I', 'R', 'Y'], solves: [] },
-    { id: 8, length: 4, hint: 'Something is dense', solution: ['L', 'E', 'A', 'D'], solves: [] },
-    { id: 9, length: 10, hint: 'History was made', solution: ['I', 'N', 'N', 'O', 'V', 'A', 'T', 'I', 'O', 'N'], solves: [] },
-    { id: 10, length: 10, hint: 'Follow the rules', solution: ['A', 'D', 'H', 'E', 'R', 'E', 'N', 'C', 'E', 'S'], solves: [] },
-    { id: 11, length: 8, hint: 'Think about the population', solution: ['C', 'I', 'T', 'I', 'Z', 'E', 'N', 'S'], solves: [] },
-    { id: 12, length: 3, hint: 'Zero in on the humour', solution: ['W', 'I', 'T'], solves: [] },
-    { id: 13, length: 4, hint: 'Think of something fierce', solution: ['P', 'I', 'E', 'R'], solves: [] },
-    { id: 14, length: 5, hint: 'Some time you just need to be brave', solution: ['V', 'A', 'L', 'O', 'R'], solves: [] },
-    { id: 15, length: 2, hint: '', solution: ['O', 'N'], solves: [] },
+    { id: 1, length: 5, hint: 'Think of royalty', solution: ['R', 'E', 'I', 'G', 'N'], solves: [], coordinates: ['A1', 'A2', 'A3', 'A4', 'A5'] },
+    { id: 2, length: 3, hint: 'Observe the colour', solution: ['R', 'E', 'D'], solves: [], coordinates: ['C1', 'C2', 'C3'] },
+    { id: 3, length: 3, hint: '(Intersection)', solution: ['J', 'E', 'T'], solves: [], coordinates: ['J1', 'J2', 'J3'] },
+    { id: 4, length: 10, hint: 'Analyse the harbour', solution: ['S', 'H', 'I', 'P', 'W', 'R', 'I', 'G', 'H', 'T'], solves: [], coordinates: ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'L7', 'L8', 'L9', 'L10'] },
+    { id: 5, length: 3, hint: 'Discover the journey', solution: ['M', 'A', 'P'], solves: [], coordinates: ['N1', 'N2', 'N3'] },
+    { id: 6, length: 9, hint: 'Think about growth', solution: ['E', 'X', 'P', 'A', 'N', 'S', 'I', 'O', 'N'], solves: [], coordinates: ['C6', 'C7', 'C8', 'C9', 'C10', 'C11', 'C12', 'C13', 'C14'] },
+    { id: 7, length: 5, hint: 'Children\'s books', solution: ['F', 'A', 'I', 'R', 'Y'], solves: [], coordinates: ['J7', 'J8', 'J9', 'J10', 'J11'] },
+    { id: 8, length: 4, hint: 'Something is dense', solution: ['L', 'E', 'A', 'D'], solves: [], coordinates: ['A2', 'B2', 'C2', 'D2'] },
+    { id: 9, length: 10, hint: 'History was made', solution: ['I', 'N', 'N', 'O', 'V', 'A', 'T', 'I', 'O', 'N'], solves: [], coordinates: ['E3', 'F3', 'G3', 'H3', 'I3', 'J3', 'K3', 'L3', 'M3', 'N3'] },
+    { id: 10, length: 10, hint: 'Follow the rules', solution: ['A', 'D', 'H', 'E', 'R', 'E', 'N', 'C', 'E', 'S'], solves: [], coordinates: ['D5', 'E5', 'F5', 'G5', 'H5', 'I5', 'J5', 'K5', 'L5', 'M5'] },
+    { id: 11, length: 8, hint: 'The population', solution: ['C', 'I', 'T', 'I', 'Z', 'E', 'N', 'S'], solves: [], coordinates: ['E8', 'F8', 'G8', 'H8', 'I8', 'J8', 'K8', 'L8'] },
+    { id: 12, length: 3, hint: 'Zero on humour', solution: ['W', 'I', 'T'], solves: [], coordinates: ['A10', 'B10', 'C10'] },
+    { id: 13, length: 4, hint: 'Think of something fierce', solution: ['P', 'I', 'E', 'R'], solves: [], coordinates: ['G11', 'H11', 'I11', 'J11'] },
+    { id: 14, length: 5, hint: 'Be brave', solution: ['V', 'A', 'L', 'O', 'R'], solves: [], coordinates: ['B12', 'C12', 'D12', 'E12', 'F12'] },
+    { id: 15, length: 2, hint: '(Intersection)', solution: ['O', 'N'], solves: [], coordinates: ['B14', 'C14'] },
 ];
 
 export const hints: string[] = [

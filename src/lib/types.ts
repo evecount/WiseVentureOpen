@@ -5,6 +5,7 @@ export interface Word {
     hint?: string;
     solution: string[];
     solves: string[];
+    coordinates: string[];
 }
 
 export interface GridCell {

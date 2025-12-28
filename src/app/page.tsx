@@ -21,67 +21,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
 import { TriangleAlert } from 'lucide-react';
 
-// This logic generates a map of Word ID -> Array of its cell IDs
-const wordIdToCells = (() => {
-    const map: Record<number, string[]> = {};
-    for (let i = 1; i <= 15; i++) {
-        map[i] = [];
-    }
-    
-    const addCellToWord = (wordId: number, cellId: string) => {
-        if (map[wordId] && !map[wordId].includes(cellId)) {
-            map[wordId].push(cellId);
-        }
-    };
-
-    // Words defined by continuous ranges
-    [ 'a1', 'a2', 'a3', 'a4', 'a5'].forEach(c => addCellToWord(1, c));
-    [ 'c1', 'c2', 'c3'].forEach(c => addCellToWord(2, c));
-    [ 'j1', 'j2', 'j3'].forEach(c => addCellToWord(3, c));
-    [ 'l1', 'l2', 'l3', 'l4', 'l5', 'l6', 'l7', 'l8', 'l9', 'l10'].forEach(c => addCellToWord(4, c));
-    [ 'n1', 'n2', 'n3'].forEach(c => addCellToWord(5, c));
-    [ 'c6', 'c7', 'c8', 'c9', 'c10', 'c11', 'c12', 'c13', 'c14'].forEach(c => addCellToWord(6, c));
-    [ 'j7', 'j8', 'j9', 'j10', 'j11'].forEach(c => addCellToWord(7, c));
-    [ 'a2', 'b2', 'c2', 'd2'].forEach(c => addCellToWord(8, c));
-    [ 'e3', 'f3', 'g3', 'h3', 'i3', 'j3', 'k3', 'l3', 'm3', 'n3' ].forEach(c => addCellToWord(9, c));
-    [ 'd5', 'e5', 'f5', 'g5', 'h5', 'i5', 'j5', 'k5', 'l5', 'm5'].forEach(c => addCellToWord(10, c));
-    [ 'e8', 'f8', 'g8', 'h8', 'i8', 'j8', 'k8', 'l8'].forEach(c => addCellToWord(11, c));
-    [ 'a10', 'b10', 'c10'].forEach(c => addCellToWord(12, c));
-    [ 'g11', 'h11', 'i11', 'j11'].forEach(c => addCellToWord(13, c));
-    [ 'b12', 'c12', 'd12', 'e12', 'f12'].forEach(c => addCellToWord(14, c));
-    [ 'b14', 'c14'].forEach(c => addCellToWord(15, c));
-
-
-    for (const wordId in map) {
-        map[wordId].sort((a, b) => {
-            const aMatch = a.match(/([a-z]+)(\d+)/);
-            const bMatch = b.match(/([a-z]+)(\d+)/);
-
-            if (!aMatch || !bMatch) return 0;
-
-            const [, aLetter, aNumStr] = aMatch;
-            const [, bLetter, bNumStr] = bMatch;
-            const aNum = parseInt(aNumStr, 10);
-            const bNum = parseInt(bNumStr, 10);
-            
-            const word = words.find(w => w.id === Number(wordId));
-            
-            const verticalWordIds = [8, 11, 12, 14, 15]; 
-            const isVertical = word ? verticalWordIds.includes(word.id) : aLetter === bLetter;
-
-            if (isVertical) {
-                if (aNum !== bNum) return aNum - bNum;
-                return aLetter.localeCompare(bLetter);
-            } else {
-                if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
-                return aNum - bNum;
-            }
-        });
-    }
-    return map;
-})();
-
-const allPuzzleCells: string[] = Array.from(new Set(Object.values(wordIdToCells).flat())).sort((a, b) => {
+const allPuzzleCells: string[] = Array.from(new Set(words.flatMap(word => word.coordinates))).sort((a, b) => {
     const aMatch = a.match(/([a-z]+)(\d+)/);
     const bMatch = b.match(/([a-z]+)(\d+)/);
     if (!aMatch || !bMatch) return 0;
@@ -98,8 +38,7 @@ function EliminationGrid() {
 
   const solvedLettersMap: Record<string, string> = {};
   words.forEach(word => {
-    const cellsForWord = wordIdToCells[word.id] || [];
-    cellsForWord.forEach((cell, index) => {
+    word.coordinates.forEach((cell, index) => {
       if (word.solution[index]) {
         solvedLettersMap[cell] = word.solution[index];
       }
@@ -180,7 +119,6 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
       <CardContent>
         <div className="space-y-4">
           {words.map((word) => {
-            const cellsForWord = wordIdToCells[word.id] || [];
             return (
               <div
                 key={word.id}
@@ -198,7 +136,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                   </Badge>
                   <div className="flex gap-1">
                     {Array.from({ length: word.length }).map((_, i) => {
-                        const cellId = cellsForWord[i] || null;
+                        const cellId = word.coordinates[i] || null;
                         const notConstraint = cellId ? lockedCells[cellId] : null;
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
@@ -278,8 +216,7 @@ export default function CypherPage() {
     setAiError(null);
 
     try {
-      const cellsForWord = wordIdToCells[selectedWord.id] || [];
-      const constraints = cellsForWord.reduce((acc, cell, index) => {
+      const constraints = selectedWord.coordinates.reduce((acc, cell, index) => {
         if (lockedCells[cell]) {
           const existingConstraint = acc.find(c => c.index === index);
           if (existingConstraint) {
