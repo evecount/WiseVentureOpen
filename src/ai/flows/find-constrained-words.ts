@@ -69,6 +69,12 @@ Your search must be thorough. Consider all forms of English words, including com
 **Your Task:**
 Review all rules meticulously. Generate and return a complete list of all English words that satisfy every single one of these conditions. Do not omit any valid words.
 `,
+  customize: (prompt) => {
+    prompt.handlebars.registerHelper('add', function(a: number, b: number) {
+      return a + b;
+    });
+    return prompt;
+  }
 });
 
 
@@ -83,9 +89,3 @@ const findConstrainedWordsFlow = ai.defineFlow(
     return output!;
   }
 );
-
-// Helper for handlebars to show 1-based index
-import handlebars from 'handlebars';
-handlebars.registerHelper('add', function(a: number, b: number) {
-    return a + b;
-});
