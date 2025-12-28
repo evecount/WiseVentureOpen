@@ -138,10 +138,11 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                     {Array.from({ length: word.length }).map((_, i) => {
                         const cellId = word.coordinates[i] || null;
                         const notConstraint = cellId ? lockedCells[cellId] : null;
+                        const solvedLetter = word.solution[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
                             <div className="flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl text-black">
-                              {word.solution[i] || ''}
+                              {solvedLetter}
                             </div>
                             <div className="text-[9px] font-mono uppercase text-muted-foreground">
                                 {cellId || '--'}
