@@ -132,14 +132,10 @@ export default function BOB1Page() {
 
     const handleStart = async () => {
         setIsAnalyzing(true);
-        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver for 10-letter words...` }]);
+        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver for Word #10...` }]);
 
-        const tenLetterWords = words.filter(w => w.length === 10);
-        const word10 = tenLetterWords.find(w => w.id === 10);
-        const otherTenLetterWords = tenLetterWords.filter(w => w.id !== 10);
-
-        // Process Word 10 first, then the others
-        const wordsToProcess = [word10, ...otherTenLetterWords].filter(Boolean);
+        const word10 = words.find(w => w.id === 10);
+        const wordsToProcess = [word10].filter(Boolean);
 
         for (const word of wordsToProcess) {
             if (!word) continue;
@@ -148,7 +144,7 @@ export default function BOB1Page() {
 
             try {
                 const cellsForWord = wordIdToCells[word.id] || [];
-                let constraints = cellsForWord.reduce((acc, cell, index) => {
+                const constraints = cellsForWord.reduce((acc, cell, index) => {
                     if (lockedCells[cell]) {
                         const existingConstraint = acc.find(c => c.index === index);
                         if (existingConstraint) {
@@ -162,32 +158,11 @@ export default function BOB1Page() {
                     return acc;
                 }, [] as { index: number; not: string[] }[]);
 
-                let letterRelationships: { indexA: number; indexB: number }[] | undefined = undefined;
-
-                // Word 10 specific, more complex constraints
-                if (word.id === 10) {
-                    // Helper to add a negative constraint if it doesn't already exist from lockedCells
-                    const addConstraint = (index: number, letter: string) => {
-                        const constraint = constraints.find(c => c.index === index);
-                        if (constraint) {
-                            if (!constraint.not.includes(letter)) constraint.not.push(letter);
-                        } else {
-                            constraints.push({ index, not: [letter] });
-                        }
-                    };
-                    
-                    // The second (index 1) and tenth (index 9) letters are not 'Z'.
-                    addConstraint(1, 'Z');
-                    addConstraint(9, 'Z');
-
-                    // The third (index 2) and fourth (index 3) letters are not 'G'.
-                    addConstraint(2, 'G');
-                    addConstraint(3, 'G');
-
-                    // The third and fourth letters are the same.
-                    letterRelationships = [{ indexA: 2, indexB: 3 }];
-                }
-
+                // For Word #10, the 2nd/10th letters repeat, and the 3rd/4th letters repeat.
+                const letterRelationships = [
+                    { indexA: 1, indexB: 9 }, // 2nd and 10th letters are the same
+                    { indexA: 2, indexB: 3 }, // 3rd and 4th letters are the same
+                ];
 
                 const pattern = word.solution.map(l => l || '_').join('');
 
@@ -266,9 +241,14 @@ export default function BOB1Page() {
                         </CardHeader>
                         <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
                            <p>
-                                This brute-force method intelligently prioritizes words with the highest number of "NOT" constraints. It calls a robust AI model, instructing it to be meticulous and consider a wide vocabulary (including informal words) to find all possible English words that fit the pattern and negative constraints.
+                               This version of the brute-force method focuses exclusively on **Word #10**. It applies all known negative constraints and uses the `letterRelationships` capability to enforce complex structural rules.
                            </p>
-                           <p><strong>v2 Update:</strong> The AI flow now supports defining relationships between letters (e.g., index 2 must equal index 3). This is currently hardcoded for Word #10 to test the new logic.</p>
+                           <p><strong>Current Logic for Word #10:</strong>
+                                <ul>
+                                    <li>The 2nd letter must be the same as the 10th letter.</li>
+                                    <li>The 3rd letter must be the same as the 4th letter.</li>
+                                </ul>
+                           </p>
                         </CardContent>
                     </Card>
                     <Card>
@@ -342,5 +322,7 @@ export default function BOB1Page() {
             </div>
         </div>
     );
+
+    
 
     
