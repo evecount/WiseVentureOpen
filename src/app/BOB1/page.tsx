@@ -94,7 +94,7 @@ interface LogEntry {
     wordCount?: number;
 }
 
-const ALGORITHM_ID = "BOB1.1";
+const ALGORITHM_ID = "BOB2";
 
 export default function BOB1Page() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -241,7 +241,7 @@ export default function BOB1Page() {
                                 </CardTitle>
                                 <CardDescription>The current logic driving the BOB1 solver.</CardDescription>
                             </div>
-                             <Badge variant="outline">v1.1</Badge>
+                             <Badge variant="outline">v2</Badge>
                         </CardHeader>
                         <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
                            <p>
