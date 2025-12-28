@@ -122,26 +122,26 @@ export default function BOB1Page() {
         setIsAnalyzing(true);
         setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Interlocking Word Solver...` }]);
 
-        const word1 = words.find(w => w.id === 10);
-        const word2 = words.find(w => w.id === 14);
+        const word10 = words.find(w => w.id === 10);
+        const word14 = words.find(w => w.id === 14);
 
-        if (!word1 || !word2) {
+        if (!word10 || !word14) {
             appendLog({ type: 'error', message: 'Could not find Word #10 or Word #14 in data.' });
             setIsAnalyzing(false);
             return;
         }
 
-        appendLog({ type: 'info', message: 'Analyzing Word #10 (as Word 1) and Word #14 (as Word 2).' });
+        appendLog({ type: 'info', message: 'Analyzing Word #10 and Word #14.' });
 
         try {
-            const word1Data = getWordConstraints(word1);
-            const word2Data = getWordConstraints(word2);
+            const word10Data = getWordConstraints(word10);
+            const word14Data = getWordConstraints(word14);
 
             const result = await solveInterlockingWords({
-                word1_pattern: word1Data.pattern as string & { length: 10 },
-                word1_constraints: word1Data.constraints,
-                word2_pattern: word2Data.pattern as string & { length: 5 },
-                word2_constraints: word2Data.constraints,
+                word1_pattern: word10Data.pattern as string & { length: 10 },
+                word1_constraints: word10Data.constraints,
+                word2_pattern: word14Data.pattern as string & { length: 5 },
+                word2_constraints: word14Data.constraints,
             });
 
             if (result.solutions.length > 0) {
@@ -207,12 +207,12 @@ export default function BOB1Page() {
                         </CardHeader>
                         <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
                            <p>
-                               This version of the solver focuses on finding an interlocking pair of words: a 10-letter **Word 1** and a 5-letter **Word 2**. It uses the `solveInterlockingWords` AI flow.
+                               This version of the solver focuses on finding an interlocking pair of words: a 10-letter **Word #10** and a 5-letter **Word #14**. It uses the `solveInterlockingWords` AI flow.
                            </p>
                            <strong>Current Logic:</strong>
                            <ul>
-                                <li>Word 1 (10 letters): Based on Word #10 from the grid.</li>
-                                <li>Word 2 (5 letters): Based on Word #14 from the grid.</li>
+                                <li>Word #10 (10 letters): Based on Word #10 from the grid.</li>
+                                <li>Word #14 (5 letters): Based on Word #14 from the grid.</li>
                                 <li>The AI attempts to find solution pairs that satisfy all the complex rules defined in the "Interlocking Word Logic Table".</li>
                            </ul>
                         </CardContent>
@@ -289,3 +289,5 @@ export default function BOB1Page() {
         </div>
     );
 }
+
+    
