@@ -133,7 +133,7 @@ function EliminationGrid() {
 
                 let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
                 if (isWorkingCell) {
-                  cellColor = notConstraint ? 'bg-accent/20' : 'bg-white';
+                  cellColor = notConstraint ? 'bg-accent' : 'bg-white';
                 }
 
                 return (
@@ -410,8 +410,3 @@ export default function CypherPage() {
     </div>
   );
 }
-
-    
-
-    
-
