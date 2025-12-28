@@ -49,7 +49,7 @@ const prompt = ai.definePrompt({
 
 Think step-by-step and validate each rule meticulously.
 
-**Rules for Word 1 (10 letters):**
+**Rules for Word 1 (MUST be 10 letters):**
 The perfect form of Word 1 is: [L1][K][L3][L3][L5][L6][L7][L8][L9][K]
 
 1.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"** (represented as K).
@@ -62,7 +62,7 @@ The perfect form of Word 1 is: [L1][K][L3][L3][L5][L6][L7][L8][L9][K]
     - The letter at index {{index}} cannot be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 
-**Rules for Word 2 (5 letters):**
+**Rules for Word 2 (MUST be 5 letters):**
 1.  **The Link:** The 3rd letter of Word 2 must be the same as the **"Key"** from Word 1.
 2.  **Symmetry:** The 2nd and 5th letters must be identical. This is the **"Alpha"**.
 3.  **Exclusion:** The letters at positions 1, 3, and 4 must NOT be the **"Alpha"** letter.
