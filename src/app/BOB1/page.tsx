@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Card,
@@ -10,12 +10,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Bot, LoaderCircle, Terminal, GitBranch, Lock } from 'lucide-react';
-import { findConstrainedWords } from '@/ai/flows/find-constrained-words';
+import { solveInterlockingWords } from '@/ai/flows/solve-interlocking-words';
 import { words, lockedCells } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import type { Word } from '@/lib/types';
 
 // This logic generates a map of Word ID -> Array of its cell IDs
 const wordIdToCells = (() => {
@@ -77,24 +78,36 @@ const wordIdToCells = (() => {
     return map;
 })();
 
-const allPuzzleCells: string[] = Array.from(new Set(Object.values(wordIdToCells).flat())).sort((a, b) => {
-    const aMatch = a.match(/([a-z]+)(\d+)/);
-    const bMatch = b.match(/([a-z]+)(\d+)/);
-    if (!aMatch || !bMatch) return 0;
-    const [, aLetter, aNumStr] = aMatch;
-    const [, bLetter, bNumStr] = bMatch;
-    if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
-    return parseInt(aNumStr, 10) - parseInt(bNumStr, 10);
-});
-
 interface LogEntry {
     type: 'info' | 'error' | 'success' | 'system';
     message: string;
-    wordId?: number;
-    wordCount?: number;
 }
 
-const ALGORITHM_ID = "BOB1.2";
+const ALGORITHM_ID = "BOB_INTERLOCK_V1";
+
+const getWordConstraints = (word: Word | undefined) => {
+    if (!word) {
+        return { pattern: '', constraints: [] };
+    }
+    const cellsForWord = wordIdToCells[word.id] || [];
+    const constraints = cellsForWord.reduce((acc, cell, index) => {
+        if (lockedCells[cell]) {
+            const existingConstraint = acc.find(c => c.index === index);
+            if (existingConstraint) {
+                if (!existingConstraint.not.includes(lockedCells[cell])) {
+                    existingConstraint.not.push(lockedCells[cell]);
+                }
+            } else {
+                acc.push({ index, not: [lockedCells[cell]] });
+            }
+        }
+        return acc;
+    }, [] as { index: number; not: string[] }[]);
+
+    const pattern = word.solution.map(l => l || '_').join('');
+    return { pattern, constraints };
+};
+
 
 export default function BOB1Page() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -105,100 +118,56 @@ export default function BOB1Page() {
         setLog(prev => [...prev, entry]);
     };
 
-    const saveResults = (wordId: number, foundWords: string[]) => {
-        try {
-            const allResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
-            if (!allResults[ALGORITHM_ID]) {
-                allResults[ALGORITHM_ID] = {};
-            }
-            if (!allResults[ALGORITHM_ID][wordId]) {
-                allResults[ALGORITHM_ID][wordId] = [];
-            }
-
-            const newRun = {
-                timestamp: Date.now(),
-                words: foundWords,
-            };
-
-            allResults[ALGORITHM_ID][wordId].push(newRun);
-
-            localStorage.setItem('algorithmResults', JSON.stringify(allResults));
-        } catch (e) {
-            console.error("Failed to save to localStorage", e);
-        }
-    };
-
-
     const handleStart = async () => {
         setIsAnalyzing(true);
-        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver for Word #10...` }]);
+        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Interlocking Word Solver...` }]);
 
-        const wordsToProcess = words.filter(w => w.id === 10);
+        const word1 = words.find(w => w.id === 10);
+        const word2 = words.find(w => w.id === 2);
 
-        for (const word of wordsToProcess) {
-            if (!word) continue;
+        if (!word1 || !word2) {
+            appendLog({ type: 'error', message: 'Could not find Word #10 or Word #2 in data.' });
+            setIsAnalyzing(false);
+            return;
+        }
 
-            appendLog({ type: 'info', message: `Analyzing Word #${word.id} (Length: ${word.length})`, wordId: word.id });
+        appendLog({ type: 'info', message: 'Analyzing Word #10 (as Word 1) and Word #2 (as Word 2).' });
 
-            try {
-                const cellsForWord = wordIdToCells[word.id] || [];
-                const constraints = cellsForWord.reduce((acc, cell, index) => {
-                    if (lockedCells[cell]) {
-                        const existingConstraint = acc.find(c => c.index === index);
-                        if (existingConstraint) {
-                            if (!existingConstraint.not.includes(lockedCells[cell])) {
-                                existingConstraint.not.push(lockedCells[cell]);
-                            }
-                        } else {
-                            acc.push({ index, not: [lockedCells[cell]] });
-                        }
-                    }
-                    return acc;
-                }, [] as { index: number; not: string[] }[]);
+        try {
+            const word1Data = getWordConstraints(word1);
+            const word2Data = getWordConstraints(word2);
 
-                const letterRelationships = [
-                    { indexA: 1, indexB: 9 }, // 2nd and 10th letters are the same
-                    { indexA: 2, indexB: 3 }, // 3rd and 4th letters are the same
-                ];
+            const result = await solveInterlockingWords({
+                word1_pattern: word1Data.pattern as string & { length: 10 },
+                word1_constraints: word1Data.constraints,
+                word2_pattern: word2Data.pattern as string & { length: 5 },
+                word2_constraints: word2Data.constraints,
+            });
 
-                const pattern = word.solution.map(l => l || '_').join('');
-
-                const result = await findConstrainedWords({
-                    length: word.length,
-                    pattern,
-                    constraints,
-                    letterRelationships,
+            if (result.solutions.length > 0) {
+                const solutionPairs = result.solutions.map(s => `{${s.word1}, ${s.word2}}`).join(', ');
+                appendLog({
+                    type: 'success',
+                    message: `Found ${result.solutions.length} solution pair(s): ${solutionPairs}`,
                 });
-
-                if (result.words.length > 0) {
-                    saveResults(word.id, result.words);
-                    appendLog({
-                        type: 'success',
-                        message: `Found ${result.words.length} candidates: ${result.words.slice(0, 50).join(', ')}${result.words.length > 50 ? '...' : ''}`,
-                        wordId: word.id,
-                        wordCount: result.words.length
-                    });
-                } else {
-                     appendLog({
-                        type: 'info',
-                        message: `No words found for Word #${word.id}.`,
-                        wordId: word.id,
-                        wordCount: 0
-                    });
-                }
-
-            } catch (e: any) {
-                console.error(e);
-                const errorMessage = e.message || 'An unknown error occurred.';
-                appendLog({ type: 'error', message: `Error analyzing Word #${word.id}: ${errorMessage}`, wordId: word.id });
-                toast({
-                    variant: "destructive",
-                    title: `AI Error for Word #${word.id}`,
-                    description: "Could not find words. Check API key and console.",
+            } else {
+                 appendLog({
+                    type: 'info',
+                    message: `No interlocking solution pairs found.`,
                 });
             }
-             await new Promise(resolve => setTimeout(resolve, 500));
+
+        } catch (e: any) {
+            console.error(e);
+            const errorMessage = e.message || 'An unknown error occurred.';
+            appendLog({ type: 'error', message: `Error during analysis: ${errorMessage}` });
+            toast({
+                variant: "destructive",
+                title: `AI Error`,
+                description: "Could not solve. Check API key and console.",
+            });
         }
+         await new Promise(resolve => setTimeout(resolve, 500));
 
         appendLog({ type: 'system', message: 'Analysis complete.' });
         setIsAnalyzing(false);
@@ -216,10 +185,10 @@ export default function BOB1Page() {
         <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
             <header>
                 <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
-                BOB1: Brute-Force Solver
+                BOB: Interlocking Word Solver
                 </h1>
                 <p className="text-sm text-muted-foreground">
-                An intelligent brute-force approach to the cypher, prioritizing by constraints.
+                An AI-powered solver that finds word pairs based on complex structural and relational rules.
                 </p>
             </header>
             
@@ -232,18 +201,19 @@ export default function BOB1Page() {
                                     <GitBranch className="h-5 w-5" />
                                    Algorithm Version
                                 </CardTitle>
-                                <CardDescription>The current logic driving the BOB1 solver.</CardDescription>
+                                <CardDescription>The current logic driving the interlocking solver.</CardDescription>
                             </div>
-                             <Badge variant="outline">v2</Badge>
+                             <Badge variant="outline">v3 (Interlock)</Badge>
                         </CardHeader>
                         <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
                            <p>
-                               This version of the brute-force method focuses exclusively on **Word #10**. It applies all known negative constraints and uses the `letterRelationships` capability to enforce complex structural rules.
+                               This version of the solver focuses on finding an interlocking pair of words: a 10-letter **Word 1** and a 5-letter **Word 2**. It uses the `solveInterlockingWords` AI flow.
                            </p>
-                           <strong>Current Logic for Word #10:</strong>
+                           <strong>Current Logic:</strong>
                            <ul>
-                                <li>The 2nd letter must be the same as the 10th letter.</li>
-                                <li>The 3rd letter must be the same as the 4th letter.</li>
+                                <li>Word 1 (10 letters): Based on Word #10 from the grid.</li>
+                                <li>Word 2 (5 letters): Based on Word #2 from the grid.</li>
+                                <li>The AI attempts to find solution pairs that satisfy all the complex rules defined in the "Interlocking Word Logic Table".</li>
                            </ul>
                         </CardContent>
                     </Card>
@@ -267,7 +237,7 @@ export default function BOB1Page() {
                                 ) : (
                                     <>
                                         <Bot className="mr-2" />
-                                        Start Brute-Force Algorithm
+                                        Start Interlocking Solver
                                     </>
                                 )}
                             </Button>
@@ -275,7 +245,7 @@ export default function BOB1Page() {
                                 {log.map((entry, index) => (
                                     <div key={index} className="flex items-start gap-3">
                                         <span className="text-muted-foreground">
-                                            {entry.wordId ? `W${entry.wordId.toString().padStart(2,'0')}:` : 'SYS:'}
+                                           SYS:
                                         </span>
                                         <p className={
                                             entry.type === 'error' ? 'text-destructive' :
@@ -318,8 +288,4 @@ export default function BOB1Page() {
             </div>
         </div>
     );
-
-    
-
-    
-
+}
