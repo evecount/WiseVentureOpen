@@ -9,7 +9,7 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { Bot, LoaderCircle, Terminal, TriangleAlert, BookLock } from 'lucide-react';
+import { Bot, LoaderCircle, Terminal, TriangleAlert, BookLock, Binary, GitBranch } from 'lucide-react';
 import { findConstrainedWords } from '@/ai/flows/find-constrained-words';
 import { words, lockedCells } from '@/lib/data';
 import { useToast } from '@/hooks/use-toast';
@@ -173,7 +173,10 @@ export default function BOB1Page() {
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <Card>
         <CardHeader>
-          <CardTitle>BOB1: Brute-Force Solver</CardTitle>
+          <CardTitle className="flex items-center gap-2">
+            <Binary className="h-5 w-5" />
+            BOB1: Brute-Force Solver
+          </CardTitle>
           <CardDescription>
             An algorithmic approach to solve the cypher by iterating through possibilities based on known constraints like word length and locked cells.
           </CardDescription>
@@ -187,6 +190,14 @@ export default function BOB1Page() {
             )}
             <span>{isRunning ? 'Algorithm Running...' : 'Start Brute-Force Algorithm'}</span>
           </Button>
+
+          <Alert className="mt-6">
+            <GitBranch className="h-4 w-4" />
+            <AlertTitle>Algorithm v1.0</AlertTitle>
+            <AlertDescription>
+                A brute-force approach that prioritizes words with the highest number of 'NOT' constraints. It uses an AI model to find all possible English words that fit the known length, pattern, and negative constraints for each prioritized word.
+            </AlertDescription>
+          </Alert>
 
           <div className="mt-6">
             <h3 className="flex items-center gap-2 text-lg font-semibold">
@@ -202,13 +213,15 @@ export default function BOB1Page() {
                     </AlertDescription>
                 </Alert>
             )}
-            <div className="mt-2 h-64 overflow-y-auto rounded-lg bg-muted p-4 font-mono text-sm text-muted-foreground">
-              {logOutput.length > 0 ? (
-                logOutput.map((line, index) => <p key={index}>&gt; {line}</p>)
-              ) : (
-                <p>&gt; Waiting for algorithm to start...</p>
-              )}
-            </div>
+            <ScrollArea className="h-64">
+              <div className="mt-2 rounded-lg bg-muted p-4 font-mono text-sm text-muted-foreground">
+                {logOutput.length > 0 ? (
+                  logOutput.map((line, index) => <p key={index}>&gt; {line}</p>)
+                ) : (
+                  <p>&gt; Waiting for algorithm to start...</p>
+                )}
+              </div>
+            </ScrollArea>
           </div>
         </CardContent>
       </Card>
@@ -248,3 +261,5 @@ export default function BOB1Page() {
     </div>
   );
 }
+
+    
