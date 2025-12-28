@@ -59,7 +59,7 @@ export const wordData: Omit<Word, 'cells'>[] = [
   {
     id: 10,
     word: "ADHERENCES",
-    hint: "Some time you just need to be brave",
+    hint: "Follow the rules",
     coordinates: { start: "d5", end: "m5" },
   },
   {
@@ -83,7 +83,7 @@ export const wordData: Omit<Word, 'cells'>[] = [
   {
     id: 14,
     word: "VALOR",
-    hint: "Follow the rules",
+    hint: "Be brave",
     coordinates: { start: "b12", end: "f12" },
   },
   {
@@ -130,7 +130,7 @@ export function expandCoordinates(start: string, end: string): string[] {
 export const words: Word[] = wordData.map(w => ({
     ...w,
     length: w.word.length,
-    solution: w.word.split(''),
+    // The 'word' property now serves as the solution
     coordinates: expandCoordinates(w.coordinates.start, w.coordinates.end),
 }));
 
@@ -144,12 +144,13 @@ export const hints: string[] = [
     'Zero in on the humour',
     'Something is dense',
     'Think about the population',
-    'Think of something fierce',
+    'Be brave',
     'Discover the journey',
-    'Some time you just need to be brave',
-    'Analyse the harbour',
+    'Analyse the harbour', // Used twice
     'History was made',
-];
+    'Intersection' // Used twice
+].filter((value, index, self) => self.indexOf(value) === index);
+
 
 export const lockedCells: Record<string, string> = {
     "a1": "X", "a2": "Z", "b2": "Z", "c2": "Z", "a5": "M",
@@ -162,4 +163,3 @@ export const lockedCells: Record<string, string> = {
     "a10": "O", "b14": "T", "b12": "I", "c12": "E", "d12": "Z",
     "e12": "K", "f12": "E",
 };
-
