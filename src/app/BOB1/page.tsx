@@ -172,20 +172,25 @@ export default function BOB1Page() {
                 let letterRelationships: { indexA: number; indexB: number }[] | undefined = undefined;
 
                 if (word.id === 10) {
-                    // Specific constraints for Word #10
-                    // The second letter (index 1) is not 'Z'. We already have a lock for this, but let's be explicit.
-                    const constraintForIndex1 = constraints.find(c => c.index === 1);
-                    if (constraintForIndex1) {
-                        if (!constraintForIndex1.not.includes('Z')) constraintForIndex1.not.push('Z');
-                    } else {
-                        constraints.push({ index: 1, not: ['Z'] });
-                    }
+                    // Helper to add a negative constraint
+                    const addConstraint = (index: number, letter: string) => {
+                        const constraint = constraints.find(c => c.index === index);
+                        if (constraint) {
+                            if (!constraint.not.includes(letter)) constraint.not.push(letter);
+                        } else {
+                            constraints.push({ index, not: [letter] });
+                        }
+                    };
+                    
+                    // The second (index 1) and tenth (index 9) letters are not 'Z'.
+                    addConstraint(1, 'Z');
+                    addConstraint(9, 'Z');
 
-                    // The third and fourth letters are not 'G'
-                     constraints.push({ index: 2, not: ['G'] });
-                     constraints.push({ index: 3, not: ['G'] });
+                    // The third (index 2) and fourth (index 3) letters are not 'G'.
+                    addConstraint(2, 'G');
+                    addConstraint(3, 'G');
 
-                    // The third and fourth letters are the same
+                    // The third and fourth letters are the same.
                     letterRelationships = [{ indexA: 2, indexB: 3 }];
                 }
 
