@@ -119,7 +119,6 @@ export function expandCoordinates(start: string, end: string): string[] {
             cells.push(`${String.fromCharCode(col)}${startRow}`);
         }
     } else {
-        // For now, we only support horizontal and vertical lines
         console.error("Diagonal word paths are not supported.");
         return [start.toLowerCase()];
     }
@@ -134,7 +133,7 @@ export const words: Word[] = wordData.map(w => ({
 }));
 
 
-export const hints: string[] = wordData.map(w => w.hint).filter((value, index, self) => self.indexOf(value) === index);
+export const hints: string[] = Array.from(new Set(wordData.map(w => w.hint)));
 
 
 export const lockedCells: Record<string, string> = {
