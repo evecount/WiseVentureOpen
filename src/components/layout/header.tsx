@@ -1,15 +1,36 @@
 
 "use client";
 import Link from "next/link";
-import { Puzzle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Puzzle, Bot, DatabaseZap } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { cn } from "@/lib/utils";
+
+const navLinks = [
+    { href: "/", label: "Grid", icon: Puzzle },
+    { href: "/BOB1", label: "BOB1", icon: Bot },
+    { href: "/BOB2", label: "BOB2", icon: DatabaseZap },
+];
 
 export function AppHeader() {
+  const pathname = usePathname();
   return (
     <header className="sticky top-0 z-10 flex h-14 items-center gap-4 border-b bg-card px-4 sm:px-6">
-      <Link href="/" className="flex items-center gap-2 font-semibold">
+      <Link href="/" className="flex items-center gap-2 font-semibold mr-4">
         <Puzzle className="h-6 w-6 text-primary" />
-        <span className="">Cypher Master</span>
+        <span className="hidden sm:inline-block">Cypher Master</span>
       </Link>
+
+      <nav className="flex items-center gap-2">
+        {navLinks.map((link) => (
+             <Button asChild key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} size="sm">
+                <Link href={link.href}>
+                    <link.icon className="h-4 w-4" />
+                    <span className="hidden sm:inline-block">{link.label}</span>
+                </Link>
+             </Button>
+        ))}
+      </nav>
     </header>
   );
 }
