@@ -13,10 +13,10 @@ export const words: Word[] = [
     { id: 9, length: 10, solution: ['I', 'N', 'N', 'O', 'V', 'A', 'T', 'I', 'O', 'N'], solves: [] },
     { id: 10, length: 10, solution: ['A', 'D', 'H', 'E', 'R', 'E', 'N', 'C', 'E', 'S'], solves: [] },
     { id: 11, length: 8, solution: ['C', 'I', 'T', 'I', 'Z', 'E', 'N', 'S'], solves: [] },
-    { id: 12, length: 3, solution: ['', '', ''], solves: [] },
+    { id: 12, length: 3, solution: ['W', 'I', 'T'], solves: [] },
     { id: 13, length: 4, solution: ['P', 'I', 'E', 'R'], solves: [] },
     { id: 14, length: 5, solution: ['V', 'A', 'L', 'O', 'R'], solves: [] },
-    { id: 15, length: 2, solution: ['', ''], solves: [] },
+    { id: 15, length: 2, solution: ['O', 'N'], solves: [] },
 ];
 
 export const hints: string[] = [
