@@ -241,10 +241,10 @@ export default function BOB1Page() {
                                This version of the brute-force method focuses exclusively on **Word #10**. It applies all known negative constraints and uses the `letterRelationships` capability to enforce complex structural rules.
                            </p>
                            <strong>Current Logic for Word #10:</strong>
-                           
+                           <ul>
                                 <li>The 2nd letter must be the same as the 10th letter.</li>
                                 <li>The 3rd letter must be the same as the 4th letter.</li>
-                           
+                           </ul>
                         </CardContent>
                     </Card>
                     <Card>
@@ -322,3 +322,4 @@ export default function BOB1Page() {
     
 
     
+
