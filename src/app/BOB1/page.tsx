@@ -94,7 +94,7 @@ interface LogEntry {
     wordCount?: number;
 }
 
-const ALGORITHM_ID = "BOB2";
+const ALGORITHM_ID = "BOB1.2";
 
 export default function BOB1Page() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
