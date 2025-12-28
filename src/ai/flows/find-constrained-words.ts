@@ -47,6 +47,11 @@ const prompt = ai.definePrompt({
   name: 'findConstrainedWordsPrompt',
   input: {schema: FindConstrainedWordsInputSchema},
   output: {schema: FindConstrainedWordsOutputSchema},
+  customize: (handlebars) => {
+    handlebars.registerHelper('add', function (a, b) {
+      return a + b;
+    });
+  },
   prompt: `You are a meticulous and comprehensive English vocabulary expert, assisting a user in solving a word puzzle. Your primary function is to generate an exhaustive list of all possible English words that strictly adhere to a given set of rules.
 
 Your search must be thorough. Consider all forms of English words, including common, less common, and even informal words (like 'DOGGY'), as long as they are valid.
