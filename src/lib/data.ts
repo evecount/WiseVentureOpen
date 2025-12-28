@@ -11,11 +11,11 @@ export const wordData: Omit<Word, 'cells' | 'coordinates'> & { coordinates: { st
   { id: 7, word: "FAIRY", hint: "Children's books", coordinates: { start: "J7", end: "J11" } },
   { id: 8, word: "KEEL", hint: "Something is dense", coordinates: { start: "B2", end: "E2" } },
   { id: 9, word: "INNOVATION", hint: "History was made", coordinates: { start: "E3", end: "N3" } },
-  { id: 10, word: "ADHERENCES", hint: "Follow the rules", coordinates: { start: "D5", end: "M5" } },
+  { id: 10, word: "ADHERENCES", hint: "Be brave", coordinates: { start: "D5", end: "M5" } },
   { id: 11, word: "CITIZENS", hint: "The population", coordinates: { start: "E8", end: "L8" } },
   { id: 12, word: "WIT", hint: "Zero in on the humour", coordinates: { start: "A10", end: "C10" } },
   { id: 13, word: "PIER", hint: "Analyse the harbour", coordinates: { start: "G11", end: "J11" } },
-  { id: 14, word: "VALOR", hint: "Be brave", coordinates: { start: "B12", end: "F12" } },
+  { id: 14, word: "VALOR", hint: "Follow the rules", coordinates: { start: "B12", end: "F12" } },
   { id: 15, word: "ON", hint: "Intersection", coordinates: { start: "B14", end: "C14" } }
 ];
 
@@ -53,7 +53,7 @@ export function expandCoordinates(start: string, end: string): string[] {
 
 export const words: Word[] = wordData.map(w => ({
     ...w,
-    word: "", // All words start blank
+    word: w.word, // Show the solved words
     coordinates: expandCoordinates(w.coordinates.start, w.coordinates.end),
 }));
 
