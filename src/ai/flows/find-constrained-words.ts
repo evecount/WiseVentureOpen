@@ -63,7 +63,7 @@ Here are the rules for the words you need to find:
 3.  **Negative Constraints:**
 {{#if constraints.length}}
 {{#each constraints}}
-    - The letter at index {{index}} (the {{add index 1}}st/nd/rd/th letter) **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
+    - The letter at index {{index}} **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 {{else}}
     - There are no negative constraints.
@@ -71,7 +71,7 @@ Here are the rules for the words you need to find:
 4.  **Letter Relationships:**
 {{#if letterRelationships.length}}
 {{#each letterRelationships}}
-    - The letter at index {{indexA}} (the {{add indexA 1}}st/nd/rd/th letter) **must be identical** to the letter at index {{indexB}} (the {{add indexB 1}}st/nd/rd/th letter).
+    - The letter at index {{indexA}} **must be identical** to the letter at index {{indexB}}.
 {{/each}}
 {{else}}
     - There are no letter relationships.
@@ -83,9 +83,6 @@ Your Thought Process:
 3.  From that list of combinations, filter it down to include ONLY real, common English words that one would find in a standard dictionary.
 4.  Return the final list.
 `,
-  helpers: {
-      add: (a: number, b: number) => a + b,
-  }
 });
 
 
