@@ -68,7 +68,7 @@ function EliminationGrid() {
 
                 let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
                 if (isWorkingCell) {
-                  cellColor = notConstraint ? 'bg-accent/30' : 'bg-background';
+                  cellColor = notConstraint ? 'bg-destructive/20' : 'bg-background';
                 }
 
                 return (
@@ -81,7 +81,7 @@ function EliminationGrid() {
                     )}
                   >
                     {solvedLetter && (
-                       <span className="text-xl font-bold font-mono text-foreground">
+                       <span className="text-xl font-bold font-mono text-white">
                           {solvedLetter}
                         </span>
                     )}
@@ -124,13 +124,13 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                 className={cn(
                   'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
                   isSelected
-                    ? 'bg-accent text-accent-foreground'
+                    ? 'bg-blue-800 text-white'
                     : 'hover:bg-accent/50'
                 )}
                 onClick={() => onSelectWord(word)}
               >
                 <div className="flex items-center gap-4">
-                   <Badge variant={isSelected ? 'secondary' : 'secondary'} className={cn(isSelected && 'bg-black text-white')}>
+                   <Badge variant={isSelected ? 'secondary' : 'secondary'} className={cn(isSelected && 'bg-white text-black')}>
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
                   <div className="flex gap-1">
@@ -140,10 +140,10 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                         const solvedLetter = word.word[i] || '';
                         return (
                           <div key={i} className="flex flex-col items-center gap-0.5">
-                            <div className={cn("flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl", isSelected ? 'text-black' : 'text-foreground')}>
+                            <div className={cn("flex h-8 w-8 items-center justify-center border-b-2 border-primary font-mono text-xl", isSelected ? 'text-white' : 'text-foreground')}>
                               {solvedLetter}
                             </div>
-                            <div className={cn("text-[9px] font-mono uppercase", isSelected ? 'text-black/70' : 'text-muted-foreground')}>
+                            <div className={cn("text-[9px] font-mono uppercase", isSelected ? 'text-white/70' : 'text-muted-foreground')}>
                                 {cellId || '--'}
                             </div>
                             <div className={cn(
@@ -157,7 +157,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                     })}
                   </div>
                 </div>
-                <div className={cn("text-sm", isSelected ? 'text-black/70' : 'text-muted-foreground')}>
+                <div className={cn("text-sm", isSelected ? 'text-white/70' : 'text-muted-foreground')}>
                   {wordLength} letters
                 </div>
               </div>
