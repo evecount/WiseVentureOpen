@@ -3,19 +3,19 @@ import type { Word, GridCell } from './types';
 
 export const words: Word[] = [
     { id: 1, length: 5, solution: ['', '', '', '', ''], solves: [] },
-    { id: 2, length: 3, solution: ['R', 'E', 'D'], solves: [] },
+    { id: 2, length: 3, solution: ['', '', ''], solves: [] },
     { id: 3, length: 3, solution: ['', '', ''], solves: [] },
-    { id: 4, length: 9, solution: ['', '', '', '', '', 'D', '', '', ''], solves: [] },
+    { id: 4, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 5, length: 3, solution: ['', '', ''], solves: [] },
     { id: 6, length: 9, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 7, length: 5, solution: ['E', '', '', '', ''], solves: [] },
-    { id: 8, length: 4, solution: ['E', 'E', 'E', 'K'], solves: [] },
-    { id: 9, length: 10, solution: ['', 'D', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 10, length: 10, solution: ['', 'E', '', '', '', '', '', '', '', ''], solves: [] },
+    { id: 7, length: 5, solution: ['', '', '', '', ''], solves: [] },
+    { id: 8, length: 4, solution: ['', '', '', ''], solves: [] },
+    { id: 9, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
+    { id: 10, length: 10, solution: ['', '', '', '', '', '', '', '', '', ''], solves: [] },
     { id: 11, length: 8, solution: ['', '', '', '', '', '', '', '', ''], solves: [] },
-    { id: 12, length: 3, solution: ['', 'D', ''], solves: [] },
+    { id: 12, length: 3, solution: ['', '', ''], solves: [] },
     { id: 13, length: 4, solution: ['', '', '', ''], solves: [] },
-    { id: 14, length: 5, solution: ['', 'D', '', '', ''], solves: [] },
+    { id: 14, length: 5, solution: ['', '', '', ''], solves: [] },
     { id: 15, length: 2, solution: ['', ''], solves: [] },
 ];
 
@@ -76,8 +76,8 @@ export const lockedCells: Record<string, string> = {
     "b12": "I",
     "c12": "E",
     "d12": "Z",
-    "f12": "E",
     "e5": "Z",
+    "f12": "E",
 };
 
 
