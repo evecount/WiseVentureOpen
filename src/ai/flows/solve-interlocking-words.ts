@@ -91,11 +91,7 @@ const solveInterlockingWordsFlow = ai.defineFlow(
   },
   async (input) => {
     // We will ask the AI to generate a raw response, then we will validate it.
-    const llmResponse = await ai.generate({
-      prompt: prompt.compile(input),
-      // Ask for a more general JSON object, as the model struggles with the strict schema.
-      output: { schema: z.any() }, 
-    });
+    const llmResponse = await prompt(input, { output: { schema: z.any() } });
 
     const rawOutput = llmResponse.output();
 
