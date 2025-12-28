@@ -1,6 +1,7 @@
 
 import type { Word } from './types';
 
+// The final, solved master list of words and hints.
 export const wordData: Omit<Word, 'cells' | 'coordinates'> & { coordinates: { start: string, end: string }}[] = [
   { id: 1, word: "REIGN", hint: "Think of royalty", coordinates: { start: "A1", end: "A5" } },
   { id: 2, word: "RED", hint: "Observe the colour", coordinates: { start: "C1", end: "C3" } },
@@ -53,7 +54,7 @@ export function expandCoordinates(start: string, end: string): string[] {
 
 export const words: Word[] = wordData.map(w => ({
     ...w,
-    word: w.word,
+    word: w.word, // Use the solved word directly
     coordinates: expandCoordinates(w.coordinates.start, w.coordinates.end),
 }));
 
