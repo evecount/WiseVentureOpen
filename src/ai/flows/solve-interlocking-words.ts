@@ -52,8 +52,8 @@ Think step-by-step and validate each rule meticulously.
 
 **Rules for Word #10 (10 Letters):**
 1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{K}][L_3][L_3][L_5][L_6][L_7][L_8][L_9][\\mathbf{K}]$.
-2.  **Primary Rule (The Key):** The 2nd letter and the 10th letter must be identical. This is the **"Key"** (K).
-3.  **Secondary Rule (The Double):** The 3rd and 4th letters must be identical.
+2.  **The Key (K):** The 2nd letter and the 10th letter must be identical.
+3.  **The Double:** The 3rd and 4th letters must be identical.
 4.  **Distinct Set Rule:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
 5.  **Cross-Exclusion:** The letters in the "Distinct Set" ({L5, L7, L8, L9}) **MUST NOT** be the same as the "Key" letter (K) or the "Double" letter (L3).
 6.  **Constraint:** The word must be exactly 10 letters long.
@@ -66,7 +66,7 @@ Think step-by-step and validate each rule meticulously.
 **Rules for Word #14 (5 Letters):**
 1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{A}][\\mathbf{K}][L_4][\\mathbf{A}]$.
 2.  **The Link:** The 3rd letter of Word #14 must be the same as the **"Key"** (K) from Word #10.
-3.  **Symmetry (The Alpha):** The 2nd and 5th letters must be identical. This is the **"Alpha"** (A).
+3.  **Symmetry (The Alpha - A):** The 2nd and 5th letters must be identical.
 4.  **Exclusion Rule:** The letters at positions 1, 3, and 4 ({L1, K, L4}) must NOT be the **"Alpha"** letter (A).
 5.  **Cross-Exclusion Rule:** The "Key" (K) is the ONLY letter that Word #14 shares with Word #10.
 6.  **Constraint:** The word must be exactly 5 letters long, and its first letter (L1) must not be 'I'.
