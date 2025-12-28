@@ -9,7 +9,7 @@ export const wordData: Omit<Word, 'cells' | 'coordinates'> & { coordinates: { st
   { id: 5, word: "MAP", hint: "Discover the journey", coordinates: { start: "N1", end: "N3" } },
   { id: 6, word: "EXPANSION", hint: "Think about growth", coordinates: { start: "C6", end: "C14" } },
   { id: 7, word: "FAIRY", hint: "Children's books", coordinates: { start: "J7", end: "J11" } },
-  { id: 8, word: "KEEL", hint: "Something is dense", coordinates: { start: "B2", end: "E2" } },
+  { id: 8, word: "EEL", hint: "Something is dense", coordinates: { start: "A2", end: "D2" } },
   { id: 9, word: "INNOVATION", hint: "History was made", coordinates: { start: "E3", end: "N3" } },
   { id: 10, word: "ADHERENCES", hint: "Be brave", coordinates: { start: "D5", end: "M5" } },
   { id: 11, word: "CITIZENS", hint: "The population", coordinates: { start: "E8", end: "L8" } },
@@ -53,7 +53,7 @@ export function expandCoordinates(start: string, end: string): string[] {
 
 export const words: Word[] = wordData.map(w => ({
     ...w,
-    word: w.word, // Show the solved words
+    word: w.word,
     coordinates: expandCoordinates(w.coordinates.start, w.coordinates.end),
 }));
 
