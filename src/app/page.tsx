@@ -131,9 +131,9 @@ function EliminationGrid() {
                 const solvedLetter = solvedLettersMap[cellId];
 
                 let cellColor = 'bg-card-foreground/10'; // Default for non-puzzle cells
-                if (isWorkingCell) cellColor = 'bg-white';
-                if (notConstraint) cellColor = 'bg-destructive/20';
-                if (solvedLetter) cellColor = 'bg-accent/30';
+                if (isWorkingCell) {
+                  cellColor = notConstraint ? 'bg-muted' : 'bg-white';
+                }
 
                 return (
                   <div
