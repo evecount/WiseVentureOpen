@@ -52,10 +52,10 @@ Think step-by-step and validate each rule meticulously.
 
 **Rules for Word #10 (10 Letters):**
 1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{K}][L_3][L_3][L_5][L_6][L_7][L_8][L_9][\\mathbf{K}]$.
-2.  **The Key (K):** The 2nd letter and the 10th letter must be identical.
-3.  **The Double (L3):** The 3rd and 4th letters must be identical.
-4.  **Distinct Set:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
-5.  **Cross-Exclusion:** The letters in the "Distinct Set" ({L5, L7, L8, L9}) **MUST NOT** be the same as the "Key" letter (K) or the "Double" letter (L3).
+2.  **Primary Rule (The Bracket):** The 2nd letter and the 10th letter must be identical. This is the **"Key"** (K).
+3.  **Secondary Rule (The Double):** The 3rd and 4th letters must be identical.
+4.  **Exclusion Rule:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
+5.  **Cross-Exclusion:** The letters in the "Exclusion Rule" set ({L5, L7, L8, L9}) **MUST NOT** be the same as the "Key" letter (K) or the "Double" letter (L3).
 6.  **Constraint:** The word must be exactly 10 letters long.
 7.  **Pattern:** It must match the user-provided pattern "{{word1_pattern}}".
 8.  **Constraints:** It must adhere to these negative constraints:
