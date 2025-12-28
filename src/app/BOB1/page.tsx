@@ -155,7 +155,7 @@ export default function BOB1Page() {
 
             try {
                 const cellsForWord = wordIdToCells[word.id] || [];
-                const constraints = cellsForWord.reduce((acc, cell, index) => {
+                let constraints = cellsForWord.reduce((acc, cell, index) => {
                     if (lockedCells[cell]) {
                         const existingConstraint = acc.find(c => c.index === index);
                         if (existingConstraint) {
@@ -169,12 +169,34 @@ export default function BOB1Page() {
                     return acc;
                 }, [] as { index: number; not: string[] }[]);
 
+                let letterRelationships: { indexA: number; indexB: number }[] | undefined = undefined;
+
+                if (word.id === 10) {
+                    // Specific constraints for Word #10
+                    // The second letter (index 1) is not 'Z'. We already have a lock for this, but let's be explicit.
+                    const constraintForIndex1 = constraints.find(c => c.index === 1);
+                    if (constraintForIndex1) {
+                        if (!constraintForIndex1.not.includes('Z')) constraintForIndex1.not.push('Z');
+                    } else {
+                        constraints.push({ index: 1, not: ['Z'] });
+                    }
+
+                    // The third and fourth letters are not 'G'
+                     constraints.push({ index: 2, not: ['G'] });
+                     constraints.push({ index: 3, not: ['G'] });
+
+                    // The third and fourth letters are the same
+                    letterRelationships = [{ indexA: 2, indexB: 3 }];
+                }
+
+
                 const pattern = word.solution.map(l => l || '_').join('');
 
                 const result = await findConstrainedWords({
                     length: word.length,
                     pattern,
                     constraints,
+                    letterRelationships,
                 });
 
                 if (result.words.length > 0) {
@@ -247,6 +269,7 @@ export default function BOB1Page() {
                            <p>
                                 This brute-force method intelligently prioritizes words with the highest number of "NOT" constraints. It calls a robust AI model, instructing it to be meticulous and consider a wide vocabulary (including informal words) to find all possible English words that fit the pattern and negative constraints.
                            </p>
+                           <p><strong>v2 Update:</strong> The AI flow now supports defining relationships between letters (e.g., index 2 must equal index 3). This is currently hardcoded for Word #10 to test the new logic.</p>
                         </CardContent>
                     </Card>
                     <Card>
