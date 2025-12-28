@@ -87,6 +87,8 @@ const allPuzzleCells: string[] = Array.from(new Set(Object.values(wordIdToCells)
     return parseInt(aNumStr, 10) - parseInt(bNumStr, 10);
 });
 
+const ALGORITHM_ID = "BOB1";
+
 export default function BOB1Page() {
   const [isRunning, setIsRunning] = useState(false);
   const [logOutput, setLogOutput] = useState<string[]>([]);
@@ -95,6 +97,21 @@ export default function BOB1Page() {
 
   const log = (message: string) => {
     setLogOutput((prev) => [...prev, message]);
+  }
+
+  const saveResults = (wordId: number, words: string[]) => {
+    try {
+        const existingResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
+        if (!existingResults[ALGORITHM_ID]) {
+            existingResults[ALGORITHM_ID] = {};
+        }
+        existingResults[ALGORITHM_ID][wordId] = words;
+        localStorage.setItem('algorithmResults', JSON.stringify(existingResults));
+        log(`Saved ${words.length} results for Word #${wordId} to analysis page.`);
+    } catch (e) {
+        console.error("Failed to save results to localStorage", e);
+        log("Error: Could not save results to analysis page.");
+    }
   }
 
   const handleStartAlgorithm = async () => {
@@ -109,14 +126,28 @@ export default function BOB1Page() {
         };
 
         const sortedWords = [...words].sort((a, b) => {
-            return getConstraintCount(b) - getConstraintCount(a);
+            const aConstraints = getConstraintCount(a);
+            const bConstraints = getConstraintCount(b);
+            
+            // Prioritize by the sheer number of constraints
+            if (bConstraints !== aConstraints) {
+                return bConstraints - aConstraints;
+            }
+            
+            // If constraint count is equal, check for "100% constrained"
+            const aIsFull = aConstraints === a.length;
+            const bIsFull = bConstraints === b.length;
+            if (aIsFull && !bIsFull) return -1;
+            if (!aIsFull && bIsFull) return 1;
+
+            return 0; // Keep original order if equal
         });
 
         log('Prioritizing words with the most constraints.');
 
         for (const targetWord of sortedWords) {
             log(`-----`);
-            log(`Analyzing Word #${targetWord.id} (Constraints: ${getConstraintCount(targetWord)})...`);
+            log(`Analyzing Word #${targetWord.id} (Constraints: ${getConstraintCount(targetWord)} of ${targetWord.length})...`);
 
             const cellsForWord = wordIdToCells[targetWord.id] || [];
             const constraints = cellsForWord.reduce((acc, cell, index) => {
@@ -145,10 +176,13 @@ export default function BOB1Page() {
             });
 
             log(`AI found ${result.words.length} possible candidates for Word #${targetWord.id}.`);
-            if (result.words.length > 0 && result.words.length <= 50) {
-                log(`Candidates: ${result.words.join(', ')}`);
-            } else if (result.words.length > 50) {
-                log(`Candidates: ${result.words.slice(0, 50).join(', ')}... (and ${result.words.length - 50} more)`);
+            if (result.words.length > 0) {
+                 if (result.words.length <= 50) {
+                    log(`Candidates: ${result.words.join(', ')}`);
+                } else {
+                    log(`Candidates: ${result.words.slice(0, 50).join(', ')}... (and ${result.words.length - 50} more)`);
+                }
+                saveResults(targetWord.id, result.words);
             }
         }
         
