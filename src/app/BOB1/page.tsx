@@ -102,46 +102,43 @@ export default function BOB1Page() {
     setLogOutput(['Starting brute-force algorithm...']);
     setAiError(null);
 
-    const targetWord = words.find(w => w.id === 1);
-
-    if (!targetWord) {
-      log('Error: Could not find Word #1.');
-      setIsRunning(false);
-      return;
-    }
-
     try {
-        log(`Analyzing Word #${targetWord.id}...`);
+        for (const targetWord of words) {
+            log(`-----`);
+            log(`Analyzing Word #${targetWord.id}...`);
 
-        const cellsForWord = wordIdToCells[targetWord.id] || [];
-        const constraints = cellsForWord.reduce((acc, cell, index) => {
-            if (lockedCells[cell]) {
-            const existingConstraint = acc.find(c => c.index === index);
-            if (existingConstraint) {
-                if (!existingConstraint.not.includes(lockedCells[cell])) {
-                existingConstraint.not.push(lockedCells[cell]);
+            const cellsForWord = wordIdToCells[targetWord.id] || [];
+            const constraints = cellsForWord.reduce((acc, cell, index) => {
+                if (lockedCells[cell]) {
+                const existingConstraint = acc.find(c => c.index === index);
+                if (existingConstraint) {
+                    if (!existingConstraint.not.includes(lockedCells[cell])) {
+                    existingConstraint.not.push(lockedCells[cell]);
+                    }
+                } else {
+                    acc.push({ index, not: [lockedCells[cell]] });
                 }
-            } else {
-                acc.push({ index, not: [lockedCells[cell]] });
-            }
-            }
-            return acc;
-        }, [] as { index: number; not: string[] }[]);
-        
-        log(`Found ${constraints.length} cell constraints for Word #${targetWord.id}.`);
+                }
+                return acc;
+            }, [] as { index: number; not: string[] }[]);
+            
+            log(`Found ${constraints.length} cell constraints for Word #${targetWord.id}.`);
 
-        const pattern = targetWord.solution.map(l => l || '_').join('');
-        log(`Using pattern: ${pattern}`);
-        
-        const result = await findConstrainedWords({
-            length: targetWord.length,
-            pattern,
-            constraints,
-        });
+            const pattern = targetWord.solution.map(l => l || '_').join('');
+            log(`Using pattern: ${pattern}`);
+            
+            const result = await findConstrainedWords({
+                length: targetWord.length,
+                pattern,
+                constraints,
+            });
 
-        log(`AI found ${result.words.length} possible candidates for Word #${targetWord.id}.`);
-        if (result.words.length > 0) {
-            log(`Candidates: ${result.words.slice(0, 10).join(', ')}${result.words.length > 10 ? '...' : ''}`);
+            log(`AI found ${result.words.length} possible candidates for Word #${targetWord.id}.`);
+            if (result.words.length > 0 && result.words.length <= 50) {
+                log(`Candidates: ${result.words.join(', ')}`);
+            } else if (result.words.length > 50) {
+                log(`Candidates: ${result.words.slice(0, 50).join(', ')}... (and ${result.words.length - 50} more)`);
+            }
         }
         
     } catch (e: any) {
@@ -155,7 +152,8 @@ export default function BOB1Page() {
             description: "Could not find words. Check your API key and browser console.",
         });
     } finally {
-        log('Algorithm finished step 1.');
+        log('-----');
+        log('Algorithm finished.');
         setIsRunning(false);
     }
   };
@@ -239,3 +237,5 @@ export default function BOB1Page() {
     </div>
   );
 }
+
+    
