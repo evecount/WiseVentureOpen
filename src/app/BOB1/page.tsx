@@ -118,41 +118,37 @@ function BlankEliminationGrid() {
           {colLabels.map((colLabel) => {
             const cellId = `${colLabel}${rowLabel}`;
             const isWorkingCell = Object.values(wordIdToCells).flat().includes(cellId);
-            const isNotB = lockedCells[cellId] === 'B';
-            const isNotE = lockedCells[cellId] === 'E';
-            const isNotG = lockedCells[cellId] === 'G';
-            const isNotJ = lockedCells[cellId] === 'J';
-            const isNotK = lockedCells[cellId] === 'K';
-            const isNotM = lockedCells[cellId] === 'M';
-            const isNotN = lockedCells[cellId] === 'N';
-            const isNotO = lockedCells[cellId] === 'O';
-            const isNotQ = lockedCells[cellId] === 'Q';
-            const isNotT = lockedCells[cellId] === 'T';
-            const isNotU = lockedCells[cellId] === 'U';
-            const isNotV = lockedCells[cellId] === 'V';
-            const isNotX = lockedCells[cellId] === 'X';
-            const isNotZ = lockedCells[cellId] === 'Z';
+            const constraint = lockedCells[cellId];
+            
+            const getBackgroundColor = () => {
+                if (!isWorkingCell) return 'bg-card-foreground/10';
+                if (!constraint) return 'bg-white';
+    
+                switch(constraint) {
+                    case 'B': return 'bg-destructive';
+                    case 'E': return 'bg-destructive-bright';
+                    case 'G': return 'bg-primary';
+                    case 'J': return 'bg-accent';
+                    case 'K': return 'bg-lime-green-500';
+                    case 'M': return 'bg-dark-green-500';
+                    case 'N': return 'bg-light-green-500';
+                    case 'O': return 'bg-teal-500';
+                    case 'Q': return 'bg-sky-blue-500';
+                    case 'T': return 'bg-cyan-500';
+                    case 'U': return 'bg-dark-blue-500';
+                    case 'V': return 'bg-violet-500';
+                    case 'X': return 'bg-deep-purple-500';
+                    case 'Z': return 'bg-hot-pink-500';
+                    default: return 'bg-white';
+                }
+            }
 
             return (
               <div
                 key={cellId}
                 className={cn(
-                  'relative flex w-full items-center justify-center rounded-sm bg-card-foreground/10 aspect-square',
-                  isWorkingCell && 'bg-white',
-                  isNotB && 'bg-destructive',
-                  isNotE && 'bg-destructive-bright',
-                  isNotG && 'bg-primary',
-                  isNotJ && 'bg-accent',
-                  isNotK && 'bg-lime-green-500',
-                  isNotM && 'bg-dark-green-500',
-                  isNotN && 'bg-light-green-500',
-                  isNotO && 'bg-teal-500',
-                  isNotQ && 'bg-sky-blue-500',
-                  isNotT && 'bg-cyan-500',
-                  isNotU && 'bg-dark-blue-500',
-                  isNotV && 'bg-violet-500',
-                  isNotX && 'bg-deep-purple-500',
-                  isNotZ && 'bg-hot-pink-500'
+                  'relative flex w-full items-center justify-center rounded-sm aspect-square',
+                  getBackgroundColor()
                 )}
               >
                 {!isWorkingCell && (
@@ -246,5 +242,3 @@ export default function BOB1Page() {
     </div>
   );
 }
-
-    
