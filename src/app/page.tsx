@@ -409,5 +409,3 @@ export default function CypherPage() {
     </div>
   );
 }
-
-    
