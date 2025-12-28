@@ -60,15 +60,7 @@ Your output must NOT contain made-up words, proper nouns, abbreviations, or verb
 Here are the rules for the words you need to find:
 1.  **Length:** The word must be exactly {{length}} letters long.
 2.  **Pattern:** The word must match the pattern "{{pattern}}". Underscores (_) are wildcards for any letter.
-3.  **Negative Constraints:**
-{{#if constraints.length}}
-{{#each constraints}}
-    - The letter at index {{index}} **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
-{{/each}}
-{{else}}
-    - There are no negative constraints.
-{{/if}}
-4.  **Letter Relationships:**
+3.  **Letter Relationships:**
 {{#if letterRelationships.length}}
 {{#each letterRelationships}}
     - The letter at index {{indexA}} **must be identical** to the letter at index {{indexB}}.
@@ -76,12 +68,21 @@ Here are the rules for the words you need to find:
 {{else}}
     - There are no letter relationships.
 {{/if}}
+4.  **Negative Constraints:**
+{{#if constraints.length}}
+{{#each constraints}}
+    - The letter at index {{index}} **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
+{{/each}}
+{{else}}
+    - There are no negative constraints.
+{{/if}}
 
 Your Thought Process:
-1.  First, analyze all the rules: the required length, the known letters from the pattern, the letters that are forbidden at specific positions, and any letters that must be identical.
-2.  Generate all possible letter combinations that satisfy every single one of these structural rules.
-3.  From that list of combinations, filter it down to include ONLY real, common English words that one would find in a standard dictionary.
-4.  Return the final list.
+1.  First, analyze all the rules: the required length and the known letters from the pattern.
+2.  Then, generate all possible letter combinations that satisfy the primary structural rules, especially the letter relationships where letters must be identical.
+3.  Next, filter out any combinations that violate the negative constraints.
+4.  From that filtered list of combinations, do a final check to include ONLY real, common English words that one would find in a standard dictionary.
+5.  Return the final list of valid words.
 `,
 });
 
