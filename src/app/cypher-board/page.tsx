@@ -123,7 +123,7 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                 className={cn(
                   'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
                   selectedWord?.id === word.id
-                    ? 'bg-accent/80'
+                    ? 'bg-yellow-400 text-black'
                     : 'hover:bg-accent/50'
                 )}
                 onClick={() => onSelectWord(word)}
