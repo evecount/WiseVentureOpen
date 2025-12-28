@@ -105,7 +105,7 @@ export default function BOB1Page() {
     try {
         const getConstraintCount = (word: typeof words[0]) => {
             const cells = wordIdToCells[word.id] || [];
-            return cells.filter(cellId => lockedCells[cellId]).length;
+            return cells.filter(cellId => !!lockedCells[cellId]).length;
         };
 
         const sortedWords = [...words].sort((a, b) => {
@@ -261,5 +261,3 @@ export default function BOB1Page() {
     </div>
   );
 }
-
-    
