@@ -78,220 +78,88 @@ const wordIdToCells = (() => {
 })();
 
 const allPuzzleCells: string[] = Array.from(new Set(Object.values(wordIdToCells).flat())).sort((a, b) => {
-    const aMatch = a.match(/([a-z]+)(\d+)/);
-    const bMatch = b.match(/([a-z]+)(\d+)/);
-    if (!aMatch || !bMatch) return 0;
-    const [, aLetter, aNumStr] = aMatch;
-    const [, bLetter, bNumStr] = bMatch;
-    if (aLetter !== bLetter) return aLetter.localeCompare(bLetter);
-    return parseInt(aNumStr, 10) - parseInt(bNumStr, 10);
-});
+    const aMatch = a.match-child]:border-0", className)}
+    {...props}
+  />
+))
+TableBody.displayName = "TableBody"
 
-const ALGORITHM_ID = "BOB1";
+const TableFooter = React.forwardRef<
+  HTMLTableSectionElement,
+  React.HTMLAttributes<HTMLTableSectionElement>
+>(({ className, ...props }, ref) => (
+  <tfoot
+    ref={ref}
+    className={cn(
+      "border-t bg-muted/50 font-medium [&>tr]:last:border-b-0",
+      className
+    )}
+    {...props}
+  />
+))
+TableFooter.displayName = "TableFooter"
 
-export default function BOB1Page() {
-  const [isRunning, setIsRunning] = useState(false);
-  const [logOutput, setLogOutput] = useState<string[]>([]);
-  const [aiError, setAiError] = useState<string | null>(null);
-  const { toast } = useToast();
+const TableRow = React.forwardRef<
+  HTMLTableRowElement,
+  React.HTMLAttributes<HTMLTableRowElement>
+>(({ className, ...props }, ref) => (
+  <tr
+    ref={ref}
+    className={cn(
+      "border-b transition-colors hover:bg-muted/50 data-[state=selected]:bg-muted",
+      className
+    )}
+    {...props}
+  />
+))
+TableRow.displayName = "TableRow"
 
-  const log = (message: string) => {
-    setLogOutput((prev) => [...prev, message]);
-  }
+const TableHead = React.forwardRef<
+  HTMLTableCellElement,
+  React.ThHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <th
+    ref={ref}
+    className={cn(
+      "h-12 px-4 text-left align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0",
+      className
+    )}
+    {...props}
+  />
+))
+TableHead.displayName = "TableHead"
 
-  const saveResults = (wordId: number, words: string[]) => {
-    try {
-        const existingResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
-        if (!existingResults[ALGORITHM_ID]) {
-            existingResults[ALGORITHM_ID] = {};
-        }
-        existingResults[ALGORITHM_ID][wordId] = words;
-        localStorage.setItem('algorithmResults', JSON.stringify(existingResults));
-        log(`Saved ${words.length} results for Word #${wordId} to analysis page.`);
-    } catch (e) {
-        console.error("Failed to save results to localStorage", e);
-        log("Error: Could not save results to analysis page.");
-    }
-  }
+const TableCell = React.forwardRef<
+  HTMLTableCellElement,
+  React.TdHTMLAttributes<HTMLTableCellElement>
+>(({ className, ...props }, ref) => (
+  <td
+    ref={ref}
+    className={cn("p-4 align-middle [&:has([role=checkbox])]:pr-0", className)}
+    {...props}
+  />
+))
+TableCell.displayName = "TableCell"
 
-  const handleStartAlgorithm = async () => {
-    setIsRunning(true);
-    setLogOutput(['Starting brute-force algorithm...']);
-    setAiError(null);
+const TableCaption = React.forwardRef<
+  HTMLTableCaptionElement,
+  React.HTMLAttributes<HTMLTableCaptionElement>
+>(({ className, ...props }, ref) => (
+  <caption
+    ref={ref}
+    className={cn("mt-4 text-sm text-muted-foreground", className)}
+    {...props}
+  />
+))
+TableCaption.displayName = "TableCaption"
 
-    try {
-        const getConstraintCount = (word: typeof words[0]) => {
-            const cells = wordIdToCells[word.id] || [];
-            return cells.filter(cellId => !!lockedCells[cellId]).length;
-        };
-
-        const sortedWords = [...words].sort((a, b) => {
-            const aConstraints = getConstraintCount(a);
-            const bConstraints = getConstraintCount(b);
-            
-            // Prioritize by the sheer number of constraints
-            if (bConstraints !== aConstraints) {
-                return bConstraints - aConstraints;
-            }
-            
-            // If constraint count is equal, check for "100% constrained"
-            const aIsFull = aConstraints === a.length;
-            const bIsFull = bConstraints === b.length;
-            if (aIsFull && !bIsFull) return -1;
-            if (!aIsFull && bIsFull) return 1;
-
-            return 0; // Keep original order if equal
-        });
-
-        log('Prioritizing words with the most constraints.');
-
-        for (const targetWord of sortedWords) {
-            log(`-----`);
-            log(`Analyzing Word #${targetWord.id} (Constraints: ${getConstraintCount(targetWord)} of ${targetWord.length})...`);
-
-            const cellsForWord = wordIdToCells[targetWord.id] || [];
-            const constraints = cellsForWord.reduce((acc, cell, index) => {
-                if (lockedCells[cell]) {
-                const existingConstraint = acc.find(c => c.index === index);
-                if (existingConstraint) {
-                    if (!existingConstraint.not.includes(lockedCells[cell])) {
-                    existingConstraint.not.push(lockedCells[cell]);
-                    }
-                } else {
-                    acc.push({ index, not: [lockedCells[cell]] });
-                }
-                }
-                return acc;
-            }, [] as { index: number; not: string[] }[]);
-            
-            log(`Found ${constraints.length} cell constraints for Word #${targetWord.id}.`);
-
-            const pattern = targetWord.solution.map(l => l || '_').join('');
-            log(`Using pattern: ${pattern}`);
-            
-            const result = await findConstrainedWords({
-                length: targetWord.length,
-                pattern,
-                constraints,
-            });
-
-            log(`AI found ${result.words.length} possible candidates for Word #${targetWord.id}.`);
-            if (result.words.length > 0) {
-                 if (result.words.length <= 50) {
-                    log(`Candidates: ${result.words.join(', ')}`);
-                } else {
-                    log(`Candidates: ${result.words.slice(0, 50).join(', ')}... (and ${result.words.length - 50} more)`);
-                }
-                saveResults(targetWord.id, result.words);
-            }
-        }
-        
-    } catch (e: any) {
-        console.error(e);
-        const errorMessage = e.message || 'An unknown AI error occurred.';
-        setAiError(errorMessage);
-        log(`Error: Failed to get AI suggestions. ${errorMessage}`);
-        toast({
-            variant: "destructive",
-            title: "AI Error",
-            description: "Could not find words. Check your API key and browser console.",
-        });
-    } finally {
-        log('-----');
-        log('Algorithm finished.');
-        setIsRunning(false);
-    }
-  };
-
-  return (
-    <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Binary className="h-5 w-5" />
-            BOB1: Brute-Force Solver
-          </CardTitle>
-          <CardDescription>
-            An algorithmic approach to solve the cypher by iterating through possibilities based on known constraints like word length and locked cells.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Button onClick={handleStartAlgorithm} disabled={isRunning}>
-            {isRunning ? (
-              <LoaderCircle className="animate-spin" />
-            ) : (
-              <Bot />
-            )}
-            <span>{isRunning ? 'Algorithm Running...' : 'Start Brute-Force Algorithm'}</span>
-          </Button>
-
-          <Alert className="mt-6">
-            <GitBranch className="h-4 w-4" />
-            <AlertTitle>Algorithm v1.0</AlertTitle>
-            <AlertDescription>
-                A brute-force approach that prioritizes words with the highest number of 'NOT' constraints. It uses an AI model to find all possible English words that fit the known length, pattern, and negative constraints for each prioritized word.
-            </AlertDescription>
-          </Alert>
-
-          <div className="mt-6">
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-                <Terminal className="h-5 w-5" />
-                Algorithm Log
-            </h3>
-            {aiError && (
-                 <Alert variant="destructive" className="my-4">
-                    <TriangleAlert className="h-4 w-4" />
-                    <AlertTitle>AI Communication Error</AlertTitle>
-                    <AlertDescription className="font-mono text-xs break-all">
-                        {aiError}
-                    </AlertDescription>
-                </Alert>
-            )}
-            <ScrollArea className="h-64">
-              <div className="mt-2 rounded-lg bg-muted p-4 font-mono text-sm text-muted-foreground">
-                {logOutput.length > 0 ? (
-                  logOutput.map((line, index) => <p key={index}>&gt; {line}</p>)
-                ) : (
-                  <p>&gt; Waiting for algorithm to start...</p>
-                )}
-              </div>
-            </ScrollArea>
-          </div>
-        </CardContent>
-      </Card>
-      <Card>
-        <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-                <BookLock className="h-5 w-5" />
-                Locked Cell Constraints
-            </CardTitle>
-            <CardDescription>
-                A complete list of all 176 cells in the puzzle and their "NOT" constraints.
-            </CardDescription>
-        </CardHeader>
-        <CardContent>
-            <ScrollArea className="h-96">
-                <Table>
-                    <TableHeader className="sticky top-0 bg-card">
-                        <TableRow>
-                            <TableHead className="w-1/3">Cell ID</TableHead>
-                            <TableHead className="w-2/3">Constraint (NOT)</TableHead>
-                        </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                        {allPuzzleCells.map((cellId) => (
-                            <TableRow key={cellId}>
-                                <TableCell className="font-mono uppercase">{cellId}</TableCell>
-                                <TableCell className="font-mono font-bold text-destructive">
-                                    {lockedCells[cellId] || '-'}
-                                </TableCell>
-                            </TableRow>
-                        ))}
-                    </TableBody>
-                </Table>
-            </ScrollArea>
-        </CardContent>
-      </Card>
-    </div>
-  );
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableFooter,
+  TableHead,
+  TableRow,
+  TableCell,
+  TableCaption,
 }
