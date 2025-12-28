@@ -1,3 +1,4 @@
+
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -105,23 +106,6 @@ export default function BOB1Page() {
         setLog(prev => [...prev, entry]);
     };
 
-    const sortedWords = useMemo(() => {
-        return [...words].sort((a, b) => {
-            const aCells = wordIdToCells[a.id] || [];
-            const bCells = wordIdToCells[b.id] || [];
-            const aConstraintCount = aCells.filter(cell => lockedCells[cell]).length;
-            const bConstraintCount = bCells.filter(cell => lockedCells[cell]).length;
-            const aPercentage = a.length > 0 ? (aConstraintCount / a.length) * 100 : 0;
-            const bPercentage = b.length > 0 ? (bConstraintCount / b.length) * 100 : 0;
-            
-            if (bPercentage !== aPercentage) {
-              return bPercentage - aPercentage;
-            }
-            // If percentages are equal, prioritize shorter words, as they are often easier to solve
-            return a.length - b.length;
-        });
-    }, []);
-
     const saveResults = (wordId: number, foundWords: string[]) => {
         try {
             const allResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
@@ -148,9 +132,18 @@ export default function BOB1Page() {
 
     const handleStart = async () => {
         setIsAnalyzing(true);
-        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver...` }]);
+        setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver for 10-letter words...` }]);
 
-        for (const word of sortedWords) {
+        const tenLetterWords = words.filter(w => w.length === 10);
+        const word10 = tenLetterWords.find(w => w.id === 10);
+        const otherTenLetterWords = tenLetterWords.filter(w => w.id !== 10);
+
+        // Process Word 10 first, then the others
+        const wordsToProcess = [word10, ...otherTenLetterWords].filter(Boolean);
+
+        for (const word of wordsToProcess) {
+            if (!word) continue;
+
             appendLog({ type: 'info', message: `Analyzing Word #${word.id} (Length: ${word.length})`, wordId: word.id });
 
             try {
@@ -171,8 +164,9 @@ export default function BOB1Page() {
 
                 let letterRelationships: { indexA: number; indexB: number }[] | undefined = undefined;
 
+                // Word 10 specific, more complex constraints
                 if (word.id === 10) {
-                    // Helper to add a negative constraint
+                    // Helper to add a negative constraint if it doesn't already exist from lockedCells
                     const addConstraint = (index: number, letter: string) => {
                         const constraint = constraints.find(c => c.index === index);
                         if (constraint) {
@@ -348,4 +342,5 @@ export default function BOB1Page() {
             </div>
         </div>
     );
-}
+
+    
