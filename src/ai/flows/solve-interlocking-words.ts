@@ -17,16 +17,16 @@ const ConstraintSchema = z.object({
 });
 
 const SolveInterlockingWordsInputSchema = z.object({
-    word1_pattern: z.string().length(10).describe('The known pattern for Word 10, using underscores for unknown letters.'),
-    word1_constraints: z.array(ConstraintSchema).describe('Negative constraints for Word 10.'),
-    word2_pattern: z.string().length(5).describe('The known pattern for Word 14, using underscores for unknown letters.'),
-    word2_constraints: z.array(ConstraintSchema).describe('Negative constraints for Word 14.'),
+    word1_pattern: z.string().length(10).describe('The known pattern for Word #10, using underscores for unknown letters.'),
+    word1_constraints: z.array(ConstraintSchema).describe('Negative constraints for Word #10.'),
+    word2_pattern: z.string().length(5).describe('The known pattern for Word #14, using underscores for unknown letters.'),
+    word2_constraints: z.array(ConstraintSchema).describe('Negative constraints for Word #14.'),
 });
 export type SolveInterlockingWordsInput = z.infer<typeof SolveInterlockingWordsInputSchema>;
 
 const SolutionPairSchema = z.object({
     word1: z.string().length(10).describe('The solved 10-letter word.'),
-    word2: z.string().length(5).describe('The solved 5-letter word that interlocks with Word 1.'),
+    word2: z.string().length(5).describe('The solved 5-letter word that interlocks with Word #10.'),
 });
 
 const SolveInterlockingWordsOutputSchema = z.object({
@@ -52,10 +52,10 @@ Think step-by-step and validate each rule meticulously.
 
 **Rules for Word #10 (10 Letters):**
 1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{K}][L_3][L_3][L_5][L_6][L_7][L_8][L_9][\\mathbf{K}]$.
-2.  **Primary Rule (The Bracket):** The 2nd letter and the 10th letter must be identical. This is the **"Key"** (K).
+2.  **Primary Rule (The Key):** The 2nd letter and the 10th letter must be identical. This is the **"Key"** (K).
 3.  **Secondary Rule (The Double):** The 3rd and 4th letters must be identical.
-4.  **Exclusion Rule:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
-5.  **Cross-Exclusion:** The letters in the "Exclusion Rule" set ({L5, L7, L8, L9}) **MUST NOT** be the same as the "Key" letter (K) or the "Double" letter (L3).
+4.  **Distinct Set Rule:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
+5.  **Cross-Exclusion:** The letters in the "Distinct Set" ({L5, L7, L8, L9}) **MUST NOT** be the same as the "Key" letter (K) or the "Double" letter (L3).
 6.  **Constraint:** The word must be exactly 10 letters long.
 7.  **Pattern:** It must match the user-provided pattern "{{word1_pattern}}".
 8.  **Constraints:** It must adhere to these negative constraints:
@@ -100,7 +100,7 @@ const solveInterlockingWordsFlow = ai.defineFlow(
     // This is a much more reliable way to enforce the length constraints.
     if (rawOutput && typeof rawOutput === 'object' && 'solutions' in rawOutput && Array.isArray(rawOutput.solutions)) {
         const validSolutions = rawOutput.solutions.filter(sol => {
-            if (typeof sol !== 'object' || !sol.word1 || !sol.word2) {
+            if (typeof sol !== 'object' || !sol || !sol.word1 || !sol.word2) {
                 return false;
             }
             const isWord1Valid = typeof sol.word1 === 'string' && sol.word1.length === 10;
