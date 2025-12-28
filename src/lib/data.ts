@@ -36,13 +36,13 @@ export const wordData: Omit<Word, 'cells'>[] = [
     id: 6,
     word: "EXPANSION",
     hint: "Think about growth",
-    coordinates: { start: "c6", end: "c14" },
+    coordinates: { start: "c6", end: "k6" },
   },
   {
     id: 7,
     word: "FAIRY",
     hint: "You may find it in children's books",
-    coordinates: { start: "j7", end: "j11" },
+    coordinates: { start: "j7", end: "n7" },
   },
   {
     id: 8,
@@ -130,26 +130,11 @@ export function expandCoordinates(start: string, end: string): string[] {
 export const words: Word[] = wordData.map(w => ({
     ...w,
     length: w.word.length,
-    // The 'word' property now serves as the solution
     coordinates: expandCoordinates(w.coordinates.start, w.coordinates.end),
 }));
 
 
-export const hints: string[] = [
-    'Observe the colour',
-    'Follow the rules',
-    'Think about growth',
-    'Think of royalty',
-    'You may find it in children\'s books',
-    'Zero in on the humour',
-    'Something is dense',
-    'Think about the population',
-    'Be brave',
-    'Discover the journey',
-    'Analyse the harbour', // Used twice
-    'History was made',
-    'Intersection' // Used twice
-].filter((value, index, self) => self.indexOf(value) === index);
+export const hints: string[] = wordData.map(w => w.hint).filter((value, index, self) => self.indexOf(value) === index);
 
 
 export const lockedCells: Record<string, string> = {
