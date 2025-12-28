@@ -46,11 +46,11 @@ const prompt = ai.definePrompt({
   name: 'solveInterlockingWordsPrompt',
   input: {schema: SolveInterlockingWordsInputSchema},
   output: {schema: SolveInterlockingWordsOutputSchema},
-  prompt: `You are an expert puzzle solver. Your task is to find a pair of valid English words (a 10-letter "Word 1" and a 5-letter "Word 2") that satisfy a strict set of interlocking rules.
+  prompt: `You are an expert puzzle solver. Your task is to find a pair of valid English words (the 10-letter "Word 10" and the 5-letter "Word 14") that satisfy a strict set of interlocking rules.
 
 Think step-by-step and validate each rule meticulously.
 
-**Rules for Word 1:**
+**Rules for Word 10:**
 1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{K}][L_3][L_3][L_5][L_6][L_7][L_8][L_9][\\mathbf{K}]$.
 2.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"** (represented as K).
 3.  **The Double:** The 3rd and 4th letters must be identical (represented as L3).
@@ -62,12 +62,12 @@ Think step-by-step and validate each rule meticulously.
     - The letter at index {{index}} cannot be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
 {{/each}}
 
-**Rules for Word 2:**
+**Rules for Word 14:**
 1.  **Basic Template:** The structure **MUST** follow this exact pattern: $[L_1][\\mathbf{A}][\\mathbf{K}][L_4][\\mathbf{A}]$.
-2.  **The Link:** The 3rd letter of Word 2 must be the same as the **"Key"** from Word 1.
+2.  **The Link:** The 3rd letter of Word 14 must be the same as the **"Key"** from Word 10.
 3.  **Symmetry (The Alpha):** The 2nd and 5th letters must be identical. This is the **"Alpha"** (A).
 4.  **Exclusion:** The letters at positions 1, 3, and 4 must NOT be the **"Alpha"** letter.
-5.  **No Shared Letters:** The **"Key"** (at L3) is the ONLY letter that Word 2 shares with Word 1.
+5.  **No Shared Letters:** The **"Key"** (at L3) is the ONLY letter that Word 14 shares with Word 10.
 6.  **Pattern:** It must match the pattern "{{word2_pattern}}".
 7.  **Constraints:** It must adhere to these negative constraints:
 {{#each word2_constraints}}
@@ -75,9 +75,9 @@ Think step-by-step and validate each rule meticulously.
 {{/each}}
 
 
-First, find all possible candidates for Word 1 that satisfy all its rules.
-For each valid Word 1 candidate, determine its "Key" letter.
-Then, find all possible candidates for Word 2 that satisfy all its rules, using the "Key" from Word 1.
+First, find all possible candidates for Word 10 that satisfy all its rules.
+For each valid Word 10 candidate, determine its "Key" letter.
+Then, find all possible candidates for Word 14 that satisfy all its rules, using the "Key" from Word 10.
 Finally, construct and provide ONLY the pairs of {word1, word2} that satisfy all rules. Do not include your reasoning, just the final list of solutions.
 `,
 });
@@ -92,7 +92,7 @@ const solveInterlockingWordsFlow = ai.defineFlow(
     // We will ask the AI to generate a raw response, then we will validate it.
     const llmResponse = await prompt(input, { output: { schema: z.any() } });
 
-    const rawOutput = llmResponse.output();
+    const rawOutput = llmResponse.output;
 
     // Now, we programmatically validate and filter the AI's output.
     // This is a much more reliable way to enforce the length constraints.
