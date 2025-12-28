@@ -124,13 +124,13 @@ function WordList({ selectedWord, onSelectWord }: WordListProps) {
                 className={cn(
                   'flex cursor-pointer items-center justify-between rounded-lg p-3 transition-colors',
                   isSelected
-                    ? 'bg-yellow-400 text-black'
+                    ? 'bg-accent text-accent-foreground'
                     : 'hover:bg-accent/50'
                 )}
                 onClick={() => onSelectWord(word)}
               >
                 <div className="flex items-center gap-4">
-                   <Badge variant={isSelected ? 'default' : 'secondary'} className={cn(isSelected && 'bg-black text-white')}>
+                   <Badge variant={isSelected ? 'secondary' : 'secondary'} className={cn(isSelected && 'bg-black text-white')}>
                     #{word.id.toString().padStart(2, '0')}
                   </Badge>
                   <div className="flex gap-1">
