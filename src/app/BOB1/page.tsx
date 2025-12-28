@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState, useMemo } from 'react';
@@ -134,8 +133,7 @@ export default function BOB1Page() {
         setIsAnalyzing(true);
         setLog([{ type: 'system', message: `Starting ${ALGORITHM_ID}: Brute-Force Solver for Word #10...` }]);
 
-        const word10 = words.find(w => w.id === 10);
-        const wordsToProcess = [word10].filter(Boolean);
+        const wordsToProcess = words.filter(w => w.id === 10);
 
         for (const word of wordsToProcess) {
             if (!word) continue;
@@ -158,7 +156,6 @@ export default function BOB1Page() {
                     return acc;
                 }, [] as { index: number; not: string[] }[]);
 
-                // For Word #10, the 2nd/10th letters repeat, and the 3rd/4th letters repeat.
                 const letterRelationships = [
                     { indexA: 1, indexB: 9 }, // 2nd and 10th letters are the same
                     { indexA: 2, indexB: 3 }, // 3rd and 4th letters are the same
@@ -243,12 +240,11 @@ export default function BOB1Page() {
                            <p>
                                This version of the brute-force method focuses exclusively on **Word #10**. It applies all known negative constraints and uses the `letterRelationships` capability to enforce complex structural rules.
                            </p>
-                           <p><strong>Current Logic for Word #10:</strong>
-                                <ul>
-                                    <li>The 2nd letter must be the same as the 10th letter.</li>
-                                    <li>The 3rd letter must be the same as the 4th letter.</li>
-                                </ul>
-                           </p>
+                           <strong>Current Logic for Word #10:</strong>
+                           
+                                <li>The 2nd letter must be the same as the 10th letter.</li>
+                                <li>The 3rd letter must be the same as the 4th letter.</li>
+                           
                         </CardContent>
                     </Card>
                     <Card>
