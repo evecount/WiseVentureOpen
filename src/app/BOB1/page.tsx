@@ -1,4 +1,3 @@
-
 'use client';
 
 import { useState } from 'react';
@@ -193,7 +192,7 @@ export default function BOB1Page() {
     <div className="flex flex-col gap-6 p-4 md:p-6 lg:p-8">
       <header>
         <h1 className="text-2xl font-bold tracking-tighter md:text-3xl">
-          BOB1: Brute-Force Solver
+          <CardTitle>BOB1: Brute-Force Solver</CardTitle>
         </h1>
         <p className="text-sm text-muted-foreground">
           An algorithmic approach to solve the cypher by iterating through all possibilities.
