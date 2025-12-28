@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Puzzle, DatabaseZap, Lightbulb, Binary, SlidersHorizontal, Group } from 'lucide-react';
+import { Puzzle, DatabaseZap, Lightbulb, Binary, SlidersHorizontal, Group, FileJson } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
 
@@ -12,6 +12,7 @@ const navLinks = [
     { href: '/BOB1', label: 'BOB1', icon: Binary },
     { href: '/BOB2', label: 'BOB2', icon: DatabaseZap },
     { href: '/BOB3', label: 'BOB3', icon: Lightbulb },
+    { href: '/new', label: 'Logic', icon: FileJson },
 ];
 
 export function AppHeader() {
