@@ -53,11 +53,10 @@ const prompt = ai.definePrompt({
   name: 'findConstrainedWordsPrompt',
   input: {schema: FindConstrainedWordsInputSchema},
   output: {schema: FindConstrainedWordsOutputSchema},
-  prompt: `You are a dictionary expert and puzzle solver. Your task is to generate a list of real English words that would be found in a standard dictionary and that strictly adhere to a given set of rules.
+  prompt: `You are a dictionary expert. Generate a list of real English words found in a standard dictionary that strictly adhere to all of the following rules.
+Your output must NOT contain made-up words, proper nouns, abbreviations, or any verb conjugations (like words ending in -ing, -ed, -s).
 
-Your output must NOT contain made-up words, proper nouns, abbreviations, or verb conjugations (like words ending in -ing, -ed, -s). Only include the base form of words.
-
-Here are the rules for the words you need to find:
+Here are the rules:
 1.  **Length:** The word must be exactly {{length}} letters long.
 2.  **Pattern:** The word must match the pattern "{{pattern}}". Underscores (_) are wildcards for any letter.
 3.  **Letter Relationships:**
@@ -77,12 +76,7 @@ Here are the rules for the words you need to find:
     - There are no negative constraints.
 {{/if}}
 
-Your Thought Process:
-1.  First, analyze all the rules: the required length and the known letters from the pattern.
-2.  Then, generate all possible letter combinations that satisfy the primary structural rules, especially the letter relationships where letters must be identical.
-3.  Next, filter out any combinations that violate the negative constraints.
-4.  From that filtered list of combinations, do a final check to include ONLY real, common English words that one would find in a standard dictionary.
-5.  Return the final list of valid words.
+Provide ONLY the final list of valid English words that satisfy all of these rules.
 `,
 });
 
