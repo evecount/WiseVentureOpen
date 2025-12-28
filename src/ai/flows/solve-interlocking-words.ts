@@ -50,8 +50,10 @@ const prompt = ai.definePrompt({
 Think step-by-step and validate each rule meticulously.
 
 **Rules for Word 1 (10 letters):**
-1.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"**.
-2.  **The Double:** The 3rd and 4th letters must be identical.
+The perfect form of Word 1 is: [L1][K][L3][L3][L5][L6][L7][L8][L9][K]
+
+1.  **The Bracket:** The 2nd letter and the 10th letter must be identical. This shared letter is the **"Key"** (represented as K).
+2.  **The Double:** The 3rd and 4th letters must be identical (represented as L3).
 3.  **Distinct Set:** The letters at positions 5, 7, 8, and 9 (0-based indices 4, 6, 7, 8) must all be unique from each other.
 4.  **Cross-Exclusion:** None of the letters in the "Distinct Set" (from rule #3) can be the same as the **"Key"** letter or the letter from "The Double" (position 3).
 5.  **Pattern:** It must match the pattern "{{word1_pattern}}".
