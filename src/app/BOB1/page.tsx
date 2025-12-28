@@ -237,5 +237,3 @@ export default function BOB1Page() {
     </div>
   );
 }
-
-    
