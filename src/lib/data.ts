@@ -78,6 +78,7 @@ export const lockedCells: Record<string, string> = {
     "b12": "I",
     "c12": "E",
     "d12": "Z",
+    "f12": "E",
 };
 
 
