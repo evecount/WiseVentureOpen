@@ -53,8 +53,7 @@ const prompt = ai.definePrompt({
   name: 'findConstrainedWordsPrompt',
   input: {schema: FindConstrainedWordsInputSchema},
   output: {schema: FindConstrainedWordsOutputSchema},
-  prompt: `You are a dictionary expert. Generate a list of real English words found in a standard dictionary that strictly adhere to all of the following rules.
-Your output must NOT contain made-up words, proper nouns, abbreviations, or any verb conjugations (like words ending in -ing, -ed, -s).
+  prompt: `You are a dictionary expert and word pattern solver. Your task is to generate a list of real English words that strictly adhere to all of the following rules. Your output must NOT contain made-up words, proper nouns, abbreviations, or any verb conjugations (like words ending in -ing, -ed, -s).
 
 Here are the rules:
 1.  **Length:** The word must be exactly {{length}} letters long.
@@ -65,7 +64,7 @@ Here are the rules:
     - The letter at index {{indexA}} **must be identical** to the letter at index {{indexB}}.
 {{/each}}
 {{/if}}
-4.  **Distinct Letters Rule:** For a 10-letter word, the letters at the 2nd, 3rd, 5th, 7th, 8th, and 9th positions must all be distinct from each other. A word like "METTLESOME" fits this rule because the letters E(2), T(3), L(5), S(7), O(8), and M(9) are all different.
+4.  **Distinct Letters Rule:** For a 10-letter word, the letters at the 2nd, 3rd, 5th, 7th, 8th, and 9th positions (0-based indices 1, 2, 4, 6, 7, 8) must all be distinct from each other. A word like "METTLESOME" fits this rule because the letters E(2), T(3), L(5), S(7), O(8), and M(9) are all different.
 5.  **Negative Constraints:**
 {{#if constraints}}
 {{#each constraints}}
@@ -74,6 +73,12 @@ Here are the rules:
 {{else}}
     - There are no negative constraints.
 {{/if}}
+
+Before providing the final list, think step-by-step. For each potential word, mentally create a validation table like this example for "METTLESOME":
+
+| Word       | Pattern Check (L3=L4 and L2=L10) | Distinct Set (L2, L3, L5, L7, L8, L9) | Valid? |
+|------------|----------------------------------|---------------------------------------|--------|
+| METTLESOME | T-T (3/4) and E-E (2/10)         | {E, T, L, S, O, M}                    | Yes    |
 
 Provide ONLY the final list of valid English words that satisfy all of these rules.
 `,
