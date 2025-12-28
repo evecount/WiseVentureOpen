@@ -55,18 +55,15 @@ const prompt = ai.definePrompt({
   output: {schema: FindConstrainedWordsOutputSchema},
   prompt: `You are an English vocabulary expert. Your task is to generate a list of valid English words that strictly adhere to a given set of rules.
 
-**Your Thought Process:**
-1.  First, consider all possible letter combinations that match the length, pattern, and all constraints (the "alphabet soup").
-2.  Second, from that complete list of combinations, filter it down to include only words that are real, valid English words.
-3.  Your final output must ONLY contain the list of valid English words.
+Your final output must ONLY contain the list of valid English words.
 
-**The Rules:**
+Here are the strict rules you must follow:
 1.  **Length:** The word must be exactly {{length}} letters long.
 2.  **Pattern:** The word must match the pattern "{{pattern}}". Underscores (_) are wildcards for any letter.
 3.  **Negative Constraints:** The letter at a specific index CANNOT be one of the specified letters.
-4.  **Letter Relationships:** Letters at specified indices must be the same.
+4.  **Letter Relationships:** Letters at specified indices MUST be the same.
 
-**Constraints:**
+**Constraints to Enforce:**
 {{#if constraints.length}}
 {{#each constraints}}
 - At index {{index}}, the letter **cannot** be any of: [{{#each not}}'{{.}}'{{#unless @last}}, {{/unless}}{{/each}}].
@@ -75,16 +72,16 @@ const prompt = ai.definePrompt({
 - There are no negative constraints.
 {{/if}}
 
-**Relationships:**
+**Relationships to Enforce:**
 {{#if letterRelationships.length}}
 {{#each letterRelationships}}
-- The letter at index {{indexA}} must be the same as the letter at index {{indexB}}.
+- The letter at index {{indexA}} **must be identical** to the letter at index {{indexB}}.
 {{/each}}
 {{else}}
 - There are no letter relationships.
 {{/if}}
 
-Based on this two-step process, provide the final, filtered list of all valid English words that satisfy every condition.
+Provide the final list of all valid English words that satisfy every single one of these conditions.
 `,
 });
 
