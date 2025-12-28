@@ -11,36 +11,30 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { Binary, DatabaseZap, Lightbulb } from 'lucide-react';
+import Link from 'next/link';
+import { Button } from '@/components/ui/button';
 
 const algorithms = [
   {
     id: 'BOB1',
-    name: 'BOB1: Brute-Force Solver',
+    name: 'BOB1: Interlocking Word Solver',
     icon: Binary,
-    description: 'An intelligent brute-force approach that sends word length, pattern, and negative constraints to an AI to find all possible matching English words.',
+    description: 'An AI-powered solver that finds word pairs (Word #10 and #14) based on complex structural and relational rules.',
+    href: '/BOB1',
     versions: [
       {
-        version: '2.0',
-        id: 'BOB1.2',
-        notes: 'Adds support for letterRelationships, allowing the AI to find words where letters at different positions must be the same. This is currently hardcoded for Word #10.',
-      },
-      {
-        version: '1.1',
-        id: 'BOB1.1',
-        notes: 'Introduced an intelligent sorting order, prioritizing words with a higher percentage of locked cells. Shorter words are used as a tie-breaker.',
-      },
-      {
         version: '1.0',
-        id: 'BOB1',
-        notes: 'Initial version. Iterated through words in their default order and called the `findConstrainedWords` flow.',
+        id: 'BOB_INTERLOCK_V1',
+        notes: 'Initial version. Uses the `solveInterlockingWords` AI flow to find pairs that satisfy the logic table.',
       },
     ],
   },
-    {
+  {
     id: 'BOB2',
     name: 'BOB2: Index-Based Solver',
     icon: DatabaseZap,
     description: 'Uses a pre-built JSON index (`word-index.json`) mapping hints to words of specific lengths. It scores candidates against the current solution.',
+    href: '/BOB2',
     versions: [
         {
             version: '1.0',
@@ -49,11 +43,12 @@ const algorithms = [
         }
     ]
   },
-    {
+  {
     id: 'BOB3',
     name: 'BOB3: Thematic Solver',
     icon: Lightbulb,
     description: 'A conceptual solver where the user provides a central theme (e.g., "Gardens by the Bay") and maps hints to words. An AI then analyzes the theme\'s plausibility.',
+    href: '/BOB3',
      versions: [
         {
             version: '1.0',
@@ -79,11 +74,20 @@ export default function AlgorithmsPage() {
         {algorithms.map((algo) => (
           <Card key={algo.id}>
             <CardHeader>
-              <CardTitle className="flex items-center gap-3">
-                <algo.icon className="h-6 w-6" />
-                {algo.name}
-              </CardTitle>
-              <CardDescription>{algo.description}</CardDescription>
+                <div className="flex justify-between items-start">
+                    <div>
+                        <CardTitle className="flex items-center gap-3">
+                            <algo.icon className="h-6 w-6" />
+                            {algo.name}
+                        </CardTitle>
+                        <CardDescription className="mt-1">{algo.description}</CardDescription>
+                    </div>
+                    <Button asChild>
+                        <Link href={algo.href}>
+                            Go to Solver
+                        </Link>
+                    </Button>
+                </div>
             </CardHeader>
             <CardContent className="space-y-4">
                 <h3 className="font-semibold text-lg">Version History</h3>

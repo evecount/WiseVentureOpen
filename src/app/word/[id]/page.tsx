@@ -17,6 +17,12 @@ import { format } from 'date-fns';
 
 const ALGORITHMS = [
     {
+        id: "BOB_INTERLOCK_V1",
+        name: "BOB1: Interlocking Solver",
+        version: "1.0",
+        icon: Binary,
+    },
+    {
         id: "BOB1",
         name: "BOB1: Brute-Force Solver",
         version: "1.0",
@@ -72,7 +78,7 @@ export default function WordAnalysisPage() {
   const [results, setResults] = useState<DisplayResult[]>([]);
 
   useEffect(() => {
-    if (!word) return;
+    if (!word || typeof window === 'undefined') return;
 
     try {
         const allResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');

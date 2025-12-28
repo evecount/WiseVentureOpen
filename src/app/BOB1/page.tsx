@@ -17,6 +17,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import type { Word } from '@/lib/types';
+import Link from 'next/link';
 
 // This logic generates a map of Word ID -> Array of its cell IDs
 const wordIdToCells = (() => {
@@ -109,6 +110,27 @@ const getWordConstraints = (word: Word | undefined) => {
 };
 
 
+const saveResultsToLocalStorage = (wordId: number, words: string[]) => {
+    try {
+        const allResults = JSON.parse(localStorage.getItem('algorithmResults') || '{}');
+        if (!allResults[ALGORITHM_ID]) {
+            allResults[ALGORITHM_ID] = {};
+        }
+        if (!allResults[ALGORITHM_ID][wordId]) {
+            allResults[ALGORITHM_ID][wordId] = [];
+        }
+        allResults[ALGORITHM_ID][wordId].push({
+            timestamp: Date.now(),
+            words: words,
+        });
+
+        localStorage.setItem('algorithmResults', JSON.stringify(allResults));
+    } catch (e) {
+        console.error("Failed to save to localStorage", e);
+    }
+}
+
+
 export default function BOB1Page() {
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [log, setLog] = useState<LogEntry[]>([]);
@@ -150,6 +172,16 @@ export default function BOB1Page() {
                     type: 'success',
                     message: `Found ${result.solutions.length} solution pair(s): ${solutionPairs}`,
                 });
+                
+                // Save results for Word #10 and Word #14
+                const wordsFor10 = result.solutions.map(s => s.word1);
+                const wordsFor14 = result.solutions.map(s => s.word2);
+                saveResultsToLocalStorage(10, wordsFor10);
+                saveResultsToLocalStorage(14, wordsFor14);
+
+                appendLog({ type: 'info', message: `Results saved. See them in the 'Word Analysis' page.` });
+
+
             } else {
                  appendLog({
                     type: 'info',
@@ -203,7 +235,7 @@ export default function BOB1Page() {
                                 </CardTitle>
                                 <CardDescription>The current logic driving the interlocking solver.</CardDescription>
                             </div>
-                             <Badge variant="outline">v3 (Interlock)</Badge>
+                             <Badge variant="outline">{ALGORITHM_ID}</Badge>
                         </CardHeader>
                         <CardContent className="prose prose-sm dark:prose-invert text-card-foreground">
                            <p>
@@ -213,7 +245,7 @@ export default function BOB1Page() {
                            <ul>
                                 <li>Word #10 (10 letters): Based on Word #10 from the grid.</li>
                                 <li>Word #14 (5 letters): Based on Word #14 from the grid.</li>
-                                <li>The AI attempts to find solution pairs that satisfy all the complex rules defined in the "Interlocking Word Logic Table".</li>
+                                <li>The AI attempts to find solution pairs that satisfy all the complex rules defined in the <Link href="/new">Interlocking Word Logic Table</Link>.</li>
                            </ul>
                         </CardContent>
                     </Card>
@@ -289,5 +321,3 @@ export default function BOB1Page() {
         </div>
     );
 }
-
-    
