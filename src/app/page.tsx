@@ -217,7 +217,7 @@ const App = () => {
   if (loading) return (
     <div className="flex flex-col items-center justify-center h-screen bg-slate-950 text-slate-400 gap-4">
       <Cpu className="animate-spin text-blue-500" size={48} />
-      <p className="text-[10px] font-mono uppercase tracking-[0.4em] opacity-50">Secure_Handshake_Initiated</p>
+      <p className="text-xs font-mono uppercase tracking-[0.4em] opacity-50">Secure_Handshake_Initiated</p>
     </div>
   );
 
@@ -239,22 +239,22 @@ const App = () => {
 
           <main className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-widest italic">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest">
                 Confidential Research Initiative
               </div>
               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
-              <p className="text-slate-400 text-lg max-w-lg leading-relaxed">
+              <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
                 As a trusted Center of Influence—a premier CPA, attorney, or consultant—your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
               </p>
               <div className="grid grid-cols-3 gap-4 pt-4 text-center">
                   <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
-                      <h3 className="text-xs font-bold text-white uppercase">Technical Rigor</h3>
+                      <h3 className="text-sm font-bold text-white uppercase">Technical Rigor</h3>
                   </div>
                    <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
-                      <h3 className="text-xs font-bold text-white uppercase">Confidentiality</h3>
+                      <h3 className="text-sm font-bold text-white uppercase">Confidentiality</h3>
                   </div>
                    <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
-                      <h3 className="text-xs font-bold text-white uppercase">Direct Impact</h3>
+                      <h3 className="text-sm font-bold text-white uppercase">Direct Impact</h3>
                   </div>
               </div>
             </div>
@@ -271,7 +271,7 @@ const App = () => {
                         <p className="text-slate-400 text-sm">Hello, thank you for contributing.</p>
                     </div>
                 </div>
-                <div className="text-slate-400 text-xs space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
+                <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
                     <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
                     <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
                     <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine.</p>
@@ -287,7 +287,7 @@ const App = () => {
               <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-2 text-center">
                   <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
-                  <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">{step === 1 ? 'Enroll in the Project' : 'Join the Advisory Board'}</h3>
+                  <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">{step === 1 ? 'Enroll in the Project' : 'Join the Advisory Board'}</h3>
                 </div>
 
                 {step === 1 ? (
@@ -309,7 +309,7 @@ const App = () => {
                     </div>
                 )}
                 
-                <button type="button" onClick={step === 1 ? () => setStep(2) : (e) => handleResearchSubmit(e as any)} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
+                <button type="button" onClick={step === 1 ? () => setStep(2) : (e) => handleResearchSubmit(e as any)} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
                    {step === 1 ? 'Begin Assessment' : 'Authenticate & Join Pilot'} <ArrowRight size={16}/>
                 </button>
               </form>
@@ -346,7 +346,7 @@ const App = () => {
                         <p className="text-slate-400 text-sm">Hello, thank you for contributing.</p>
                     </div>
                 </div>
-                <div className="text-slate-400 text-xs space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
+                <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
                     <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
                     <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
                     <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine.</p>
@@ -362,15 +362,15 @@ const App = () => {
             <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
               <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
               <div className="space-y-3">
-                <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">What is the #1 Gap in your current Equity/Benefits strategy?</label>
-                <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[140px] text-sm text-slate-300 placeholder:text-slate-900 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe your technical or wealth generation challenge..." />
+                <label className="text-xs font-black text-slate-400 uppercase tracking-widest px-1">What is the #1 Gap in your current Equity/Benefits strategy?</label>
+                <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[140px] text-sm text-slate-300 placeholder:text-slate-700 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe your technical or wealth generation challenge..." />
               </div>
-              <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
+              <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
                 Submit Voice of Customer
               </button>
             </form>
           )}
-          <p className="text-center text-[9px] text-slate-700 font-mono uppercase tracking-[0.2em]">© 2025 Equity Intelligence Studio • Confidential Research Protocol</p>
+          <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">© 2025 Equity Intelligence Studio • Confidential Research Protocol</p>
         </div>
       </div>
     );
@@ -387,19 +387,19 @@ const App = () => {
             <div className="absolute inset-0 bg-blue-500/10 blur-2xl rounded-full"></div>
           </div>
           <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Equity Intelligence Studio</h1>
-          <p className="text-slate-500 text-[10px] font-mono uppercase tracking-[0.25em]">Secure Terminal • GFTN Framework</p>
+          <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Secure Terminal • GFTN Framework</p>
         </div>
 
         <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2.5rem] backdrop-blur-3xl shadow-2xl">
           <form onSubmit={handlePasscodeLogin} className="space-y-6">
             <div className="space-y-3">
-              <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2 px-1">
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2 px-1">
                 <KeyRound size={12} className="text-blue-500" /> Authorized Passcode / Token
               </label>
               <input type="password" required disabled={isAuthenticating} className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none text-white font-mono tracking-[0.5em] placeholder:text-slate-800 transition-all text-center" value={passcode} onChange={(e) => setPasscode(e.target.value)} placeholder="••••••••" />
             </div>
             {authError && <div className="p-4 bg-red-500/5 border border-red-500/20 rounded-xl flex items-center gap-3 text-red-400 text-xs font-medium animate-pulse"><AlertCircle size={14} /> {authError}</div>}
-            <button type="submit" disabled={isAuthenticating} className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 group uppercase tracking-[0.15em] text-xs">
+            <button type="submit" disabled={isAuthenticating} className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 group uppercase tracking-[0.15em] text-sm">
               {isAuthenticating ? <Cpu className="animate-spin" size={16} /> : <Fingerprint size={16} />} Authenticate
             </button>
           </form>
@@ -418,8 +418,8 @@ const App = () => {
               <Shield size={18} className="text-white" />
             </div>
             <div>
-              <h1 className="font-black text-xs tracking-tighter text-white uppercase leading-none">Equity Intelligence</h1>
-              <p className="text-[9px] text-blue-500 font-mono uppercase tracking-widest mt-1">Studio_Secure</p>
+              <h1 className="font-black text-sm tracking-tighter text-white uppercase leading-none">Equity Intelligence</h1>
+              <p className="text-[10px] text-blue-500 font-mono uppercase tracking-widest mt-1">Studio_Secure</p>
             </div>
           </div>
           <div className="space-y-1">
@@ -429,7 +429,7 @@ const App = () => {
           </div>
         </div>
         <div className="absolute bottom-0 w-full p-6 space-y-4">
-          <button onClick={handleLogout} className="w-full flex items-center justify-center gap-2 py-3 text-[10px] font-black uppercase text-slate-500 hover:text-red-400 transition-colors border border-slate-800 rounded-xl bg-slate-900/30">
+          <button onClick={handleLogout} className="w-full flex items-center justify-center gap-2 py-3 text-xs font-black uppercase text-slate-500 hover:text-red-400 transition-colors border border-slate-800 rounded-xl bg-slate-900/30">
             <LogOut size={14} /> Terminate
           </button>
         </div>
@@ -441,7 +441,7 @@ const App = () => {
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2 px-3 py-1 bg-emerald-500/5 border border-emerald-500/20 rounded-full">
               <div className="w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse"></div>
-              <span className="text-[9px] text-emerald-500 font-black tracking-widest uppercase italic">Lead Factory Link Active</span>
+              <span className="text-[10px] text-emerald-500 font-black tracking-widest uppercase italic">Lead Factory Link Active</span>
             </div>
           </div>
         </header>
@@ -460,12 +460,12 @@ const App = () => {
                 <div className="p-8 border-b border-slate-800 flex items-center justify-between bg-slate-900/60">
                   <div>
                     <h3 className="font-black text-xl text-white uppercase tracking-tighter italic">Acquisition Queue</h3>
-                    <p className="text-[10px] text-slate-500 uppercase font-mono tracking-widest mt-1">Direct attribution enabled via QR</p>
+                    <p className="text-xs text-slate-500 uppercase font-mono tracking-widest mt-1">Direct attribution enabled via QR</p>
                   </div>
                 </div>
                 <div className="overflow-x-auto text-sm">
                   <table className="w-full text-left">
-                    <thead className="bg-slate-800/20 text-slate-500 text-[10px] uppercase tracking-[0.2em] font-bold">
+                    <thead className="bg-slate-800/20 text-slate-500 text-xs uppercase tracking-[0.2em] font-bold">
                       <tr>
                         <th className="px-8 py-6 text-white/50">Prospect</th>
                         <th className="px-8 py-6 text-white/50">Details</th>
@@ -478,14 +478,14 @@ const App = () => {
                         <tr key={lead.id} className="hover:bg-blue-600/5 transition-colors group">
                           <td className="px-8 py-6">
                             <div className="font-bold text-white">{lead.name || 'Anonymous'}</div>
-                            <div className="text-[9px] text-slate-500 uppercase font-mono">{lead.email || 'Not Provided'}</div>
+                            <div className="text-[10px] text-slate-500 uppercase font-mono">{lead.email || 'Not Provided'}</div>
                           </td>
                            <td className="px-8 py-6">
-                            <div className="font-bold text-slate-300 text-xs">{lead.teamSize} Team</div>
-                            <div className="text-[9px] text-slate-500 uppercase font-mono">{lead.equityModel}</div>
+                            <div className="font-bold text-slate-300 text-sm">{lead.teamSize} Team</div>
+                            <div className="text-[10px] text-slate-500 uppercase font-mono">{lead.equityModel}</div>
                           </td>
-                          <td className="px-8 py-6 text-slate-400 font-medium text-xs">{lead.leadershipPriority}</td>
-                          <td className="px-8 py-6 text-slate-500 italic max-w-xs truncate text-xs">"{lead.technicalGap}"</td>
+                          <td className="px-8 py-6 text-slate-400 font-medium text-sm">{lead.leadershipPriority}</td>
+                          <td className="px-8 py-6 text-slate-500 italic max-w-xs truncate text-sm">"{lead.technicalGap}"</td>
                         </tr>
                       ))}
                     </tbody>
@@ -498,9 +498,9 @@ const App = () => {
           {view === 'share' && (
             <div className="max-w-2xl mx-auto space-y-8 animate-in fade-in zoom-in duration-500 text-center">
               <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-widest italic">Attribution Engine Activated</div>
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest italic">Attribution Engine Activated</div>
                 <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Your Strategic Studio QR</h2>
-                <p className="text-slate-500 text-sm max-w-md mx-auto leading-relaxed">Download your unique QR code or copy your link to start aggregating leads with direct attribution.</p>
+                <p className="text-slate-400 text-sm max-w-md mx-auto leading-relaxed">Download your unique QR code or copy your link to start aggregating leads with direct attribution.</p>
               </div>
 
               <div className="bg-slate-900/40 border border-slate-800 p-12 rounded-[3.5rem] shadow-2xl backdrop-blur-3xl flex flex-col items-center gap-8">
@@ -517,7 +517,7 @@ const App = () => {
 
                 <div className="space-y-4 w-full">
                   <div className="bg-slate-950 border border-slate-800 p-4 rounded-2xl flex items-center justify-between gap-4">
-                    <p className="text-[10px] font-mono text-blue-500 truncate text-left flex-1 uppercase">
+                    <p className="text-xs font-mono text-blue-500 truncate text-left flex-1 uppercase">
                       {user && `${window.location.origin}${window.location.pathname}?ref=${user.uid.substring(0,8)}...`}
                     </p>
                     <button onClick={() => {
@@ -529,10 +529,10 @@ const App = () => {
                     </button>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
-                    <button className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] shadow-lg shadow-blue-900/20">
+                    <button className="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white py-3 rounded-xl font-bold uppercase tracking-widest text-sm shadow-lg shadow-blue-900/20">
                       <Download size={14} /> Download QR
                     </button>
-                    <button className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-xl font-bold uppercase tracking-widest text-[10px] border border-slate-700">
+                    <button className="flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-700 text-white py-3 rounded-xl font-bold uppercase tracking-widest text-sm border border-slate-700">
                       <ExternalLink size={14} /> Test Form
                     </button>
                   </div>
@@ -547,10 +547,10 @@ const App = () => {
                 <div className="absolute top-0 right-0 p-6 opacity-5"><Cpu size={300} /></div>
                 <div className="relative z-10 space-y-6 max-w-xl">
                   <h2 className="text-4xl font-black text-white uppercase tracking-tighter italic">Intelligence Engine</h2>
-                  <p className="text-slate-400 text-sm leading-relaxed font-medium">Aggregating **QR-sourced** and **Manual** data to identify anomalies in APAC wealth architecture. Every lead contributes to the 'Knowledge Graph'.</p>
+                  <p className="text-slate-300 text-base leading-relaxed font-medium">Aggregating **QR-sourced** and **Manual** data to identify anomalies in APAC wealth architecture. Every lead contributes to the 'Knowledge Graph'.</p>
                   <div className="flex gap-4 pt-6">
-                    <button className="bg-white text-slate-950 px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest hover:bg-blue-50 transition-colors shadow-2xl">Execute Analysis</button>
-                    <button className="bg-slate-800 text-white px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-widest border border-slate-700">Quantum Map</button>
+                    <button className="bg-white text-slate-950 px-8 py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-blue-50 transition-colors shadow-2xl">Execute Analysis</button>
+                    <button className="bg-slate-800 text-white px-8 py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-slate-700">Quantum Map</button>
                   </div>
                 </div>
               </div>
@@ -564,14 +564,14 @@ const App = () => {
 
 const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
   <div className="space-y-3 px-1 text-left">
-    <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest font-mono">{label}</label>
-    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all placeholder:text-slate-900 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+    <label className="text-xs font-black text-slate-400 uppercase tracking-widest font-mono">{label}</label>
+    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
   </div>
 );
 
 const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
     <div className="space-y-3 px-1 text-left">
-        <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest font-mono">{label}</label>
+        <label className="text-xs font-black text-slate-400 uppercase tracking-widest font-mono">{label}</label>
         <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all appearance-none" value={value} onChange={(e) => onChange(e.target.value)}>
             {options.map(o => {
                 if (typeof o === 'string') {
@@ -585,7 +585,7 @@ const SelectInput = ({ label, value, onChange, options }: { label: string, value
 
 
 const NavItem = ({ active, onClick, icon, label }: { active: boolean, onClick: () => void, icon: React.ReactNode, label: string }) => (
-  <button onClick={onClick} className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-[11px] font-black transition-all duration-300 group uppercase tracking-widest ${active ? 'bg-blue-600/10 text-blue-500 border border-blue-500/20 shadow-inner' : 'text-slate-600 hover:bg-slate-900 hover:text-slate-300 border border-transparent opacity-80'}`}>
+  <button onClick={onClick} className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black transition-all duration-300 group uppercase tracking-widest ${active ? 'bg-blue-600/10 text-blue-500 border border-blue-500/20 shadow-inner' : 'text-slate-600 hover:bg-slate-900 hover:text-slate-300 border border-transparent opacity-80'}`}>
     <span className={`${active ? 'text-blue-500' : 'text-slate-700 group-hover:text-slate-500'}`}>{icon}</span>
     {label}
   </button>
@@ -595,13 +595,15 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
   <div className="bg-slate-900/40 border border-slate-800 p-7 rounded-[2rem] shadow-2xl hover:border-blue-500/30 transition-all group">
     <div className="flex items-center justify-between mb-6">
       <div className="p-3 rounded-2xl bg-slate-950 group-hover:bg-blue-600/20 transition-colors shadow-inner">{icon}</div>
-      <span className="text-[9px] font-black text-slate-500 uppercase tracking-[0.25em]">{label}</span>
+      <span className="text-[10px] font-black text-slate-500 uppercase tracking-[0.25em]">{label}</span>
     </div>
     <div className="text-3xl font-black mb-1 tracking-tighter text-white uppercase italic">{value}</div>
-    <div className="text-[9px] text-slate-600 font-mono uppercase tracking-widest">{change}</div>
+    <div className="text-[10px] text-slate-600 font-mono uppercase tracking-widest">{change}</div>
   </div>
 );
 
 export default App;
+
+    
 
     
