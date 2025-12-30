@@ -113,12 +113,14 @@ const App = () => {
     if (ref) {
       setReferralId(ref);
       setView('public-capture');
-    } else if (!user) {
-      setView('landing');
-    } else {
-      setView('dashboard');
+    } else if (view !== 'login' && view !== 'public-capture') { // Don't redirect away from login or capture
+        if (user) {
+            setView('dashboard');
+        } else {
+            setView('landing');
+        }
     }
-  }, [user]);
+  }, [user, view]); // Rerun when user or view state changes
 
   // 2. Authentication Lifecycle (Rule 3)
   useEffect(() => {
@@ -149,6 +151,7 @@ const App = () => {
       }
     } catch (err) {
       setAuthError("Unauthorized Token. Access Denied.");
+      // Fallback for demo purposes
       if (passcode === "GFTN-2025") {
         await signInAnonymously(auth);
         setView('dashboard');
@@ -187,9 +190,6 @@ const App = () => {
 
     try {
       // For public submissions, we need to ensure an owner is assigned.
-      // If it's a referral, use the referralId.
-      // If it's from the landing page, we can assign to a default owner or handle as needed.
-      // For this implementation, we'll use referralId or a generic 'public-enrollment' owner.
       let finalOwnerId = referralId || user?.uid || 'public-enrollment-lead';
 
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
@@ -202,15 +202,9 @@ const App = () => {
         intelligenceTier: formData.gap.toLowerCase().includes('quantum') ? 'Quantum-Ready' : 'Classical-ML'
       });
       
-      setFormData({ name: '', title: '', company: '', gap: '', sector: 'Tech' });
-      setSubmitted(true); // Show success state for both public flows
+      setSubmitted(true);
+      // We don't reset form data here so we can use it in the success message
       
-      if (!referralId) {
-        // Don't change view for landing page submission, just show 'submitted' state.
-      } else {
-        // This is for the QR flow
-      }
-
     } catch (err) { console.error("Injection Error:", err); }
   };
 
@@ -253,13 +247,29 @@ const App = () => {
             
             <div>
             {submitted ? (
-              <div className="bg-slate-900/40 border border-slate-800 p-12 rounded-[2.5rem] text-center space-y-6 animate-in zoom-in duration-500">
-                <div className="w-20 h-20 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto">
-                  <CheckCircle2 size={40} className="text-emerald-500" />
+              <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-left space-y-6 animate-in zoom-in duration-500">
+                <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
+                      <CheckCircle2 size={32} className="text-emerald-500" />
+                    </div>
+                    <div>
+                        <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
+                        <p className="text-slate-400 text-sm">Hello {formData.name}, thank you for contributing.</p>
+                    </div>
                 </div>
-                <div className="space-y-2">
-                  <h3 className="text-2xl font-bold text-white">Thank You for Your Contribution</h3>
-                  <p className="text-slate-400 text-sm">Your expertise has been logged. A lead from our partnership team will be in touch to schedule your complimentary data briefing and discuss the full scope of the research.</p>
+                <div className="text-slate-400 text-xs space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
+                    <p>By sharing your perspective on {formData.company}'s current technical gaps, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
+                    <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
+                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine. My team and I are analyzing your specific "Technical Gap" against our current sector benchmarks.</p>
+                    <p>You can expect:</p>
+                    <ul className="list-disc list-outside pl-4 space-y-1">
+                      <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
+                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call with me to discuss "Horizontal Solution Strategies".</li>
+                      <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
+                    </ul>
+                     <p className="text-[11px] text-slate-500 pt-4">
+                        Note: This initiative is an advisor-led research motion within my team at HSBC Life and is designed to identify economic opportunities through technical innovation.
+                    </p>
                 </div>
               </div>
             ) : (
@@ -301,15 +311,31 @@ const App = () => {
           </div>
 
           {submitted ? (
-            <div className="bg-slate-900/40 border border-slate-800 p-12 rounded-[2.5rem] text-center space-y-6 animate-in zoom-in duration-500">
-              <div className="w-20 h-20 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto">
-                <CheckCircle2 size={40} className="text-emerald-500" />
+              <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-left space-y-6 animate-in zoom-in duration-500">
+                <div className="flex items-center gap-4">
+                    <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
+                      <CheckCircle2 size={32} className="text-emerald-500" />
+                    </div>
+                    <div>
+                        <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
+                        <p className="text-slate-400 text-sm">Hello {formData.name}, thank you for contributing.</p>
+                    </div>
+                </div>
+                <div className="text-slate-400 text-xs space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
+                    <p>By sharing your perspective on {formData.company}'s current technical gaps, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
+                    <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
+                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine. My team and I are analyzing your specific "Technical Gap" against our current sector benchmarks.</p>
+                    <p>You can expect:</p>
+                    <ul className="list-disc list-outside pl-4 space-y-1">
+                      <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
+                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call with me to discuss "Horizontal Solution Strategies".</li>
+                      <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
+                    </ul>
+                     <p className="text-[11px] text-slate-500 pt-4">
+                        Note: This initiative is an advisor-led research motion within my team at HSBC Life and is designed to identify economic opportunities through technical innovation.
+                    </p>
+                </div>
               </div>
-              <div className="space-y-2">
-                <h3 className="text-2xl font-bold text-white">Intelligence Logged</h3>
-                <p className="text-slate-400 text-sm">Your technical gap analysis has been successfully aggregated. A Partnerships Lead will reach out with the initial data briefing.</p>
-              </div>
-            </div>
           ) : (
             <form onSubmit={handleSubmitLead} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
               <div className="grid grid-cols-2 gap-6">
@@ -579,5 +605,3 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
-
-    
