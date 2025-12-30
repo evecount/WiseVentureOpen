@@ -2,12 +2,13 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { initializeApp } from 'firebase/app';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
   signInAnonymously, 
   signInWithCustomToken, 
-  onAuthStateChanged 
+  onAuthStateChanged,
+  type Auth
 } from 'firebase/auth';
 import { 
   getFirestore, 
@@ -17,7 +18,8 @@ import {
   onSnapshot, 
   query, 
   addDoc, 
-  serverTimestamp 
+  serverTimestamp,
+  type Firestore
 } from 'firebase/firestore';
 import { 
   LineChart, 
@@ -46,24 +48,21 @@ import {
 } from 'lucide-react';
 
 // --- Firebase Configuration ---
-// Note: This app uses its own Firebase initialization.
-// For a multi-page app, consider moving this to a shared provider.
-const firebaseConfig = {}; // Placeholder for your Firebase config
+const firebaseConfig = {
+  "projectId": "referru-outreach-ai",
+  "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
+  "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
+  "authDomain": "referru-outreach-ai.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "331509652148"
+};
 const appId = 'equity-intelligence-studio';
 
-// Initialize Firebase
-let app;
-let auth;
-let db;
-
-try {
-  app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  db = getFirestore(app);
-} catch (e) {
-  console.error("Firebase initialization error:", e);
+interface FirebaseInstances {
+  app: FirebaseApp;
+  auth: Auth;
+  db: Firestore;
 }
-
 
 const App = () => {
   const [user, setUser] = useState<any>(null);
@@ -71,6 +70,19 @@ const App = () => {
   const [view, setView] = useState('dashboard'); // 'dashboard', 'add-lead', 'research'
   const [loading, setLoading] = useState(true);
   const [formData, setFormData] = useState({ name: '', title: '', company: '', gap: '', sector: 'Tech' });
+
+  const { app, auth, db } = useMemo<Partial<FirebaseInstances>>(() => {
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      return { app, auth, db };
+    } catch (e) {
+      console.error("Firebase initialization error:", e);
+      return {};
+    }
+  }, []);
+
 
   // 1. Authentication Lifecycle
   useEffect(() => {
@@ -94,7 +106,7 @@ const App = () => {
       setLoading(false);
     });
     return () => unsubscribe();
-  }, []);
+  }, [auth]);
 
   // 2. Data Fetching
   useEffect(() => {
@@ -108,7 +120,7 @@ const App = () => {
     }, (err) => console.error("Firestore Error:", err));
 
     return () => unsubscribe();
-  }, [user]);
+  }, [user, db]);
 
   const handleSubmitLead = async (e: React.FormEvent) => {
     e.preventDefault();
