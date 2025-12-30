@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -56,7 +57,8 @@ import {
   Share2,
   Download,
   ExternalLink,
-  Smartphone
+  Smartphone,
+  ArrowRight
 } from 'lucide-react';
 
 // --- Firebase Configuration & Strategic Identity ---
@@ -80,7 +82,7 @@ const App = () => {
   // Strategic State Management
   const [user, setUser] = useState<any>(null);
   const [leads, setLeads] = useState<any[]>([]);
-  const [view, setView] = useState('dashboard'); 
+  const [view, setView] = useState('landing'); // 'landing', 'login', 'dashboard', 'public-capture'
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
   const [passcode, setPasscode] = useState('');
@@ -104,25 +106,23 @@ const App = () => {
     }
   }, []);
 
-
-  // 1. Detect QR/Referral Attribution from URL
+  // 1. App Routing Logic
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const ref = params.get('ref');
     if (ref) {
       setReferralId(ref);
       setView('public-capture');
+    } else if (!user) {
+      setView('landing');
+    } else {
+      setView('dashboard');
     }
-  }, []);
+  }, [user]);
 
   // 2. Authentication Lifecycle (Rule 3)
   useEffect(() => {
     if (!auth) return;
-    const initAuth = async () => {
-      // In a real scenario, __initial_auth_token would be securely provided.
-      // We are not using it here.
-    };
-    initAuth();
     
     const unsubscribe = onAuthStateChanged(auth, (u) => {
       setUser(u);
@@ -139,32 +139,40 @@ const App = () => {
     setAuthError(null);
     try {
       // This is a placeholder for custom token logic.
-      // In a real app, you'd generate a token on a server.
       if (passcode === "GFTN-2025") {
         await signInAnonymously(auth);
+        setView('dashboard');
       } else {
-        // As a demo, we'll treat the passcode as a custom token for illustration.
         // This will likely fail without a real backend generating tokens.
         await signInWithCustomToken(auth, passcode);
+        setView('dashboard');
       }
     } catch (err) {
       setAuthError("Unauthorized Token. Access Denied.");
-      if (passcode === "GFTN-2025") await signInAnonymously(auth);
+      if (passcode === "GFTN-2025") {
+        await signInAnonymously(auth);
+        setView('dashboard');
+      }
     } finally {
       setIsAuthenticating(false);
     }
   };
 
-  const handleLogout = () => auth && signOut(auth);
+  const handleLogout = () => {
+    if (auth) {
+      signOut(auth).then(() => {
+        setView('landing');
+      });
+    }
+  };
 
   // 3. Intelligence Aggregation (Rules 1 & 2)
   useEffect(() => {
-    if (!user || referralId || !db) return; // Don't fetch if in public capture mode
+    if (!user || referralId || !db) return; 
 
     const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
     const unsubscribe = onSnapshot(publicLeadsRef, (snapshot) => {
       const leadsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      // Silo Logic: Only see what you own, or if you are the architect
       const filteredLeads = leadsData.filter(l => l.ownerId === user.uid || user.uid === 'ARCHITECT_ID');
       setLeads(filteredLeads.sort((a, b) => b.createdAt?.seconds - a.createdAt?.seconds));
     }, (err) => console.error("Sync Interrupted", err));
@@ -174,29 +182,35 @@ const App = () => {
 
   const handleSubmitLead = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!db) return;
-
-    // For public capture, we sign in anonymously to write if not authed
-    if (!user && referralId && auth) {
-      await signInAnonymously(auth);
-    }
+    
+    let leadOwnerId = user?.uid;
 
     try {
+      // For public submissions, we need to ensure an owner is assigned.
+      // If it's a referral, use the referralId.
+      // If it's from the landing page, we can assign to a default owner or handle as needed.
+      // For this implementation, we'll use referralId or a generic 'public-enrollment' owner.
+      let finalOwnerId = referralId || user?.uid || 'public-enrollment-lead';
+
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
       await addDoc(publicLeadsRef, {
         ...formData,
-        ownerId: referralId || user?.uid,
+        ownerId: finalOwnerId,
         createdAt: serverTimestamp(),
         status: 'Pilot Vetting',
-        source: referralId ? 'QR_SCAN' : 'MANUAL_ENTRY',
+        source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
         intelligenceTier: formData.gap.toLowerCase().includes('quantum') ? 'Quantum-Ready' : 'Classical-ML'
       });
+      
       setFormData({ name: '', title: '', company: '', gap: '', sector: 'Tech' });
-      if (referralId) {
-        setSubmitted(true);
+      setSubmitted(true); // Show success state for both public flows
+      
+      if (!referralId) {
+        // Don't change view for landing page submission, just show 'submitted' state.
       } else {
-        setView('dashboard');
+        // This is for the QR flow
       }
+
     } catch (err) { console.error("Injection Error:", err); }
   };
 
@@ -206,6 +220,71 @@ const App = () => {
       <p className="text-[10px] font-mono uppercase tracking-[0.4em] opacity-50">Secure_Handshake_Initiated</p>
     </div>
   );
+
+  // --- VIEW: LANDING PAGE (For Ad Campaigns / COIs) ---
+  if (view === 'landing') {
+    return (
+      <div className="min-h-screen bg-slate-950 text-slate-200 font-sans">
+        <div className="absolute inset-0 bg-grid-slate-900/[0.04] bg-[bottom_1px_center] dark:bg-grid-slate-400/[0.05] dark:bg-bottom dark:border-b dark:border-slate-100/5"></div>
+        <div className="container mx-auto px-6 py-12 relative z-10">
+          <header className="flex justify-between items-center mb-24">
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/40">
+                <Shield size={18} className="text-white" />
+              </div>
+              <h1 className="font-black text-sm tracking-tighter text-white uppercase">Equity Intelligence</h1>
+            </div>
+            <button onClick={() => setView('login')} className="px-5 py-2.5 bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-colors">Team Login</button>
+          </header>
+
+          <main className="grid md:grid-cols-2 gap-16 items-center">
+            <div className="space-y-6">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-widest italic">
+                Confidential Research Initiative
+              </div>
+              <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
+              <p className="text-slate-400 text-lg max-w-lg leading-relaxed">
+                As a trusted Center of Influence—a premier CPA, attorney, or consultant—your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
+              </p>
+              <p className="text-slate-500 text-sm max-w-lg">
+                Contribute your anonymous "voice of the customer" data and gain priority access to the resulting intelligence briefs. Help shape the future of strategic wealth architecture.
+              </p>
+            </div>
+            
+            <div>
+            {submitted ? (
+              <div className="bg-slate-900/40 border border-slate-800 p-12 rounded-[2.5rem] text-center space-y-6 animate-in zoom-in duration-500">
+                <div className="w-20 h-20 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center mx-auto">
+                  <CheckCircle2 size={40} className="text-emerald-500" />
+                </div>
+                <div className="space-y-2">
+                  <h3 className="text-2xl font-bold text-white">Thank You for Your Contribution</h3>
+                  <p className="text-slate-400 text-sm">Your expertise has been logged. A lead from our partnership team will be in touch to schedule your complimentary data briefing and discuss the full scope of the research.</p>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitLead} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
+                <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">Enroll in the Project</h3>
+                <div className="grid grid-cols-2 gap-6">
+                  <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
+                  <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Firm or Company Name" />
+                </div>
+                <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="e.g. Partner, CPA" />
+                <div className="space-y-3">
+                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">Observed Gap in Client Equity/Benefits</label>
+                  <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[100px] text-sm text-slate-300 placeholder:text-slate-800 transition-all" value={formData.gap} onChange={(e) => setFormData({...formData, gap: e.target.value})} placeholder="Describe a common challenge you see..." />
+                </div>
+                <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
+                  Submit & Enroll
+                </button>
+              </form>
+            )}
+            </div>
+          </main>
+        </div>
+      </div>
+    );
+  }
 
   // --- VIEW: PUBLIC LEAD CAPTURE (Scan Result) ---
   if (view === 'public-capture') {
@@ -254,7 +333,7 @@ const App = () => {
   }
 
   // --- VIEW: SECURE GATEWAY (Team Login) ---
-  if (!user) return (
+  if (view === 'login' || !user) return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0f172a,transparent)] opacity-40"></div>
       <div className="w-full max-w-md relative z-10 space-y-10">
@@ -500,3 +579,5 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
+
+    
