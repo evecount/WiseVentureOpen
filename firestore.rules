@@ -1,0 +1,15 @@
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /artifacts/equity-intelligence-studio/public/data/leads/{leadId} {
+      // Rule: Team members can only see their own leads. 
+      // The Architect (Admin) can see everything.
+      allow read: if request.auth != null && 
+                  (resource.data.ownerId == request.auth.uid || 
+                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ARCHITECT');
+      
+      // Rule: Public capture is allowed.
+      allow create: if true; 
+    }
+  }
+}

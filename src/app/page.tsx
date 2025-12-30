@@ -78,6 +78,13 @@ interface FirebaseInstances {
   db: Firestore;
 }
 
+const techGaps = [
+    { value: 'Concentrated Stock Risk', label: 'Concentrated Stock Risk: Over-exposure without hedging or diversification logic.' },
+    { value: 'Intelligence Latency', label: 'Intelligence Latency: Delayed reaction to market volatility.' },
+    { value: 'Cross-Border Complexity', label: 'Cross-Border Complexity: Tax and transfer inefficiencies.' },
+    { value: 'Legacy Preservation', label: 'Legacy Preservation: Lack of automated, high-stability structures.' }
+];
+
 const App = () => {
   // Strategic State Management
   const [user, setUser] = useState<any>(null);
@@ -194,19 +201,15 @@ const App = () => {
   const handleResearchSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
       try {
-        let finalOwnerId = referralId || user?.uid || 'public-enrollment-lead';
-  
         const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
         await addDoc(publicLeadsRef, {
-          ...formData,
-          ownerId: finalOwnerId,
-          createdAt: serverTimestamp(),
-          status: 'Pilot Vetting',
-          source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
+            ...formData,
+            ownerId: referralId || auth?.currentUser?.uid || 'direct', // Direct attribution
+            createdAt: serverTimestamp(),
+            status: 'Intelligence Analysis',
+            source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
         });
-        
         setSubmitted(true);
-        
       } catch (err) { console.error("Injection Error:", err); }
     };
 
@@ -296,12 +299,7 @@ const App = () => {
                             label="Key Friction Point" 
                             value={formData.technicalGap} 
                             onChange={(v) => setFormData({...formData, technicalGap: v})} 
-                            options={[
-                                { value: 'Concentrated Stock Risk', label: 'Concentrated Stock Risk: Over-exposure without hedging.' },
-                                { value: 'Intelligence Latency', label: 'Intelligence Latency: Delayed reaction to market volatility.' },
-                                { value: 'Cross-Border Complexity', label: 'Cross-Border Complexity: Tax and transfer inefficiencies.' },
-                                { value: 'Legacy Preservation', label: 'Legacy Preservation: Lack of automated, high-stability structures.' }
-                            ]} 
+                            options={techGaps} 
                         />
                     </div>
                 ) : (
@@ -311,7 +309,7 @@ const App = () => {
                     </div>
                 )}
                 
-                <button type="button" onClick={step === 1 ? () => setStep(2) : handleResearchSubmit} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
+                <button type="button" onClick={step === 1 ? () => setStep(2) : (e) => handleResearchSubmit(e as any)} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
                    {step === 1 ? 'Begin Assessment' : 'Authenticate & Join Pilot'} <ArrowRight size={16}/>
                 </button>
               </form>
