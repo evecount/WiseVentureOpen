@@ -89,9 +89,10 @@ const App = () => {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   const [referralId, setReferralId] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [step, setStep] = useState(1);
   
   const [formData, setFormData] = useState({ 
-    name: '', title: '', company: '', gap: '', sector: 'Tech'
+    name: '', title: '', company: '', technicalGap: '', sector: 'Tech'
   });
 
   const { app, auth, db } = useMemo<Partial<FirebaseInstances>>(() => {
@@ -113,14 +114,19 @@ const App = () => {
     if (ref) {
       setReferralId(ref);
       setView('public-capture');
-    } else if (view !== 'login' && view !== 'public-capture') { // Don't redirect away from login or capture
-        if (user) {
-            setView('dashboard');
-        } else {
-            setView('landing');
-        }
     }
-  }, [user, view]); // Rerun when user or view state changes
+  }, []);
+
+  useEffect(() => {
+    if (view === 'login' || view === 'public-capture') return;
+
+    if (!user) {
+      setView('landing');
+    } else {
+      setView('dashboard');
+    }
+  }, [user, view]);
+
 
   // 2. Authentication Lifecycle (Rule 3)
   useEffect(() => {
@@ -186,7 +192,10 @@ const App = () => {
   const handleSubmitLead = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    let leadOwnerId = user?.uid;
+    if (step === 1) {
+        setStep(2);
+        return;
+    }
 
     try {
       // For public submissions, we need to ensure an owner is assigned.
@@ -199,11 +208,10 @@ const App = () => {
         createdAt: serverTimestamp(),
         status: 'Pilot Vetting',
         source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
-        intelligenceTier: formData.gap.toLowerCase().includes('quantum') ? 'Quantum-Ready' : 'Classical-ML'
+        intelligenceTier: formData.technicalGap.toLowerCase().includes('quantum') ? 'Quantum-Ready' : 'Classical-ML'
       });
       
       setSubmitted(true);
-      // We don't reset form data here so we can use it in the success message
       
     } catch (err) { console.error("Injection Error:", err); }
   };
@@ -274,18 +282,30 @@ const App = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmitLead} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
-                <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">Enroll in the Project</h3>
-                <div className="grid grid-cols-2 gap-6">
-                  <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
-                  <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Firm or Company Name" />
+                 <div className="space-y-2 text-center">
+                  <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Stage {step} of 2</span>
+                  <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">{step === 1 ? 'Strategic Profile' : 'Technical Intelligence'}</h3>
                 </div>
-                <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="e.g. Partner, CPA" />
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">Observed Gap in Client Equity/Benefits</label>
-                  <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[100px] text-sm text-slate-300 placeholder:text-slate-800 transition-all" value={formData.gap} onChange={(e) => setFormData({...formData, gap: e.target.value})} placeholder="Describe a common challenge you see..." />
-                </div>
+
+                {step === 1 ? (
+                    <div className="space-y-8 animate-in fade-in duration-500">
+                        <div className="grid grid-cols-2 gap-6">
+                            <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
+                            <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Firm or Company Name" />
+                        </div>
+                        <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="e.g. Partner, CPA" />
+                    </div>
+                ) : (
+                    <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
+                         <div className="space-y-3">
+                            <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">Observed Gap in Client Equity/Benefits</label>
+                            <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[100px] text-sm text-slate-300 placeholder:text-slate-800 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe a common challenge you see..." />
+                        </div>
+                    </div>
+                )}
+                
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
-                  Submit & Enroll
+                   {step === 1 ? 'Next Phase' : 'Submit & Enroll'} <ArrowRight size={16}/>
                 </button>
               </form>
             )}
@@ -345,7 +365,7 @@ const App = () => {
               <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="e.g. VP of Operations" />
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">What is the #1 Gap in your current Equity/Benefits strategy?</label>
-                <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[140px] text-sm text-slate-300 placeholder:text-slate-900 transition-all" value={formData.gap} onChange={(e) => setFormData({...formData, gap: e.target.value})} placeholder="Describe your technical or wealth generation challenge..." />
+                <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[140px] text-sm text-slate-300 placeholder:text-slate-900 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe your technical or wealth generation challenge..." />
               </div>
               <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
                 Submit Voice of Customer
@@ -473,7 +493,7 @@ const App = () => {
                               {lead.source || 'MANUAL'}
                             </div>
                           </td>
-                          <td className="px-8 py-6 text-slate-500 italic max-w-xs truncate">"{lead.gap}"</td>
+                          <td className="px-8 py-6 text-slate-500 italic max-w-xs truncate">"{lead.technicalGap}"</td>
                           <td className="px-8 py-6">
                             <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-500 uppercase">
                               <CheckCircle2 size={12} /> {lead.status}
@@ -549,7 +569,7 @@ const App = () => {
                 <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Company" />
                 <div className="space-y-3">
                   <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Technical Gap Insight</label>
-                  <textarea required className="w-full bg-slate-950/50 border border-slate-800 rounded-[2rem] px-8 py-6 focus:ring-2 focus:ring-blue-600 outline-none min-h-[160px] text-sm text-slate-300 transition-all placeholder:text-slate-900" value={formData.gap} onChange={(e) => setFormData({...formData, gap: e.target.value})} placeholder="Strategic gap detail..." />
+                  <textarea required className="w-full bg-slate-950/50 border border-slate-800 rounded-[2rem] px-8 py-6 focus:ring-2 focus:ring-blue-600 outline-none min-h-[160px] text-sm text-slate-300 transition-all placeholder:text-slate-900" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Strategic gap detail..." />
                 </div>
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-5 rounded-[2rem] shadow-2xl uppercase tracking-[0.2em] text-xs">
                   Aggregate Intelligence
@@ -605,3 +625,5 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
+
+    
