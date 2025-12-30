@@ -4,7 +4,7 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'App Studio',
+  title: 'Equity Intelligence Studio',
   description: 'Built with Firebase and Next.js',
 };
 
@@ -14,7 +14,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -27,10 +27,8 @@ export default function RootLayout({
           rel="stylesheet"
         ></link>
       </head>
-      <body className="font-body antialiased">
-        <main className="min-h-screen bg-background text-foreground">
-          {children}
-        </main>
+      <body className="font-sans antialiased">
+        {children}
         <Toaster />
       </body>
     </html>
