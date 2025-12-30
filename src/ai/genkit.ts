@@ -1,9 +1,9 @@
+
 import {genkit} from 'genkit';
 import {googleAI} from '@genkit-ai/googleai';
 
 // This will be read by the googleAI plugin constructor.
-// If it's undefined or invalid, the plugin will throw a runtime error when an AI call is made,
-// which will be caught and displayed in the UI.
+// If it's undefined or invalid, the plugin will throw a runtime error when an AI call is made.
 const googleApiKey = process.env.GOOGLE_API_KEY;
 
 export const ai = genkit({
@@ -12,5 +12,6 @@ export const ai = genkit({
       apiKey: googleApiKey,
     }),
   ],
-  model: 'googleai/gemini-2.0-flash',
+  logLevel: 'debug',
+  enableTracingAndMetrics: true,
 });

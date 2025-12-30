@@ -2,11 +2,10 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
-import { AppHeader } from '@/components/layout/header';
 
 export const metadata: Metadata = {
-  title: 'Cypher Master',
-  description: 'A tool to solve the 15-word cypher.',
+  title: 'App Studio',
+  description: 'Built with Firebase and Next.js',
 };
 
 export default function RootLayout({
