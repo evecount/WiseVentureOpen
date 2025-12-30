@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -238,9 +239,9 @@ const App = () => {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-widest italic">
                 Confidential Research Initiative
               </div>
-              <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">The Alpha of Stability in APAC Wealth.</h1>
+              <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
               <p className="text-slate-400 text-lg max-w-lg leading-relaxed">
-                An executive briefing on the impact of "Intelligence Latency" in classical wealth models and the strategic advantage of Machine Learning in equity preservation.
+                As a trusted Center of Influence—a premier CPA, attorney, or consultant—your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
               </p>
               <div className="grid grid-cols-3 gap-4 pt-4 text-center">
                   <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
@@ -283,7 +284,7 @@ const App = () => {
               <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-2 text-center">
                   <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
-                  <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">{step === 1 ? 'Strategic Assessment' : 'Advisory Board'}</h3>
+                  <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">{step === 1 ? 'Enroll in the Project' : 'Join the Advisory Board'}</h3>
                 </div>
 
                 {step === 1 ? (
@@ -291,7 +292,17 @@ const App = () => {
                         <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(v) => setFormData({...formData, teamSize: v})} options={['1-50', '51-200', '201-1000', '1000+']} />
                         <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(v) => setFormData({...formData, equityModel: v})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
                         <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(v) => setFormData({...formData, leadershipPriority: v})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
-                        <SelectInput label="Key Friction Point" value={formData.technicalGap} onChange={(v) => setFormData({...formData, technicalGap: v})} options={['Concentrated Stock Risk', 'Intelligence Latency', 'Cross-Border Complexity', 'Legacy Preservation']} />
+                        <SelectInput 
+                            label="Key Friction Point" 
+                            value={formData.technicalGap} 
+                            onChange={(v) => setFormData({...formData, technicalGap: v})} 
+                            options={[
+                                { value: 'Concentrated Stock Risk', label: 'Concentrated Stock Risk: Over-exposure without hedging.' },
+                                { value: 'Intelligence Latency', label: 'Intelligence Latency: Delayed reaction to market volatility.' },
+                                { value: 'Cross-Border Complexity', label: 'Cross-Border Complexity: Tax and transfer inefficiencies.' },
+                                { value: 'Legacy Preservation', label: 'Legacy Preservation: Lack of automated, high-stability structures.' }
+                            ]} 
+                        />
                     </div>
                 ) : (
                     <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
@@ -301,7 +312,7 @@ const App = () => {
                 )}
                 
                 <button type="button" onClick={step === 1 ? () => setStep(2) : handleResearchSubmit} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
-                   {step === 1 ? 'Proceed to Final Step' : 'Authenticate & Join Pilot'} <ArrowRight size={16}/>
+                   {step === 1 ? 'Begin Assessment' : 'Authenticate & Join Pilot'} <ArrowRight size={16}/>
                 </button>
               </form>
             )}
@@ -560,11 +571,16 @@ const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { lab
   </div>
 );
 
-const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: string[] }) => (
+const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
     <div className="space-y-3 px-1 text-left">
         <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest font-mono">{label}</label>
         <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all appearance-none" value={value} onChange={(e) => onChange(e.target.value)}>
-            {options.map(o => <option key={o} value={o}>{o}</option>)}
+            {options.map(o => {
+                if (typeof o === 'string') {
+                    return <option key={o} value={o}>{o}</option>
+                }
+                return <option key={o.value} value={o.value}>{o.label}</option>
+            })}
         </select>
     </div>
 );
