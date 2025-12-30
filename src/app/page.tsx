@@ -58,7 +58,8 @@ import {
   Download,
   ExternalLink,
   Smartphone,
-  ArrowRight
+  ArrowRight,
+  ChevronDown
 } from 'lucide-react';
 
 // --- Firebase Configuration & Strategic Identity ---
@@ -126,6 +127,10 @@ const App = () => {
     if (ref) {
       setReferralId(ref);
       setView('public-capture');
+    } else {
+      // For returning anonymous users, default to landing page
+      // instead of automatically showing dashboard.
+      setView('landing');
     }
   }, []);
 
@@ -133,7 +138,7 @@ const App = () => {
     if (view === 'login' || view === 'public-capture' || view === 'landing') return;
 
     if (!user) {
-      setView('landing');
+      // This state is now handled by the explicit 'login' view
     } else {
       setView('dashboard');
     }
@@ -180,6 +185,8 @@ const App = () => {
     if (auth) {
       signOut(auth).then(() => {
         setView('landing');
+        setStep(1);
+        setSubmitted(false);
       });
     }
   };
@@ -201,6 +208,7 @@ const App = () => {
   const handleResearchSubmit = async (e: React.FormEvent) => {
       e.preventDefault();
       try {
+        if (!auth || !db) return;
         const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
         await addDoc(publicLeadsRef, {
             ...formData,
@@ -268,15 +276,14 @@ const App = () => {
                     </div>
                     <div>
                         <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
-                        <p className="text-slate-400 text-sm">Hello, thank you for contributing.</p>
+                        <p className="text-slate-400 text-sm">Thank you for contributing to the Equity Intelligence Pilot.</p>
                     </div>
                 </div>
                 <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
                     <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
-                    <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
-                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine.</p>
-                    <p>You can expect:</p>
-                    <ul className="list-disc list-outside pl-4 space-y-1">
+                    <h4 className="font-bold text-white !mt-6">What Happens Next?</h4>
+                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine. You can expect:</p>
+                    <ul className="list-disc list-outside pl-4 space-y-2 mt-2">
                       <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
                       <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call to discuss "Horizontal Solution Strategies".</li>
                       <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
@@ -284,7 +291,7 @@ const App = () => {
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
+              <form onSubmit={step === 1 ? (e) => {e.preventDefault(); setStep(2)} : (e) => handleResearchSubmit(e)} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-2 text-center">
                   <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
                   <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">{step === 1 ? 'Enroll in the Project' : 'Join the Advisory Board'}</h3>
@@ -309,8 +316,8 @@ const App = () => {
                     </div>
                 )}
                 
-                <button type="button" onClick={step === 1 ? () => setStep(2) : (e) => handleResearchSubmit(e as any)} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
-                   {step === 1 ? 'Begin Assessment' : 'Authenticate & Join Pilot'} <ArrowRight size={16}/>
+                <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
+                   {step === 1 ? 'Begin Assessment' : 'Authenticate & Join Pilot'} <ArrowRight size={18}/>
                 </button>
               </form>
             )}
@@ -564,15 +571,15 @@ const App = () => {
 
 const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
   <div className="space-y-3 px-1 text-left">
-    <label className="text-xs font-black text-slate-400 uppercase tracking-widest font-mono">{label}</label>
-    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+    <label className="text-sm font-bold text-slate-400 uppercase tracking-widest font-mono">{label}</label>
+    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
   </div>
 );
 
 const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
-    <div className="space-y-3 px-1 text-left">
-        <label className="text-xs font-black text-slate-400 uppercase tracking-widest font-mono">{label}</label>
-        <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all appearance-none" value={value} onChange={(e) => onChange(e.target.value)}>
+    <div className="space-y-3 px-1 text-left relative">
+        <label className="text-sm font-bold text-slate-400 uppercase tracking-widest font-mono">{label}</label>
+        <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
             {options.map(o => {
                 if (typeof o === 'string') {
                     return <option key={o} value={o}>{o}</option>
@@ -580,6 +587,7 @@ const SelectInput = ({ label, value, onChange, options }: { label: string, value
                 return <option key={o.value} value={o.value}>{o.label}</option>
             })}
         </select>
+        <ChevronDown className="absolute right-6 top-12 w-6 h-6 text-slate-500 pointer-events-none" />
     </div>
 );
 
@@ -603,7 +611,3 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
-
-    
-
-    
