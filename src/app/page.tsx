@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -92,7 +91,12 @@ const App = () => {
   const [step, setStep] = useState(1);
   
   const [formData, setFormData] = useState({ 
-    name: '', title: '', company: '', technicalGap: '', sector: 'Tech'
+    name: '',
+    email: '',
+    teamSize: '1-50',
+    equityModel: 'RSUs',
+    leadershipPriority: 'Wealth Preservation',
+    technicalGap: 'Concentrated Stock Risk',
   });
 
   const { app, auth, db } = useMemo<Partial<FirebaseInstances>>(() => {
@@ -118,7 +122,7 @@ const App = () => {
   }, []);
 
   useEffect(() => {
-    if (view === 'login' || view === 'public-capture') return;
+    if (view === 'login' || view === 'public-capture' || view === 'landing') return;
 
     if (!user) {
       setView('landing');
@@ -146,18 +150,15 @@ const App = () => {
     setIsAuthenticating(true);
     setAuthError(null);
     try {
-      // This is a placeholder for custom token logic.
       if (passcode === "GFTN-2025") {
         await signInAnonymously(auth);
         setView('dashboard');
       } else {
-        // This will likely fail without a real backend generating tokens.
         await signInWithCustomToken(auth, passcode);
         setView('dashboard');
       }
     } catch (err) {
       setAuthError("Unauthorized Token. Access Denied.");
-      // Fallback for demo purposes
       if (passcode === "GFTN-2025") {
         await signInAnonymously(auth);
         setView('dashboard');
@@ -188,33 +189,26 @@ const App = () => {
 
     return () => unsubscribe();
   }, [user, referralId, db]);
+  
+  const handleResearchSubmit = async (e: React.FormEvent) => {
+      e.preventDefault();
+      try {
+        let finalOwnerId = referralId || user?.uid || 'public-enrollment-lead';
+  
+        const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+        await addDoc(publicLeadsRef, {
+          ...formData,
+          ownerId: finalOwnerId,
+          createdAt: serverTimestamp(),
+          status: 'Pilot Vetting',
+          source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
+        });
+        
+        setSubmitted(true);
+        
+      } catch (err) { console.error("Injection Error:", err); }
+    };
 
-  const handleSubmitLead = async (e: React.FormEvent) => {
-    e.preventDefault();
-    
-    if (step === 1) {
-        setStep(2);
-        return;
-    }
-
-    try {
-      // For public submissions, we need to ensure an owner is assigned.
-      let finalOwnerId = referralId || user?.uid || 'public-enrollment-lead';
-
-      const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
-      await addDoc(publicLeadsRef, {
-        ...formData,
-        ownerId: finalOwnerId,
-        createdAt: serverTimestamp(),
-        status: 'Pilot Vetting',
-        source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
-        intelligenceTier: formData.technicalGap.toLowerCase().includes('quantum') ? 'Quantum-Ready' : 'Classical-ML'
-      });
-      
-      setSubmitted(true);
-      
-    } catch (err) { console.error("Injection Error:", err); }
-  };
 
   if (loading) return (
     <div className="flex flex-col items-center justify-center h-screen bg-slate-950 text-slate-400 gap-4">
@@ -244,13 +238,21 @@ const App = () => {
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-[10px] font-bold uppercase tracking-widest italic">
                 Confidential Research Initiative
               </div>
-              <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
+              <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">The Alpha of Stability in APAC Wealth.</h1>
               <p className="text-slate-400 text-lg max-w-lg leading-relaxed">
-                As a trusted Center of Influence—a premier CPA, attorney, or consultant—your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
+                An executive briefing on the impact of "Intelligence Latency" in classical wealth models and the strategic advantage of Machine Learning in equity preservation.
               </p>
-              <p className="text-slate-500 text-sm max-w-lg">
-                Contribute your anonymous "voice of the customer" data and gain priority access to the resulting intelligence briefs. Help shape the future of strategic wealth architecture.
-              </p>
+              <div className="grid grid-cols-3 gap-4 pt-4 text-center">
+                  <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
+                      <h3 className="text-xs font-bold text-white uppercase">Technical Rigor</h3>
+                  </div>
+                   <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
+                      <h3 className="text-xs font-bold text-white uppercase">Confidentiality</h3>
+                  </div>
+                   <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
+                      <h3 className="text-xs font-bold text-white uppercase">Direct Impact</h3>
+                  </div>
+              </div>
             </div>
             
             <div>
@@ -262,50 +264,44 @@ const App = () => {
                     </div>
                     <div>
                         <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
-                        <p className="text-slate-400 text-sm">Hello {formData.name}, thank you for contributing.</p>
+                        <p className="text-slate-400 text-sm">Hello, thank you for contributing.</p>
                     </div>
                 </div>
                 <div className="text-slate-400 text-xs space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
-                    <p>By sharing your perspective on {formData.company}'s current technical gaps, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
+                    <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
                     <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
-                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine. My team and I are analyzing your specific "Technical Gap" against our current sector benchmarks.</p>
+                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine.</p>
                     <p>You can expect:</p>
                     <ul className="list-disc list-outside pl-4 space-y-1">
                       <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
-                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call with me to discuss "Horizontal Solution Strategies".</li>
+                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call to discuss "Horizontal Solution Strategies".</li>
                       <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
                     </ul>
-                     <p className="text-[11px] text-slate-500 pt-4">
-                        Note: This initiative is an advisor-led research motion within my team at HSBC Life and is designed to identify economic opportunities through technical innovation.
-                    </p>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmitLead} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
+              <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-2 text-center">
-                  <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Stage {step} of 2</span>
-                  <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">{step === 1 ? 'Strategic Profile' : 'Technical Intelligence'}</h3>
+                  <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
+                  <h3 className="text-center font-bold text-white text-lg uppercase tracking-widest">{step === 1 ? 'Strategic Assessment' : 'Advisory Board'}</h3>
                 </div>
 
                 {step === 1 ? (
                     <div className="space-y-8 animate-in fade-in duration-500">
-                        <div className="grid grid-cols-2 gap-6">
-                            <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
-                            <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Firm or Company Name" />
-                        </div>
-                        <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="e.g. Partner, CPA" />
+                        <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(v) => setFormData({...formData, teamSize: v})} options={['1-50', '51-200', '201-1000', '1000+']} />
+                        <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(v) => setFormData({...formData, equityModel: v})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
+                        <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(v) => setFormData({...formData, leadershipPriority: v})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
+                        <SelectInput label="Key Friction Point" value={formData.technicalGap} onChange={(v) => setFormData({...formData, technicalGap: v})} options={['Concentrated Stock Risk', 'Intelligence Latency', 'Cross-Border Complexity', 'Legacy Preservation']} />
                     </div>
                 ) : (
                     <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
-                         <div className="space-y-3">
-                            <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">Observed Gap in Client Equity/Benefits</label>
-                            <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[100px] text-sm text-slate-300 placeholder:text-slate-800 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe a common challenge you see..." />
-                        </div>
+                         <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="e.g. Jane Doe" />
+                         <FormInput label="Your Email" value={formData.email} onChange={(v) => setFormData({...formData, email: v})} placeholder="For briefing access" />
                     </div>
                 )}
                 
-                <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
-                   {step === 1 ? 'Next Phase' : 'Submit & Enroll'} <ArrowRight size={16}/>
+                <button type="button" onClick={step === 1 ? () => setStep(2) : handleResearchSubmit} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-xs">
+                   {step === 1 ? 'Proceed to Final Step' : 'Authenticate & Join Pilot'} <ArrowRight size={16}/>
                 </button>
               </form>
             )}
@@ -338,31 +334,24 @@ const App = () => {
                     </div>
                     <div>
                         <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
-                        <p className="text-slate-400 text-sm">Hello {formData.name}, thank you for contributing.</p>
+                        <p className="text-slate-400 text-sm">Hello, thank you for contributing.</p>
                     </div>
                 </div>
                 <div className="text-slate-400 text-xs space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
-                    <p>By sharing your perspective on {formData.company}'s current technical gaps, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
+                    <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
                     <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
-                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine. My team and I are analyzing your specific "Technical Gap" against our current sector benchmarks.</p>
+                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine.</p>
                     <p>You can expect:</p>
                     <ul className="list-disc list-outside pl-4 space-y-1">
                       <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
-                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call with me to discuss "Horizontal Solution Strategies".</li>
+                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call to discuss "Horizontal Solution Strategies".</li>
                       <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
                     </ul>
-                     <p className="text-[11px] text-slate-500 pt-4">
-                        Note: This initiative is an advisor-led research motion within my team at HSBC Life and is designed to identify economic opportunities through technical innovation.
-                    </p>
                 </div>
               </div>
           ) : (
-            <form onSubmit={handleSubmitLead} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
-              <div className="grid grid-cols-2 gap-6">
-                <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
-                <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Company Name" />
-              </div>
-              <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="e.g. VP of Operations" />
+            <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
+              <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
               <div className="space-y-3">
                 <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest px-1">What is the #1 Gap in your current Equity/Benefits strategy?</label>
                 <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[140px] text-sm text-slate-300 placeholder:text-slate-900 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe your technical or wealth generation challenge..." />
@@ -426,7 +415,6 @@ const App = () => {
           </div>
           <div className="space-y-1">
             <NavItem active={view === 'dashboard'} onClick={() => setView('dashboard')} icon={<LayoutDashboard size={18} />} label="Dashboard" />
-            <NavItem active={view === 'add-lead'} onClick={() => setView('add-lead')} icon={<Plus size={18} />} label="Inject Lead" />
             <NavItem active={view === 'share'} onClick={() => setView('share')} icon={<QrCode size={18} />} label="Share Studio" />
             <NavItem active={view === 'research'} onClick={() => setView('research')} icon={<BarChart3 size={18} />} label="Intelligence" />
           </div>
@@ -471,34 +459,24 @@ const App = () => {
                     <thead className="bg-slate-800/20 text-slate-500 text-[10px] uppercase tracking-[0.2em] font-bold">
                       <tr>
                         <th className="px-8 py-6 text-white/50">Prospect</th>
-                        <th className="px-8 py-6 text-white/50">Organization</th>
-                        <th className="px-8 py-6 text-white/50">Source</th>
-                        <th className="px-8 py-6 text-white/50">Technical Gap</th>
-                        <th className="px-8 py-6 text-white/50">Status</th>
+                        <th className="px-8 py-6 text-white/50">Details</th>
+                        <th className="px-8 py-6 text-white/50">Objective</th>
+                        <th className="px-8 py-6 text-white/50">Friction Point</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-800/50">
                       {leads.map((lead) => (
                         <tr key={lead.id} className="hover:bg-blue-600/5 transition-colors group">
                           <td className="px-8 py-6">
-                            <div className="font-bold text-white">{lead.name}</div>
-                            <div className="text-[9px] text-slate-500 uppercase font-mono">{lead.title}</div>
+                            <div className="font-bold text-white">{lead.name || 'Anonymous'}</div>
+                            <div className="text-[9px] text-slate-500 uppercase font-mono">{lead.email || 'Not Provided'}</div>
                           </td>
-                          <td className="px-8 py-6">
-                            <span className="px-3 py-1 rounded-lg bg-slate-800/80 text-[10px] font-black text-slate-400 border border-slate-700 uppercase">{lead.company}</span>
+                           <td className="px-8 py-6">
+                            <div className="font-bold text-slate-300 text-xs">{lead.teamSize} Team</div>
+                            <div className="text-[9px] text-slate-500 uppercase font-mono">{lead.equityModel}</div>
                           </td>
-                          <td className="px-8 py-6">
-                            <div className="text-[10px] font-black uppercase text-blue-400 flex items-center gap-1">
-                              {lead.source === 'QR_SCAN' ? <QrCode size={10} /> : <Plus size={10} />}
-                              {lead.source || 'MANUAL'}
-                            </div>
-                          </td>
-                          <td className="px-8 py-6 text-slate-500 italic max-w-xs truncate">"{lead.technicalGap}"</td>
-                          <td className="px-8 py-6">
-                            <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-500 uppercase">
-                              <CheckCircle2 size={12} /> {lead.status}
-                            </div>
-                          </td>
+                          <td className="px-8 py-6 text-slate-400 font-medium text-xs">{lead.leadershipPriority}</td>
+                          <td className="px-8 py-6 text-slate-500 italic max-w-xs truncate text-xs">"{lead.technicalGap}"</td>
                         </tr>
                       ))}
                     </tbody>
@@ -553,31 +531,7 @@ const App = () => {
               </div>
             </div>
           )}
-
-          {view === 'add-lead' && (
-            <div className="max-w-2xl mx-auto space-y-8 animate-in zoom-in duration-300">
-              <div className="text-center space-y-3">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/5 border border-blue-500/20 rounded-full text-blue-400 text-[9px] font-black uppercase tracking-[0.3em] italic">Manual Intelligence Ingestion</div>
-                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Record Field Insight</h2>
-                <p className="text-slate-500 text-sm font-medium">Record a lead acquired through offline strategic engagement.</p>
-              </div>
-              <form onSubmit={handleSubmitLead} className="bg-slate-900/30 border border-slate-800 p-12 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
-                <div className="grid grid-cols-2 gap-8">
-                  <FormInput label="Prospect Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Name" />
-                  <FormInput label="Professional Title" value={formData.title} onChange={(v) => setFormData({...formData, title: v})} placeholder="Title" />
-                </div>
-                <FormInput label="Organization" value={formData.company} onChange={(v) => setFormData({...formData, company: v})} placeholder="Company" />
-                <div className="space-y-3">
-                  <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest">Technical Gap Insight</label>
-                  <textarea required className="w-full bg-slate-950/50 border border-slate-800 rounded-[2rem] px-8 py-6 focus:ring-2 focus:ring-blue-600 outline-none min-h-[160px] text-sm text-slate-300 transition-all placeholder:text-slate-900" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Strategic gap detail..." />
-                </div>
-                <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-black py-5 rounded-[2rem] shadow-2xl uppercase tracking-[0.2em] text-xs">
-                  Aggregate Intelligence
-                </button>
-              </form>
-            </div>
-          )}
-
+          
           {view === 'research' && (
             <div className="space-y-8">
               <div className="bg-slate-900/40 border border-slate-800 p-12 rounded-[3.5rem] shadow-2xl relative overflow-hidden group">
@@ -599,12 +553,22 @@ const App = () => {
   );
 };
 
-const FormInput = ({ label, value, onChange, placeholder }: { label: string, value: string, onChange: (value: string) => void, placeholder: string }) => (
+const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
   <div className="space-y-3 px-1 text-left">
     <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest font-mono">{label}</label>
-    <input required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all placeholder:text-slate-900 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all placeholder:text-slate-900 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
   </div>
 );
+
+const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: string[] }) => (
+    <div className="space-y-3 px-1 text-left">
+        <label className="text-[10px] font-black text-slate-600 uppercase tracking-widest font-mono">{label}</label>
+        <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-sm text-slate-200 transition-all appearance-none" value={value} onChange={(e) => onChange(e.target.value)}>
+            {options.map(o => <option key={o} value={o}>{o}</option>)}
+        </select>
+    </div>
+);
+
 
 const NavItem = ({ active, onClick, icon, label }: { active: boolean, onClick: () => void, icon: React.ReactNode, label: string }) => (
   <button onClick={onClick} className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-[11px] font-black transition-all duration-300 group uppercase tracking-widest ${active ? 'bg-blue-600/10 text-blue-500 border border-blue-500/20 shadow-inner' : 'text-slate-600 hover:bg-slate-900 hover:text-slate-300 border border-transparent opacity-80'}`}>
