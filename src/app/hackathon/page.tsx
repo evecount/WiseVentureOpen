@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -150,7 +151,7 @@ const HackathonPage = () => {
             <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First "Reverse-Hackathon" for Enterprise AI Deployment.</p>
             <Countdown />
             <p className="text-slate-400 mt-6 max-w-3xl mx-auto">
-                Most hackathons build toys. We build assets. We don’t ask coders to "invent" ideas. We ask Forward-Thinking Companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
+                Most hackathons build toys. We build assets. We don’t ask coders to "invent" ideas. We invite forward-thinking companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
             </p>
              <div className="flex justify-center gap-4 mt-8">
                 <Button onClick={() => setFormType('company')} size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
@@ -173,8 +174,8 @@ const HackathonPage = () => {
                     </div>
                     <h2 className="text-2xl font-black text-white tracking-tighter">FOR COMPANIES:</h2>
                 </div>
-                <h3 className="text-3xl font-bold text-white tracking-tight leading-tight">Stop Buying Slides. Start Buying Code.</h3>
-                <p className="text-slate-400">You have an "Intelligence Latency"—a gap between your manual operations and the AI future. Consultants charge you $50k to *describe* the problem. We curate a squad of elite builders to *prototype* the solution. You leave with IP, not a PDF.</p>
+                <h3 className="text-3xl font-bold text-white tracking-tight leading-tight">From Bottleneck to Breakthrough.</h3>
+                <p className="text-slate-400">We invite forward-thinking companies to submit their actual operational bottlenecks. Instead of paying consultants to simply describe the problem, you can have a team of elite builders prototype the solution. You leave with IP, not just a PDF.</p>
                 <p className="text-xs text-slate-500">Challenges are anonymized until the NDA is signed.</p>
             </div>
 
