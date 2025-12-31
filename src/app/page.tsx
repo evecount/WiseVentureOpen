@@ -69,6 +69,30 @@ interface AppUser extends User {
   role?: 'agent' | 'client';
 }
 
+const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
+  <div className="space-y-3 px-1 text-left">
+    <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
+    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+  </div>
+);
+
+const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
+    <div className="space-y-3 px-1 text-left">
+        <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
+        <div className="relative flex items-center">
+            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
+                {options.map(o => {
+                    if (typeof o === 'string') {
+                        return <option key={o} value={o}>{o}</option>
+                    }
+                    return <option key={o.value} value={o.value}>{o.label}</option>
+                })}
+            </select>
+            <ChevronDown className="absolute right-6 h-6 w-6 text-slate-400 pointer-events-none" />
+        </div>
+    </div>
+);
+
 const App = () => {
   // Strategic State Management
   const [user, setUser] = useState<AppUser | null>(null);
@@ -112,7 +136,6 @@ const App = () => {
         setUser(userWithRole);
         setView('dashboard');
       } else {
-        setUser(null);
         // Check for the team login route specifically
         if (window.location.pathname === '/team') {
           setView('login');
@@ -506,31 +529,6 @@ const App = () => {
   );
 };
 
-const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
-  <div className="space-y-3 px-1 text-left">
-    <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
-  </div>
-);
-
-const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
-    <div className="space-y-3 px-1 text-left">
-        <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-        <div className="relative flex items-center">
-            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
-                {options.map(o => {
-                    if (typeof o === 'string') {
-                        return <option key={o} value={o}>{o}</option>
-                    }
-                    return <option key={o.value} value={o.value}>{o.label}</option>
-                })}
-            </select>
-            <ChevronDown className="absolute right-6 h-6 w-6 text-slate-400 pointer-events-none" />
-        </div>
-    </div>
-);
-
-
 const NavItem = ({ active, onClick, icon, label }: { active: boolean, onClick: () => void, icon: React.ReactNode, label: string }) => (
   <button onClick={onClick} className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl text-xs font-black transition-all duration-300 group uppercase tracking-widest ${active ? 'bg-blue-600/10 text-blue-500 border border-blue-500/20 shadow-inner' : 'text-slate-600 hover:bg-slate-900 hover:text-slate-300 border border-transparent opacity-80'}`}>
     <span className={`${active ? 'text-blue-500' : 'text-slate-700 group-hover:text-slate-500'}`}>{icon}</span>
@@ -546,5 +544,3 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
-
-    
