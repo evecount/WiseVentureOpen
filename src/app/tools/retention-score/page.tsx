@@ -74,10 +74,12 @@ const RetentionScorePage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">© 2026 Equity Intelligence Studio • Confidential Tooling Protocol</p>
+        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
       </div>
     </div>
   );
 };
 
 export default RetentionScorePage;
+
+    

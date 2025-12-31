@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -72,7 +73,7 @@ const firebaseConfig = {
   "measurementId": "",
   "messagingSenderId": "331509652148"
 };
-const appId = 'equity-intelligence-studio';
+const appId = 'wise-venture-group';
 
 interface FirebaseInstances {
   app: FirebaseApp;
@@ -251,7 +252,7 @@ const App = () => {
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/40">
                 <Shield size={18} className="text-white" />
               </div>
-              <h1 className="font-black text-sm tracking-tighter text-white uppercase">Equity Intelligence</h1>
+              <h1 className="font-black text-sm tracking-tighter text-white uppercase">Wise Venture Group</h1>
             </div>
             <button onClick={() => setView('login')} className="px-5 py-2.5 bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-colors">Team Login</button>
           </header>
@@ -259,7 +260,7 @@ const App = () => {
           <main className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest">
-                Confidential Research Initiative
+                Strategic Capital & Advisory
               </div>
               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
               <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
@@ -287,7 +288,7 @@ const App = () => {
                     </div>
                     <div>
                         <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
-                        <p className="text-slate-400 text-sm">Thank you for contributing to the Equity Intelligence Pilot.</p>
+                        <p className="text-slate-400 text-sm">Thank you for contributing to the Wise Venture Pilot.</p>
                     </div>
                 </div>
                 <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
@@ -339,18 +340,18 @@ const App = () => {
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
               <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
-                The Equity Intelligence project is more than a single initiative. Discover our other resources designed for modern workforce architects.
+                The Wise Venture ecosystem is more than a single initiative. Discover our other resources designed for modern workforce architects.
               </p>
             </div>
 
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <Link href="/intelligence-brief" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
+              <Link href="/intelligence" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
                 <div className="flex items-start gap-5">
                     <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center">
                         <Newspaper size={20} className="text-blue-500" />
                     </div>
                     <div className="text-left flex-1">
-                        <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors">The Intelligence Brief</h3>
+                        <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors">The Intelligence Briefing</h3>
                         <p className="text-slate-400 text-sm mt-1">Weekly insights on compensation, compliance, and culture for leaders building the future of work. Subscribe for free.</p>
                         <div className="font-bold text-sm text-blue-500 mt-4 flex items-center gap-2">
                           Read & Subscribe <ArrowRight size={16} />
@@ -358,7 +359,7 @@ const App = () => {
                     </div>
                 </div>
               </Link>
-              <Link href="/tools/commission-generator" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
+              <Link href="/tools/referru" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
                 <div className="flex items-start gap-5">
                     <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center">
                         <FileText size={20} className="text-blue-500" />
@@ -390,7 +391,7 @@ const App = () => {
             <div className="inline-flex items-center justify-center w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl mb-2">
               <Database size={28} className="text-blue-500" />
             </div>
-            <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Equity Intelligence Pilot</h1>
+            <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Wise Venture Pilot</h1>
             <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.2em]">Sourcing Sector Benchmarks • Member ID: {referralId?.substring(0,8)}</p>
           </div>
 
@@ -429,7 +430,7 @@ const App = () => {
               </button>
             </form>
           )}
-          <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">© 2025 Equity Intelligence Studio • Confidential Research Protocol</p>
+          <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
         </div>
       </div>
     );
@@ -445,7 +446,7 @@ const App = () => {
             <ShieldCheck size={40} className="text-blue-500" />
             <div className="absolute inset-0 bg-blue-500/10 blur-2xl rounded-full"></div>
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Equity Intelligence Studio</h1>
+          <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Wise Venture Group</h1>
           <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Secure Terminal • GFTN Framework</p>
         </div>
 
@@ -477,7 +478,7 @@ const App = () => {
               <Shield size={18} className="text-white" />
             </div>
             <div>
-              <h1 className="font-black text-sm tracking-tighter text-white uppercase leading-none">Equity Intelligence</h1>
+              <h1 className="font-black text-sm tracking-tighter text-white uppercase leading-none">Wise Venture</h1>
               <p className="text-[10px] text-blue-500 font-mono uppercase tracking-widest mt-1">Studio_Secure</p>
             </div>
           </div>
@@ -665,3 +666,5 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
+
+    
