@@ -183,12 +183,14 @@ const App = () => {
           // which will then set the user and navigate to the dashboard.
           // We can manually set the view here for a faster transition.
           setView('dashboard');
-      } catch (err) {
+      } catch (err: any) {
           console.error("Authentication error:", err);
-          if (passcode === "GFTN-2025") {
+          if (err.code === 'auth/invalid-custom-token') {
+              setAuthError("Unauthorized Token. Access Denied.");
+          } else if (passcode === "GFTN-2025") {
               setAuthError("Anonymous sign-in failed. Please try again.");
           } else {
-              setAuthError("Unauthorized Token. Access Denied.");
+              setAuthError("An authentication error occurred.");
           }
       } finally {
           setIsAuthenticating(false);
