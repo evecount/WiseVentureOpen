@@ -4,7 +4,7 @@ import { KeymanCalculatorPage } from './client-page';
 
 export const metadata: Metadata = {
     title: 'Key Person Risk Calculator | Wise Venture',
-    description: "What's the financial impact if a key founder leaves? Quantify your 'Key Person' risk and learn how to build a more resilient company by protecting your most valuable assets.",
+    description: "What happens if a key founder gets hit by a bus? This tool calculates the financial impact of an unexpected exit, quantifying your 'Key Person' risk.",
 };
 
 export default function KeymanCalcPage() {

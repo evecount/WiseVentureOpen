@@ -71,7 +71,7 @@ export const RetentionScoreClientPage = () => {
               <TrendingUp size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Retention Risk Auditor</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Audit your compensation packages against market standards to improve talent retention.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">What is the 'Flight Risk' of your compensation package? This tool audits your salary and benefits against market standards to improve talent retention.</p>
         </header>
 
         {submitted ? (

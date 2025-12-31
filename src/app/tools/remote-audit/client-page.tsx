@@ -68,7 +68,7 @@ export const RemoteAuditClientPage = () => {
               <Globe size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Remote Team Compliance Auditor</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Audit your compliance and mitigate risks associated with a global workforce.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Is your remote team actually legal? This tool audits your compliance exposure for a global workforce, helping you mitigate cross-border liability.</p>
         </header>
 
         {submitted ? (

@@ -74,7 +74,7 @@ export const LegacyLiquidityClientPage = () => {
               <Home size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Legacy Liquidity Visualizer</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Visualize the immediate liquidity required to protect legacy assets and ensure a smooth transition for heirs.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">How much 'Instant Cash' do heirs need to keep the family home? This tool visualizes the liquidity required to protect legacy assets and ensure a smooth transition.</p>
         </header>
 
         {submitted ? (

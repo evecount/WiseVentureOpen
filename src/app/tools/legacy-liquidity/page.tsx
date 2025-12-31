@@ -4,7 +4,7 @@ import { LegacyLiquidityClientPage } from './client-page';
 
 export const metadata: Metadata = {
     title: 'Legacy Liquidity Visualizer | Wise Venture',
-    description: "Protect your family's assets. Our visualizer shows the immediate cash required to cover taxes and fees on your estate, helping you plan for a secure legacy.",
+    description: "How much 'Instant Cash' do heirs need to keep the family home? This tool visualizes the liquidity required to protect legacy assets and ensure a smooth transition.",
 };
 
 export default function LegacyLiquidityPage() {

@@ -39,42 +39,42 @@ export const IntelligenceHubClientPage = () => {
     {
       issue: 3,
       title: 'SME Grant Eligibility Checker',
-      description: "Ensure you are maximizing your available funding. Check which government grants your business qualifies for in 60 seconds.",
+      description: "Don't leave money on the table. This tool helps you quickly identify which government grants your business may be eligible for, ensuring you maximize available funding.",
       href: '/tools/grant-check',
       icon: <Briefcase size={20} className="text-blue-500" />
     },
     {
       issue: 4,
       title: 'Key Person Risk Calculator',
-      description: "What is the financial impact if a key person exits the business unexpectedly? Calculate your 'Key Person' risk value.",
+      description: "What happens if a key founder gets hit by a bus? This tool calculates the financial impact of an unexpected exit, quantifying your 'Key Person' risk.",
       href: '/tools/keyman-calc',
       icon: <UserX size={20} className="text-blue-500" />
     },
     {
       issue: 5,
       title: 'Remote Team Compliance Auditor',
-      description: 'Audit your compliance and mitigate risks associated with a global workforce.',
+      description: "Is your remote team actually legal? This tool audits your compliance exposure for a global workforce, helping you mitigate cross-border liability.",
       href: '/tools/remote-audit',
       icon: <Globe size={20} className="text-blue-500" />
     },
     {
       issue: 6,
       title: 'Buy-Sell Term Sheet Generator',
-      description: "Define partnership terms and ensure business continuity with a foundational Buy-Sell Term Sheet.",
+      description: "Draft a simple 'Business Will' for partners. This tool helps you create a foundational Buy-Sell term sheet to ensure business continuity.",
       href: '/tools/buy-sell',
       icon: <Users size={20} className="text-blue-500" />
     },
     {
       issue: 7,
       title: 'Legacy Liquidity Visualizer',
-      description: "Visualize the immediate liquidity required to protect legacy assets and ensure a smooth transition for heirs.",
+      description: "How much 'Instant Cash' do heirs need to keep the family home? This tool visualizes the liquidity required to protect legacy assets and ensure a smooth transition.",
       href: '/tools/legacy-liquidity',
       icon: <Home size={20} className="text-blue-500" />
     },
     {
       issue: 8,
       title: 'Retention Risk Auditor',
-      description: "Audit your compensation packages against market standards to improve talent retention.",
+      description: "What is the 'Flight Risk' of your compensation package? This tool audits your salary and benefits against market standards to improve talent retention.",
       href: '/tools/retention-score',
       icon: <TrendingUp size={20} className="text-blue-500" />
     }

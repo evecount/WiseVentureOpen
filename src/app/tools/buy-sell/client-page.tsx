@@ -74,7 +74,7 @@ export const BuySellClientPage = () => {
               <Users size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Buy-Sell Term Sheet Generator</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Define partnership terms and ensure business continuity with a foundational Buy-Sell Term Sheet.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Draft a simple "Business Will" for partners. This tool helps you create a foundational Buy-Sell term sheet to ensure business continuity.</p>
         </header>
 
         {submitted ? (

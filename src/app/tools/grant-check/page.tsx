@@ -4,7 +4,7 @@ import { GrantCheckClientPage } from './client-page';
 
 export const metadata: Metadata = {
     title: 'SME Grant Eligibility Checker | Wise Venture',
-    description: "Are you maximizing your available government funding? Our free tool helps SMEs identify relevant grants to fuel growth and improve productivity.",
+    description: "Don't leave money on the table. This tool helps you quickly identify which government grants your business may be eligible for, ensuring you maximize available funding.",
 };
 
 export default function GrantCheckPage() {
