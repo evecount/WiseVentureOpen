@@ -98,6 +98,26 @@ const FAQSection = () => {
         {
             question: "Can I participate solo?",
             answer: "Yes, but you will be competing against 4-person 'Venture Squads.' We recommend joining the #team-formation channel in the Meetup group to find teammates who complement your stack (e.g., one Backend Ops, one Frontend UI)."
+        },
+        {
+            question: "Do we need a Pitch Deck / Slide Presentation?",
+            answer: "Absolutely not. If you open PowerPoint or Canva, you are disqualified. We judge Live Code only. If it doesn't work on the screen, it doesn't exist."
+        },
+        {
+            question: "Does it need to be Mobile Responsive?",
+            answer: "Yes. The judges (CEOs) will likely test your solution on their phones. If your interface breaks on a mobile screen, you lose. The Standard: We don't need a Native App (iOS/Android). We need a Responsive Web App. The Tip: Use a modern UI library (Tailwind, Shadcn, Bootstrap) that handles this for you. Don't build custom CSS if you don't have to."
+        },
+        {
+            question: "Can we use Figma prototypes?",
+            answer: "No. We don't want to see how it would work. We want to see it execute the task. An ugly HTML table that processes data wins over a beautiful Figma mockup that does nothing."
+        },
+        {
+            question: "Do we need a 'Business Model' or 'Go-To-Market' strategy?",
+            answer: "No. You are not a startup looking for VC funding. You are a contractor solving a specific problem. The 'Business Model' is: The company pays you to fix it."
+        },
+        {
+            question: "What about Unit Tests / Clean Code?",
+            answer: "Optional. This is a 48-hour sprint. If you need to write 'spaghetti code' to get the logic working, do it. The Sponsor is buying the output, not your linter settings. (Refactoring happens after you win the contract)."
         }
     ];
 
