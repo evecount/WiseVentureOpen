@@ -577,17 +577,19 @@ const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { lab
 );
 
 const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
-    <div className="space-y-3 px-1 text-left relative">
+    <div className="space-y-3 px-1 text-left">
         <label className="text-sm font-bold text-slate-400 uppercase tracking-widest font-mono">{label}</label>
-        <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
-            {options.map(o => {
-                if (typeof o === 'string') {
-                    return <option key={o} value={o}>{o}</option>
-                }
-                return <option key={o.value} value={o.value}>{o.label}</option>
-            })}
-        </select>
-        <ChevronDown className="absolute right-6 top-12 w-6 h-6 text-slate-500 pointer-events-none" />
+        <div className="relative">
+            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
+                {options.map(o => {
+                    if (typeof o === 'string') {
+                        return <option key={o} value={o}>{o}</option>
+                    }
+                    return <option key={o.value} value={o.value}>{o.label}</option>
+                })}
+            </select>
+            <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-500 pointer-events-none" />
+        </div>
     </div>
 );
 
