@@ -2,11 +2,17 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { Shield, Download, AlertTriangle, ArrowRight, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LegalFooter } from '@/components/legal-footer';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
+
+export const metadata: Metadata = {
+    title: 'SME Grant Eligibility Checker | Wise Venture',
+    description: "Don't leave money on the table. Check which government grants your business qualifies for in 60 seconds with our free tool.",
+};
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -120,3 +126,5 @@ const GrantCheckerPage = () => {
 };
 
 export default GrantCheckerPage;
+
+    

@@ -2,6 +2,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Newspaper, ArrowRight, CheckCircle, Code, Building, Clock, Ticket, Award, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -10,6 +11,11 @@ import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+
+export const metadata: Metadata = {
+    title: 'The Latency Sprint | A Reverse Hackathon by Wise Venture',
+    description: "The region's first 'reverse-hackathon' for enterprise AI deployment. We connect real company problems with elite builders who get paid to solve them.",
+};
 
 const Countdown = () => {
     const calculateTimeLeft = () => {
@@ -392,3 +398,5 @@ const HackathonPage = () => {
 };
 
 export default HackathonPage;
+
+    

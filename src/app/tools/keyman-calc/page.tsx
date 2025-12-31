@@ -2,10 +2,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, UserX } from 'lucide-react';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
 import { LegalFooter } from '@/components/legal-footer';
+
+export const metadata: Metadata = {
+    title: 'Key Person Risk Calculator | Wise Venture',
+    description: "What happens to the share price if your founder leaves? Calculate your 'Key Person' risk value and discover how to hedge against it.",
+};
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -121,3 +127,5 @@ const KeymanCalculatorPage = () => {
 };
 
 export default KeymanCalculatorPage;
+
+    

@@ -2,12 +2,18 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { FileText, Download, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
 import { Textarea } from '@/components/ui/textarea';
 import { LegalFooter } from '@/components/legal-footer';
+
+export const metadata: Metadata = {
+    title: 'Commission Agreement Generator | Wise Venture',
+    description: 'Instantly generate a secure, compliant commission-only agreement for free. Onboard sales staff faster and reduce compliance risks.',
+};
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -178,3 +184,5 @@ const CommissionGeneratorPage = () => {
 };
 
 export default CommissionGeneratorPage;
+
+    

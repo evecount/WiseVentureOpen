@@ -2,10 +2,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, Globe } from 'lucide-react';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
 import { LegalFooter } from '@/components/legal-footer';
+
+export const metadata: Metadata = {
+    title: 'Remote Team Compliance Auditor | Wise Venture',
+    description: "Is your remote team actually legal? Check your exposure to foreign labor laws and discover how to mitigate personal liability risks.",
+};
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -115,3 +121,5 @@ const RemoteAuditPage = () => {
 };
 
 export default RemoteAuditPage;
+
+    

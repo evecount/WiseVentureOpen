@@ -2,10 +2,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, TrendingUp } from 'lucide-react';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
 import { LegalFooter } from '@/components/legal-footer';
+
+export const metadata: Metadata = {
+    title: 'Retention Risk Auditor | Wise Venture',
+    description: "Calculate the 'Flight Risk' of your client's compensation package compared to market standards and learn how to improve it.",
+};
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -119,3 +125,5 @@ const RetentionScorePage = () => {
 };
 
 export default RetentionScorePage;
+
+    

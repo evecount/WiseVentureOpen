@@ -2,9 +2,15 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { Shield, FileText, Download, AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LegalFooter } from '@/components/legal-footer';
+
+export const metadata: Metadata = {
+    title: 'Commission Agreement Generator | Wise Venture',
+    description: 'Instantly generate a secure, compliant commission-only agreement for free. Onboard sales staff faster and reduce compliance risks.',
+};
 
 const CommissionGeneratorPage = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -109,3 +115,5 @@ const CommissionGeneratorPage = () => {
 };
 
 export default CommissionGeneratorPage;
+
+    

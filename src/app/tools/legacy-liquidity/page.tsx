@@ -2,10 +2,16 @@
 'use client';
 
 import React, { useState } from 'react';
+import type { Metadata } from 'next';
 import { AlertTriangle, ArrowRight, Home } from 'lucide-react';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
 import { LegalFooter } from '@/components/legal-footer';
+
+export const metadata: Metadata = {
+    title: 'Legacy Liquidity Visualizer | Wise Venture',
+    description: "Show your clients exactly how much 'Instant Cash' their heirs will need to cover taxes and fees to keep the family home.",
+};
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -122,3 +128,5 @@ const LegacyLiquidityPage = () => {
 };
 
 export default LegacyLiquidityPage;
+
+    
