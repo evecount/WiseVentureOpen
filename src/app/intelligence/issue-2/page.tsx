@@ -30,7 +30,7 @@ const IntelligenceBriefPage = () => {
                 <div className="w-8 h-8 bg-slate-800/80 rounded-lg flex items-center justify-center border border-slate-700 group-hover:bg-blue-600 transition-colors">
                     <Newspaper size={16} className="text-slate-400 group-hover:text-white transition-colors" />
                 </div>
-                <span className="font-black text-xs tracking-tighter text-slate-500 uppercase group-hover:text-white transition-colors">Wise Venture</span>
+                <span className="font-black text-xs tracking-tighter text-slate-500 uppercase group-hover:text-white transition-colors italic">Wise Venture</span>
             </Link>
             <Button variant="ghost" size="sm" asChild>
                 <Link href="/">Join The Board</Link>

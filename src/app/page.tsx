@@ -219,34 +219,31 @@ const App = () => {
   }, [user, db]);
   
   const handleResearchSubmit = async (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!db) return;
-      
-      setIsSubmitting(true);
+    e.preventDefault();
+    if (!db) return;
 
+    setIsSubmitting(true);
+
+    try {
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
-      
       const params = new URLSearchParams(window.location.search);
       const referralId = params.get('ref');
 
       const dataToSubmit = {
-          ...formData,
-          ownerId: referralId || 'direct',
-          createdAt: serverTimestamp(),
-          status: 'Intelligence Analysis',
-          source: 'LANDING_PAGE',
+        ...formData,
+        ownerId: referralId || 'direct',
+        createdAt: serverTimestamp(),
+        status: 'Intelligence Analysis',
+        source: 'LANDING_PAGE',
       };
-
-      try {
-        await addDoc(publicLeadsRef, dataToSubmit);
-        setSubmitted(true);
-      } catch (err: any) { 
-        console.error("Error during submission:", err); 
-      } finally {
-        setIsSubmitting(false);
-      }
-    };
-
+      await addDoc(publicLeadsRef, dataToSubmit);
+      setSubmitted(true);
+    } catch (err: any) {
+      console.error("Error during submission:", err);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   if (loading) return (
     <div className="flex flex-col items-center justify-center h-screen bg-slate-950 text-slate-400 gap-4">
@@ -266,7 +263,7 @@ const App = () => {
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/40">
                 <Shield size={18} className="text-white" />
               </div>
-              <h1 className="font-black text-sm tracking-tighter text-white uppercase">Wise Venture</h1>
+              <h1 className="font-black text-sm tracking-tighter text-white uppercase italic">Wise Venture</h1>
             </div>
             <Button variant="ghost" size="sm" asChild>
                 <Link href="/team">Team Login</Link>
@@ -322,7 +319,7 @@ const App = () => {
                     <SelectInput 
                         label="Key Friction Point" 
                         value={formData.technicalGap} 
-                        onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} 
+                        onChange={(e) => setFormData({...formData, technicalGap: e.target.value})}
                         options={techGaps} 
                     />
                     <FormInput label="Your Name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} placeholder="e.g. Jane Doe" />
@@ -549,6 +546,3 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
-
-
-    
