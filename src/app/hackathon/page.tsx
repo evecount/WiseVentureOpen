@@ -236,7 +236,7 @@ const HackathonPage = () => {
             </div>
         </section>
 
-        <section className="min-h-[250px] py-12">
+        <section className="py-12">
             {renderForm()}
         </section>
         
