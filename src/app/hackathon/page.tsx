@@ -209,7 +209,7 @@ const HackathonPage = () => {
                   <ul className="space-y-4 text-slate-400">
                     <li className="flex items-start gap-4">
                       <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
-                      <div><strong className="text-slate-200">09:00 - The Briefing:</strong> Keynote by Gwendalynn Lim & live problem pitches from CEOs.</div>
+                      <div><strong className="text-slate-200">09:00 - The Briefing:</strong> Convened by Gwendalynn Lim, featuring live problem pitches from CEOs.</div>
                     </li>
                      <li className="flex items-start gap-4">
                       <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
