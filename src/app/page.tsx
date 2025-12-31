@@ -130,23 +130,15 @@ const App = () => {
         setReferralId(ref);
         setView('public-capture');
       } else {
-        setView('landing');
+        // Fallback to landing if no ref
+        if (view !== 'login' && view !== 'dashboard') {
+          setView('landing');
+        }
       }
     }
-  }, []);
+  }, [view]);
 
-  useEffect(() => {
-    if (view === 'login' || view === 'public-capture' || view === 'landing') return;
-
-    if (!user) {
-      // This state is now handled by the explicit 'login' view
-    } else {
-      setView('dashboard');
-    }
-  }, [user, view]);
-
-
-  // 2. Authentication Lifecycle (Rule 3)
+  // 2. Authentication Lifecycle
   useEffect(() => {
     if (!auth) return;
     
@@ -154,53 +146,58 @@ const App = () => {
       setUser(u);
       setLoading(false);
       if (u) {
-        if (typeof window !== 'undefined') {
-            const params = new URLSearchParams(window.location.search);
-            if (!params.get('ref')) { // Don't redirect if it's a QR scan
-              if(view !== 'landing' && view !== 'public-capture' && view !== 'login') {
-                setView('dashboard');
-              }
-            }
-        }
+          if (view !== 'dashboard' && view !== 'share' && view !== 'research') {
+             setView('dashboard');
+          }
+      } else {
+          // If user logs out, or session expires, decide where to go.
+          // Avoid redirecting from public-facing pages.
+          if (view !== 'landing' && view !== 'public-capture' && view !== 'login') {
+              setView('login');
+          }
       }
     });
     return () => unsubscribe();
   }, [auth, view]);
 
+
   // Secure Passcode / Token Verification
   const handlePasscodeLogin = async (e: React.FormEvent) => {
-      e.preventDefault();
-      if (!auth) return;
-      setIsAuthenticating(true);
-      setAuthError(null);
+    e.preventDefault();
+    if (!auth) return;
+    setIsAuthenticating(true);
+    setAuthError(null);
 
-      try {
-          if (passcode === "GFTN-2025") {
-              await signInAnonymously(auth);
-          } else {
-              await signInWithCustomToken(auth, passcode);
-          }
-          setView('dashboard');
-      } catch (err: any) {
-          console.error("Authentication error:", err);
-          if (err.code === 'auth/invalid-custom-token') {
-              setAuthError("Unauthorized Token. Access Denied.");
-          } else if (passcode === "GFTN-2025" && err.code !== 'auth/invalid-custom-token') {
-              setAuthError("Anonymous sign-in failed. Please try again.");
-          } else {
-              setAuthError("An authentication error occurred.");
-          }
-      } finally {
-          setIsAuthenticating(false);
+    try {
+      if (passcode === "GFTN-2025") {
+        await signInAnonymously(auth);
+      } else {
+        await signInWithCustomToken(auth, passcode);
       }
+      // On successful auth, the onAuthStateChanged listener will handle the view change.
+    } catch (err: any) {
+      console.error("Authentication error:", err);
+      if (err.code === 'auth/invalid-custom-token') {
+        setAuthError("Unauthorized Token. Access Denied.");
+      } else {
+        setAuthError("Authentication failed. Please check your credentials.");
+      }
+    } finally {
+      setIsAuthenticating(false);
+    }
   };
+
 
   const handleLogout = () => {
     if (auth) {
       signOut(auth).then(() => {
+        // Reset all states to default
+        setUser(null);
         setView('landing');
         setStep(1);
         setSubmitted(false);
+        setPasscode('');
+        setAuthError(null);
       });
     }
   };
