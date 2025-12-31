@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Newspaper, ArrowRight, CheckCircle, FileText, Bot } from 'lucide-react';
+import { Newspaper, ArrowRight, CheckCircle, FileText, Bot, Briefcase, UserX, Globe, Users, Home, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -26,14 +26,57 @@ const IntelligenceBriefHubPage = () => {
       title: 'Bridging the "Intelligence Latency" in APAC Equity',
       description: 'A deep dive into the strategic gap between high-performance tech teams and their "classical" wealth generation strategies.',
       href: '/intelligence-brief/issue-1',
+      icon: <FileText size={20} className="text-blue-500" />
     },
     {
       issue: 2,
       title: 'Operationalizing Sales: The "Commission-Only" Contract Trap',
       description: 'How to standardize your sales force and avoid compliance risks with a secure, automated contract generation tool.',
       href: '/intelligence-brief/issue-2',
+      icon: <FileText size={20} className="text-blue-500" />
     },
-    // Future articles will be added here
+    {
+      issue: 3,
+      title: 'SME Grant Eligibility Checker',
+      description: "Don't leave money on the table. Check which government grants your business qualifies for in 60 seconds.",
+      href: '/tools/grant-checker',
+      icon: <Briefcase size={20} className="text-blue-500" />
+    },
+    {
+      issue: 4,
+      title: 'Keyman Valuation Calculator',
+      description: "What happens to the share price if the Founder gets hit by a bus? Calculate your 'Key Person' risk value.",
+      href: '/tools/keyman-calculator',
+      icon: <UserX size={20} className="text-blue-500" />
+    },
+    {
+      issue: 5,
+      title: 'Remote Team Compliance Auditor',
+      description: 'Is your remote team actually legal? Check your exposure to foreign labor laws.',
+      href: '/tools/remote-audit',
+      icon: <Globe size={20} className="text-blue-500" />
+    },
+    {
+      issue: 6,
+      title: 'Buy-Sell Term Sheet Generator',
+      description: "Help your clients draft a basic 'Business Will' (Buy-Sell Term Sheet) in 5 minutes. A free value-add for your firm.",
+      href: '/tools/buy-sell-drafter',
+      icon: <Users size={20} className="text-blue-500" />
+    },
+    {
+      issue: 7,
+      title: 'Legacy Liquidity Visualizer',
+      description: "Show your clients exactly how much 'Instant Cash' their heirs need to keep the family home.",
+      href: '/tools/legacy-liquidity',
+      icon: <Home size={20} className="text-blue-500" />
+    },
+    {
+      issue: 8,
+      title: 'Retention Risk Auditor',
+      description: "Calculate the 'Flight Risk' of your client's compensation package compared to Market Standards.",
+      href: '/tools/retention-score',
+      icon: <TrendingUp size={20} className="text-blue-500" />
+    }
   ];
 
   return (
@@ -92,18 +135,21 @@ const IntelligenceBriefHubPage = () => {
         <Separator className="my-16 bg-slate-800/50" />
 
         <section>
-            <h2 className="text-2xl font-black text-white tracking-tighter text-center mb-10">Briefing Archive</h2>
+            <h2 className="text-2xl font-black text-white tracking-tighter text-center mb-10">Briefing & Tool Archive</h2>
             <div className="space-y-8">
-              {articles.map((article) => (
+              {articles.sort((a, b) => a.issue - b.issue).map((article) => (
                 <Link key={article.issue} href={article.href} className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
                   <div className="flex flex-col md:flex-row items-start gap-6">
+                      <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center shrink-0">
+                          {article.icon}
+                      </div>
                       <div className="flex-1">
-                          <p className="text-sm font-bold text-blue-500 uppercase tracking-widest">Issue #{article.issue}</p>
+                          <p className="text-sm font-bold text-blue-500 uppercase tracking-widest">{article.href.startsWith('/tools') ? 'Tool' : 'Issue'} #{article.issue}</p>
                           <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors mt-2">{article.title}</h3>
                           <p className="text-slate-400 text-sm mt-2">{article.description}</p>
                       </div>
                       <div className="font-bold text-sm text-blue-500 mt-4 flex items-center gap-2 self-start md:self-center shrink-0">
-                        Read Issue <ArrowRight size={16} />
+                        {article.href.startsWith('/tools') ? 'Launch Tool' : 'Read Issue'} <ArrowRight size={16} />
                       </div>
                   </div>
                 </Link>
