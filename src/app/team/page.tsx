@@ -108,7 +108,7 @@ const TeamLoginPage = () => {
             <ShieldCheck size={32} className="text-blue-500" />
             <div className="absolute inset-0 bg-blue-500/5 blur-xl rounded-full"></div>
           </div>
-          <h1 className="text-2xl font-black text-white tracking-[0.2em] uppercase">WISE VENTURE</h1>
+          <h1 className="text-2xl font-black text-white tracking-tighter uppercase italic">WISE VENTURE</h1>
           <p className="text-slate-500 text-[10px] font-mono uppercase tracking-[0.3em]">SECURE TERMINAL • GFTN FRAMEWORK</p>
         </div>
 
