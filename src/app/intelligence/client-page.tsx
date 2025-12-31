@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -45,7 +46,7 @@ export const IntelligenceHubClientPage = () => {
     {
       issue: 4,
       title: 'Keyman Valuation Calculator',
-      description: "What happens to the share price if the Founder gets hit by a bus? Calculate your 'Key Person' risk value.",
+      description: "What is the financial impact if a key person exits the business unexpectedly? Calculate your 'Key Person' risk value.",
       href: '/tools/keyman-calc',
       icon: <UserX size={20} className="text-blue-500" />
     },

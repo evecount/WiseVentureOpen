@@ -73,7 +73,7 @@ export const KeymanCalculatorPage = () => {
               <UserX size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Key Person Risk Calculator</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">What happens to the share price if the Founder gets hit by a bus? Calculate your 'Key Person' risk value.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">What is the financial impact if a key person exits the business unexpectedly? Calculate your 'Key Person' risk value.</p>
         </header>
 
         {submitted ? (
