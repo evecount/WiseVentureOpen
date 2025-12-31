@@ -41,6 +41,7 @@ import {
   Code
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { LegalFooter } from '@/components/legal-footer';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -349,6 +350,10 @@ const App = () => {
                 </Button>
             </div>
           </section>
+
+          <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-20 relative z-10">
+            <LegalFooter />
+          </footer>
 
         </div>
       </div>
