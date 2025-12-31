@@ -151,7 +151,7 @@ const HackathonPage = () => {
             <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First "Reverse-Hackathon" for Enterprise AI Deployment.</p>
             <Countdown />
             <p className="text-slate-400 mt-6 max-w-3xl mx-auto">
-                Most hackathons build toys. We build assets. We don’t ask coders to "invent" ideas. We invite forward-thinking companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
+                Most hackathons build projects with potential that never get off the ground. We build assets. We don’t ask coders to "invent" ideas. We invite forward-thinking companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
             </p>
              <div className="flex justify-center gap-4 mt-8">
                 <Button onClick={() => setFormType('company')} size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
@@ -187,7 +187,7 @@ const HackathonPage = () => {
                     </div>
                     <h2 className="text-2xl font-black text-white tracking-tighter">FOR BUILDERS:</h2>
                 </div>
-                <h3 className="text-3xl font-bold text-white tracking-tight leading-tight">Stop Building To-Do Lists.</h3>
+                <h3 className="text-3xl font-bold text-white tracking-tight leading-tight">Stop Building Projects That Die on Sunday.</h3>
                 <p className="text-slate-400">You are tired of "hackathons" where the prize is a gift card and the project dies on Sunday. The Sprint lets you work on live specs from solvent companies. The output is a portfolio piece that proves you can solve enterprise-grade pain. The prize is direct access to the hiring managers who submitted the challenge.</p>
             </div>
         </section>
