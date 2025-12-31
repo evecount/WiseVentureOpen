@@ -11,7 +11,7 @@ import { LegalFooter } from '@/components/legal-footer';
 
 export const metadata: Metadata = {
     title: 'Buy-Sell Term Sheet Generator | Wise Venture',
-    description: "Help your clients draft a basic 'Business Will' (Buy-Sell Term Sheet) in 5 minutes. A free value-add for your firm to define and fund partnership liabilities.",
+    description: "Define partnership liabilities and ensure business continuity. Our free tool helps you draft a basic 'Business Will' to protect your company and your partners.",
 };
 
 // Minimal Firebase config for this page

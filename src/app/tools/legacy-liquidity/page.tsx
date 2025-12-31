@@ -10,7 +10,7 @@ import { LegalFooter } from '@/components/legal-footer';
 
 export const metadata: Metadata = {
     title: 'Legacy Liquidity Visualizer | Wise Venture',
-    description: "Show your clients exactly how much 'Instant Cash' their heirs will need to cover taxes and fees to keep the family home.",
+    description: "Protect your family's assets. Our visualizer shows the immediate cash needed to cover taxes and fees on your estate, helping you plan for a secure legacy.",
 };
 
 // Minimal Firebase config for this page

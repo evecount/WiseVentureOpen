@@ -8,6 +8,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: 'The Wise Venture Briefing | Intelligence for Modern Leaders',
+    description: 'Weekly intelligence on compensation, compliance, and culture. We provide leaders with the tools and insights to build sustainable relationships with their teams and drive long-term value.',
+};
 
 const IntelligenceBriefHubPage = () => {
   const [email, setEmail] = useState('');

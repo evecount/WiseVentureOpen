@@ -11,7 +11,7 @@ import { initializeApp } from 'firebase/app';
 
 export const metadata: Metadata = {
     title: 'Key Person Risk Calculator | Wise Venture',
-    description: "What happens to the share price if your founder leaves? Calculate your 'Key Person' risk value and discover how to hedge against it.",
+    description: "What's the financial impact if a key founder leaves? Quantify your 'Key Person' risk and learn how to build a more resilient company by protecting your most valuable assets.",
 };
 
 // Minimal Firebase config for this page

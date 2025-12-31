@@ -9,7 +9,7 @@ import { LegalFooter } from '@/components/legal-footer';
 
 export const metadata: Metadata = {
     title: 'Commission Agreement Generator | Wise Venture',
-    description: 'Instantly generate a secure, compliant commission-only agreement for free. Onboard sales staff faster and reduce compliance risks.',
+    description: 'Instantly generate a secure, compliant commission-only agreement for free. A key tool for building a sustainable and protected sales force.',
 };
 
 const CommissionGeneratorPage = () => {

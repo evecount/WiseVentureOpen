@@ -10,7 +10,7 @@ import { LegalFooter } from '@/components/legal-footer';
 
 export const metadata: Metadata = {
     title: 'Remote Team Compliance Auditor | Wise Venture',
-    description: "Is your remote team actually legal? Check your exposure to foreign labor laws and discover how to mitigate personal liability risks.",
+    description: "Is your global team legally compliant? Audit your exposure to foreign labor laws and mitigate liability risks associated with a distributed workforce.",
 };
 
 // Minimal Firebase config for this page

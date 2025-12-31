@@ -10,7 +10,7 @@ import { LegalFooter } from '@/components/legal-footer';
 
 export const metadata: Metadata = {
     title: 'Retention Risk Auditor | Wise Venture',
-    description: "Calculate the 'Flight Risk' of your client's compensation package compared to market standards and learn how to improve it.",
+    description: "Is your compensation competitive? Calculate the 'Flight Risk' of your key talent and learn how strategic benefits can improve loyalty and retention.",
 };
 
 // Minimal Firebase config for this page

@@ -11,7 +11,7 @@ import { initializeApp } from 'firebase/app';
 
 export const metadata: Metadata = {
     title: 'SME Grant Eligibility Checker | Wise Venture',
-    description: "Don't leave money on the table. Check which government grants your business qualifies for in 60 seconds with our free tool.",
+    description: "Are you leaving government funding on the table? Our free tool helps SMEs identify relevant grants to fuel growth and improve productivity, reinforcing your financial stability.",
 };
 
 // Minimal Firebase config for this page

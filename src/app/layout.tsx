@@ -4,8 +4,8 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'Equity Intelligence Studio',
-  description: 'Built with Firebase and Next.js',
+  title: 'Wise Venture | Equity Intelligence & Employee Benefits',
+  description: 'Wise Venture builds sustainable relationships between employers and teams through strategic benefits, wealth accumulation, and a strong ESG mandate. We provide tools and intelligence for modern workforce architecture.',
 };
 
 export default function RootLayout({

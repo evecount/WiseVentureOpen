@@ -8,6 +8,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: 'Wise Venture Briefing Issue #1: The "Dirty Data" in Your Cap Table',
+    description: "Your company's legal templates are an input layer. Learn how outdated employment contracts create hidden liabilities and how to build a resilient workforce architecture.",
+};
 
 const IntelligenceBriefPage = () => {
   const [email, setEmail] = useState('');

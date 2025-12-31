@@ -8,6 +8,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+    title: 'Wise Venture Briefing Issue #2: The "Commission-Only" Contract Trap',
+    description: 'High-velocity sales hiring often leads to compliance chaos. Learn how to standardize your commission-only contracts to protect your company and your team.',
+};
+
 
 const IntelligenceBriefPage = () => {
   const [email, setEmail] = useState('');
