@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Newspaper, ArrowRight, CheckCircle, Code, Building } from 'lucide-react';
+import { Newspaper, ArrowRight, CheckCircle, Code, Building, Clock, Ticket, Award, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -96,7 +96,7 @@ const HackathonPage = () => {
       <main className="container mx-auto px-6 py-12 md:py-20 max-w-5xl relative z-10">
         <section className="text-center mb-16">
             <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter !leading-tight uppercase italic">The Latency Sprint.</h1>
-            <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The World’s First Reverse-Hackathon.</p>
+            <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First "Reverse-Hackathon" for Enterprise AI Deployment.</p>
             <p className="text-slate-400 mt-6 max-w-3xl mx-auto">
                 Most hackathons build toys. We build assets. We don’t ask coders to "invent" ideas. We ask Forward-Thinking Companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
             </p>
@@ -138,7 +138,69 @@ const HackathonPage = () => {
                 <p className="text-slate-400">You are tired of "hackathons" where the prize is a gift card and the project dies on Sunday. The Sprint lets you work on live specs from solvent companies. The output is a portfolio piece that proves you can solve enterprise-grade pain. The prize is direct access to the hiring managers who submitted the challenge.</p>
             </div>
         </section>
+
+        <Separator className="my-20 bg-slate-800/50" />
         
+        <section className="mb-20">
+          <div className="text-center mb-12">
+            <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Blueprint</h2>
+            <p className="text-slate-400 max-w-2xl mx-auto mt-2">Most events discuss the "Future of Work." We are building it. This is not a seminar. It is a Live Deployment Sprint.</p>
+          </div>
+
+          <div className="bg-slate-900/40 border border-slate-800 p-8 md:p-12 rounded-[2rem] backdrop-blur-xl">
+              <div className="grid md:grid-cols-2 gap-12">
+                <div className="space-y-6">
+                  <h3 className="font-bold text-xl text-white">The Concept</h3>
+                  <p className="text-slate-400">We bring the Problems (Corporate Bounties from Asset-Rich Companies). You bring the Architecture (Next-Gen AI, Copilots, Agents). Together, we close the "Intelligence Latency."</p>
+
+                  <h3 className="font-bold text-xl text-white pt-4">The Agenda: Hybrid Format</h3>
+                  <ul className="space-y-4 text-slate-400">
+                    <li className="flex items-start gap-4">
+                      <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
+                      <div><strong className="text-slate-200">09:00 - The Briefing:</strong> Keynote by Gwendalynn Lim & live problem pitches from CEOs.</div>
+                    </li>
+                     <li className="flex items-start gap-4">
+                      <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
+                      <div><strong className="text-slate-200">11:00 - The Sprint:</strong> Teams form, access proprietary APIs, and start building.</div>
+                    </li>
+                     <li className="flex items-start gap-4">
+                      <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
+                      <div><strong className="text-slate-200">18:00 - The Deployment:</strong> Live demos (no slides). Winning teams sign Pilot Agreements on the spot.</div>
+                    </li>
+                  </ul>
+                </div>
+                <div className="space-y-6">
+                    <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
+                      <div className="flex items-center gap-4 mb-3">
+                        <Ticket size={20} className="text-blue-500 shrink-0" />
+                        <h4 className="font-bold text-lg text-white">Admission: The "Commitment Bond"</h4>
+                      </div>
+                      <p className="text-sm text-slate-400">Tickets are free (by invitation), but require a **$50 SGD Refundable Deposit**. Show up, get it back. No-show, it funds the pizza. This ensures a room of committed participants only.</p>
+                    </div>
+                     <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
+                      <div className="flex items-center gap-4 mb-3">
+                        <Award size={20} className="text-blue-500 shrink-0" />
+                        <h4 className="font-bold text-lg text-white">Why Participate?</h4>
+                      </div>
+                      <ul className="text-sm text-slate-400 space-y-2">
+                        <li><strong className="text-slate-300">Builders:</strong> Solve a $50k problem, don't just learn about a tool.</li>
+                        <li><strong className="text-slate-300">Sponsors:</strong> Get your API used by 100+ Senior ML Engineers.</li>
+                        <li><strong className="text-slate-300">Leaders:</strong> Scout talent in real-time. Watch them build.</li>
+                      </ul>
+                    </div>
+                     <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
+                      <div className="flex items-center gap-4 mb-3">
+                        <Users size={20} className="text-blue-500 shrink-0" />
+                        <h4 className="font-bold text-lg text-white">Sponsorship & Bounties</h4>
+                      </div>
+                      <p className="text-sm text-slate-400">We are accepting "Problem Statements" from select corporate partners. Got a bottleneck? Submit it. Got a tool? Sponsor a bounty.</p>
+                      <Button variant="link" size="sm" className="p-0 h-auto mt-2">Contact Us</Button>
+                    </div>
+                </div>
+              </div>
+          </div>
+        </section>
+
         <section className="min-h-[250px] pt-12">
             {renderForm()}
         </section>
@@ -155,3 +217,5 @@ const HackathonPage = () => {
 };
 
 export default HackathonPage;
+
+    
