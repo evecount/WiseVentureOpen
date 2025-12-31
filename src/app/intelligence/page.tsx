@@ -109,13 +109,13 @@ const IntelligenceBriefHubPage = () => {
               <div className="inline-flex items-center justify-center w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full">
                  <CheckCircle size={32} className="text-emerald-500" />
              </div>
-             <h3 className="text-2xl font-bold text-white">You are subscribed.</h3>
-             <p className="text-slate-400">Thank you. Get ready for the next brief.</p>
+             <h3 className="text-2xl font-bold text-white">Accreditation Confirmed.</h3>
+             <p className="text-slate-400">Thank you. You will now receive all future intelligence briefings.</p>
            </div>
           ) : (
             <div className='text-center bg-slate-900/40 border border-slate-800 p-10 rounded-3xl backdrop-blur-xl'>
-                <h3 className="text-2xl font-black text-white tracking-tighter">Get the next brief delivered to your inbox.</h3>
-                <p className="text-slate-400 mt-2 mb-6">Join 500+ Executives navigating the shift.</p>
+                <h3 className="text-2xl font-black text-white tracking-tighter">Become an accredited Wise Venture advisor.</h3>
+                <p className="text-slate-400 mt-2 mb-6">Join 500+ Executives navigating the shift and receive weekly intelligence.</p>
                 <form onSubmit={handleSubscribe} className="flex gap-3 max-w-md mx-auto">
                     <Input 
                         type="email" 
@@ -167,6 +167,3 @@ const IntelligenceBriefHubPage = () => {
 };
 
 export default IntelligenceBriefHubPage;
-
-
-    
