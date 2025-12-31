@@ -111,7 +111,7 @@ const RetentionScorePage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
+        <p className="text-center text-xs text-slate-700 mt-8">Wise Venture is an asset of Eve Count Pte Ltd Singapore 2026</p>
       </div>
     </div>
   );
