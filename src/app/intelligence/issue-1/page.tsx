@@ -41,56 +41,54 @@ const IntelligenceBriefPage = () => {
       <main className="container mx-auto px-6 py-12 md:py-20 max-w-3xl relative z-10">
         <article className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tighter prose-p:leading-relaxed prose-p:text-slate-300">
             <h1 className="text-4xl md:text-5xl !leading-tight text-white mb-4">Wise Venture Briefing - Issue #1</h1>
-            <h2 className="text-2xl !mt-0 !mb-12 text-blue-400">Bridging the "Intelligence Latency" in APAC Equity</h2>
+            <h2 className="text-2xl !mt-0 !mb-12 text-blue-400">The "Dirty Data" in Your Cap Table</h2>
 
             <div className='border-l-2 border-blue-500 pl-6 italic text-slate-400 text-base mb-12'>
                 <h3 className="text-base font-bold uppercase tracking-widest text-slate-500 not-italic">0. The Architect's Log</h3>
-                A personal note from Gwendalynn Lim
             </div>
 
-            <p>In the field of Machine Learning, we obsess over "latency." A delay of a few milliseconds can render a predictive model useless. In the world of wealth and employee benefits, I see a much more dangerous delay: <strong>Intelligence Latency</strong>.</p>
+            <p>In Machine Learning, a model is only as good as its training data. If the input is noisy, the prediction is useless.</p>
             
-            <p>As a Wealth Consultant and ML Specialist, I see high-performance teams working on world-changing tech, while their own wealth generation strategies are stuck in "Classical" mode—manual, reactive, and siloed.</p>
+            <p>In my dual role as a Wealth Consultant and ML Architect, I see the same error in business. We obsess over "High-Level Equity" (Stock Options, Exits, IPOs), but we ignore the **"Input Layer"**—the actual employment contracts that define who owns what.</p>
 
-            <p>I’ve launched the Wise Venture to close this gap and empower the next generation of strategic leaders.</p>
-
-            <p className="text-xs text-slate-500 italic">Disclaimer: These insights are part of a personal research initiative as a consultant in wealth accumulation, and do not represent any official positions or hold affiliations to any organisational mandates.</p>
+            <p>I call this **"Intelligence Latency."** You are trying to build a futuristic company on "Classical" legal templates that don't account for remote risks, IP ownership, or variable commission structures.</p>
 
             <Separator className="my-12 bg-slate-800" />
             
-            <h3 className='font-bold text-white'>1. The Steely Combination: ML + Wealth</h3>
-            <p>Classical financial planning looks in the rearview mirror. It assumes the future will be a linear progression of the past.</p>
-            <p>Our Equity Intelligence Engine uses a different canvas. We look for Market Anomalies. For example, we are currently benchmarking how "Concentrated Stock Risk" is managed in the Singapore tech sector.</p>
-            <p>Most leaders are over-exposed, relying on the concept of "Stability" that is actually fragile.</p>
-            <p>We are identifying and advocating for Parallel Solution Strategies—methods that treat equity not as a static benefit, but as a dynamic data point that requires constant, algorithmic alignment.</p>
+            <h3 className='font-bold text-white'>1. The Trap: "Stability" is an Illusion</h3>
+            <p>Classical financial planning assumes that if you have a contract, you are safe. Our research shows the opposite. Most "standard" employment agreements in the gig-economy era create **Hidden Liabilities**:</p>
+            <ul className='text-slate-300'>
+                <li>**Unintended Employee Status:** Commission agents becoming "de facto" employees (CPF/WICA liability).</li>
+                <li>**IP Leakage:** Remote contractors owning the code they wrote for you.</li>
+                <li>**Benefits Friction:** High turnover because compensation isn't algorithmically aligned with market rates.</li>
+            </ul>
+            <p>You cannot secure your "Concentrated Stock" if your workforce architecture is leaking value at the bottom.</p>
 
-            {/* --- The "Contextual Insert" (The Trap) --- */}
+
             <div className="my-12 not-prose bg-slate-900/40 border border-slate-800 p-8 rounded-3xl backdrop-blur-xl">
                 <div className="flex items-start gap-5">
                     <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center shrink-0">
                         <FileText size={20} className="text-blue-500" />
                     </div>
                     <div>
-                        <h4 className="font-bold text-lg text-white">Need to operationalize this?</h4>
-                        <p className="text-slate-400 text-sm mt-1 mb-4">Don't build from scratch. Use our Commission Contract Generator to standardize your sales team today.</p>
+                        <h4 className="font-bold text-lg text-white">Need to clean your Input Layer?</h4>
+                        <p className="text-slate-400 text-sm mt-1 mb-4">Stop using generic templates. We built a tool to standardize your sales force architecture instantly. Generates a secure, compliance-ready agreement in 60 seconds.</p>
                         <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
                             <Link href="/tools/referru">
-                                Launch Tool <ArrowRight size={16} className="ml-2"/>
+                                Launch Commission Contract Generator <ArrowRight size={16} className="ml-2"/>
                             </Link>
                         </Button>
                     </div>
                 </div>
             </div>
 
-            <h3 className='font-bold text-white'>2. The Pilot: A Track for Innovative Leadership</h3>
-            <p>A real leader cares about the architecture of their team’s future. We are currently running a pilot study to map the Technical Gaps in APAC benefit structures.</p>
-            <p>However, this pilot is more than a data exercise—it is a platform for Strategic Advisory.</p>
-            <p>By enrolling in this initiative, participants are positioning themselves as forerunners in innovative leadership. You are building the specific credibility required to discuss high-level retention and organizational stability—expertise that is increasingly pivotal for those transitioning into Board Member positions. We are providing the technical research and data-backed authority you need to speak as a true advisor on the future of human capital.</p>
-            <p>The Goal: To move from "Standard Planning" to "Strategic Intelligence" and Board-level readiness.</p>
-            <p>If you haven't yet, I invite you to scan the QR code in my latest LinkedIn post and contribute your "Voice of the Customer."</p>
+            <h3 className='font-bold text-white'>2. The Pilot: From Admin to Architecture</h3>
+            <p>We are running a pilot study to map these "Technical Gaps" in APAC benefit structures.</p>
+            <p>This is not just paperwork; it is **Asset Protection.** By using the tool above, you aren't just "hiring a guy"; you are generating a **clean data point** for your organization. This is the first step to being Board-Ready.</p>
+            <p>If you are ready to move from "Standard Planning" to "Strategic Intelligence," start by fixing the foundation.</p>
 
             <p className="mt-8">Stay steely.</p>
-            <p className="!mt-0"><strong>Gwendalynn Lim</strong><br/>AI Research & Growth | Lead Architect, Wise Venture</p>
+            <p className="!mt-0"><strong>Gwendalynn Lim</strong><br/>Lead Architect, Wise Venture</p>
 
         </article>
       </main>
@@ -141,6 +139,5 @@ const IntelligenceBriefPage = () => {
 };
 
 export default IntelligenceBriefPage;
-
 
     
