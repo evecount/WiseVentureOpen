@@ -240,7 +240,7 @@ const App = () => {
                <div className="bg-slate-900/40 border border-slate-800 p-4 rounded-xl flex items-start gap-4">
                   <Info size={20} className="text-blue-500 mt-0.5 shrink-0" />
                   <p className="text-xs text-slate-400">
-                    Participation in the Equity Intelligence Project is currently by invitation only. If you are a Center of Influence, we encourage you to apply.
+                    Participation is by invitation only. If you are a premier CPA, attorney, or consultant, we encourage you to apply.
                   </p>
               </div>
             </div>
@@ -472,5 +472,3 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
-
-    
