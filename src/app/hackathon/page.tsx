@@ -65,6 +65,10 @@ const Countdown = () => {
 const FAQSection = () => {
     const companyFaqs = [
         {
+            question: "How do we submit a challenge?",
+            answer: "Interested companies can contact us directly to discuss their operational bottleneck. We will work with you to refine the problem statement into a clear, concise challenge brief for the builder teams. Challenges are anonymized to protect confidentiality."
+        },
+        {
             question: "What exactly constitutes a 'Challenge'?",
             answer: "We are looking for Operational Bottlenecks, not 'App Ideas.' A good challenge is a task that currently costs your team significant manual labor hours. For example, 'A system that parses 500 PDF invoices and matches them to bank records' is a strong challenge."
         },
@@ -75,10 +79,6 @@ const FAQSection = () => {
         {
             question: "Can non-profits or social enterprises submit a challenge?",
             answer: "Absolutely. We welcome any organization with a significant operational bottleneck. The key criterion is a clearly defined problem and the intent to use the solution. If your challenge is compelling, our builders will be motivated by the mission as much as by the bounty. We find that companies who value their employee welfare make excellent partners."
-        },
-        {
-            question: "How do we submit a challenge?",
-            answer: "Interested companies can contact us directly to discuss their operational bottleneck. We will work with you to refine the problem statement into a clear, concise challenge brief for the builder teams. Challenges are anonymized to protect confidentiality."
         },
         {
             question: "What is our role during the 48-hour sprint? Do we need to be present?",
@@ -105,7 +105,7 @@ const FAQSection = () => {
     const builderFaqs = [
         {
             question: "Is this a 48-hour non-stop event?",
-            answer: "No. We enforce a mandatory rest protocol. This is a professional sprint, not a death march. We expect teams to work in shifts and manage their energy. A sleeping area is provided. Burnout is not a badge of honor here; quality output from rested minds is."
+            answer: "No. This is a professional sprint, not a death march. We don't enforce a \"lights out\" policy, but we expect teams to manage their energy like the strategic asset it is. Work in shifts, ensure your squad gets a net number of sleep hours, and use the provided rest areas. We are called Wise Venture for a reason. Burnout is not a badge of honor here; quality output from rested minds is."
         },
         {
             question: "What is the allowed Tech Stack?",
@@ -325,7 +325,7 @@ const HackathonPage = () => {
               <div className="grid md:grid-cols-2 gap-12">
                 <div className="space-y-6">
                   <h3 className="font-bold text-xl text-white">The Concept</h3>
-                  <p className="text-slate-400">We bring the Problems (Corporate Bounties from leading companies). You bring the Architecture (Next-Gen AI, Copilots, Agents). Together, we close the "Intelligence Latency."</p>
+                  <p className="text-slate-400">We bring the Problems (Corporate Bounties from forward-thinking companies). You bring the Architecture (Next-Gen AI, Copilots, Agents). Together, we close the "Intelligence Latency."</p>
 
                   <h3 className="font-bold text-xl text-white pt-4">The Agenda: Hybrid Format</h3>
                   <ul className="space-y-4 text-slate-400">
