@@ -74,11 +74,15 @@ const FAQSection = () => {
         },
         {
             question: "Can non-profits or social enterprises submit a challenge?",
-            answer: "Absolutely. We welcome any organization with a significant operational bottleneck. The key criterion is a clearly defined problem and the intent to use the solution. If your challenge is compelling, our builders will be motivated by the mission as much as by the bounty."
+            answer: "Absolutely. We welcome any organization with a significant operational bottleneck. The key criterion is a clearly defined problem and the intent to use the solution. If your challenge is compelling, our builders will be motivated by the mission as much as by the bounty. We find that companies who value their employee welfare make excellent partners."
         },
         {
             question: "How do we submit a challenge?",
             answer: "Interested companies can contact us directly to discuss their operational bottleneck. We will work with you to refine the problem statement into a clear, concise challenge brief for the builder teams. Challenges are anonymized to protect confidentiality."
+        },
+        {
+            question: "What is our role during the 48-hour sprint? Do we need to be present?",
+            answer: "Yes. We require a designated 'Challenge Owner' from your company to be available to the squads. You are not just a sponsor; you are a critical part of the build process. The Challenge Owner acts as the 'customer'—providing context, answering questions, and acting as the guardrails to ensure the final solution meets your exact needs. Your active participation is essential for success."
         },
         {
             question: "What are the benefits of sponsoring a bounty?",
@@ -357,13 +361,13 @@ const HackathonPage = () => {
                 </div>
               </div>
           </div>
-          <div className="mt-12 bg-slate-900/70 from-blue-900/20 to-slate-900/10 border border-blue-800/50 p-8 rounded-[2rem] backdrop-blur-xl text-center">
+          <div className="mt-12 bg-blue-600/10 from-blue-900/20 to-slate-900/10 border border-blue-500/20 p-8 rounded-[2rem] backdrop-blur-xl text-center">
               <div className="flex justify-center mb-4">
                 <Users size={24} className="text-blue-400" />
               </div>
               <h3 className="text-2xl font-black text-white tracking-tighter">Sponsorship & Bounties</h3>
-              <p className="text-slate-400 max-w-xl mx-auto mt-2 mb-6 text-sm">We are accepting "Problem Statements" from select corporate partners. Got a bottleneck? Submit it. Got a tool? Sponsor a bounty.</p>
-              <Button variant="outline" size="sm" className="font-bold">
+              <p className="text-slate-300 max-w-xl mx-auto mt-2 mb-6">We are accepting "Problem Statements" from select corporate partners. Got a bottleneck? Submit it. Got a tool? Sponsor a bounty.</p>
+              <Button variant="outline" className="font-bold bg-slate-950/50 border-slate-700 hover:bg-blue-600 hover:text-white hover:border-blue-600">
                   Contact Us
               </Button>
           </div>
