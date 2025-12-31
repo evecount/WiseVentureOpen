@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
+import Link from 'next/link';
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
@@ -58,7 +59,8 @@ import {
   ExternalLink,
   Smartphone,
   ArrowRight,
-  ChevronDown
+  ChevronDown,
+  Newspaper
 } from 'lucide-react';
 
 // --- Firebase Configuration & Strategic Identity ---
@@ -121,15 +123,15 @@ const App = () => {
 
   // 1. App Routing Logic
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const ref = params.get('ref');
-    if (ref) {
-      setReferralId(ref);
-      setView('public-capture');
-    } else {
-      // For returning anonymous users, default to landing page
-      // instead of automatically showing dashboard.
-      setView('landing');
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      if (ref) {
+        setReferralId(ref);
+        setView('public-capture');
+      } else {
+        setView('landing');
+      }
     }
   }, []);
 
@@ -152,14 +154,13 @@ const App = () => {
       setUser(u);
       setLoading(false);
       if (u) {
-        // If there's a user object, they are authenticated in some way.
-        // If they are not on the landing page, move them to the dashboard.
-        // This prevents the "quick login" issue where an old anonymous session bypasses the landing page.
-        const params = new URLSearchParams(window.location.search);
-        if (!params.get('ref')) { // Don't redirect if it's a QR scan
-           if(view !== 'landing' && view !== 'public-capture' && view !== 'login') {
-             setView('dashboard');
-           }
+        if (typeof window !== 'undefined') {
+            const params = new URLSearchParams(window.location.search);
+            if (!params.get('ref')) { // Don't redirect if it's a QR scan
+              if(view !== 'landing' && view !== 'public-capture' && view !== 'login') {
+                setView('dashboard');
+              }
+            }
         }
       }
     });
@@ -179,15 +180,12 @@ const App = () => {
           } else {
               await signInWithCustomToken(auth, passcode);
           }
-          // On successful auth, Firebase's onAuthStateChanged will trigger,
-          // which will then set the user and navigate to the dashboard.
-          // We can manually set the view here for a faster transition.
           setView('dashboard');
       } catch (err: any) {
           console.error("Authentication error:", err);
           if (err.code === 'auth/invalid-custom-token') {
               setAuthError("Unauthorized Token. Access Denied.");
-          } else if (passcode === "GFTN-2025") {
+          } else if (passcode === "GFTN-2025" && err.code !== 'auth/invalid-custom-token') {
               setAuthError("Anonymous sign-in failed. Please try again.");
           } else {
               setAuthError("An authentication error occurred.");
@@ -339,6 +337,47 @@ const App = () => {
             )}
             </div>
           </main>
+
+          <section className="mt-32 pt-16 border-t border-slate-800/40">
+            <div className="text-center mb-12">
+              <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
+              <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
+                The Equity Intelligence project is more than a single initiative. Discover our other resources designed for modern workforce architects.
+              </p>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <Link href="/intelligence-brief" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
+                <div className="flex items-start gap-5">
+                    <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center">
+                        <Newspaper size={20} className="text-blue-500" />
+                    </div>
+                    <div className="text-left flex-1">
+                        <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors">The Intelligence Brief</h3>
+                        <p className="text-slate-400 text-sm mt-1">Weekly insights on compensation, compliance, and culture for leaders building the future of work. Subscribe for free.</p>
+                        <div className="font-bold text-sm text-blue-500 mt-4 flex items-center gap-2">
+                          Read & Subscribe <ArrowRight size={16} />
+                        </div>
+                    </div>
+                </div>
+              </Link>
+              <Link href="/tools/commission-generator" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
+                <div className="flex items-start gap-5">
+                    <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center">
+                        <FileText size={20} className="text-blue-500" />
+                    </div>
+                    <div className="text-left flex-1">
+                        <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors">Commission Contract Generator</h3>
+                        <p className="text-slate-400 text-sm mt-1">Need to hire sales staff fast? Instantly generate a secure, compliant commission-only agreement for free.</p>
+                         <div className="font-bold text-sm text-blue-500 mt-4 flex items-center gap-2">
+                          Launch Tool <ArrowRight size={16} />
+                        </div>
+                    </div>
+                </div>
+              </Link>
+            </div>
+          </section>
+
         </div>
       </div>
     );
@@ -541,10 +580,10 @@ const App = () => {
                 <div className="space-y-4 w-full">
                   <div className="bg-slate-950 border border-slate-800 p-4 rounded-2xl flex items-center justify-between gap-4">
                     <p className="text-xs font-mono text-blue-500 truncate text-left flex-1 uppercase">
-                      {user && `${window.location.origin}${window.location.pathname}?ref=${user.uid.substring(0,8)}...`}
+                      {user && typeof window !== 'undefined' && `${window.location.origin}${window.location.pathname}?ref=${user.uid.substring(0,8)}...`}
                     </p>
                     <button onClick={() => {
-                      if(!user) return;
+                      if(!user || typeof window === 'undefined') return;
                       const link = window.location.origin + window.location.pathname + '?ref=' + user.uid;
                       navigator.clipboard.writeText(link);
                     }} className="bg-slate-800 p-2 rounded-lg hover:bg-slate-700 transition-colors text-slate-300">
@@ -595,7 +634,7 @@ const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { lab
 const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
     <div className="space-y-3 px-1 text-left">
         <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-        <div className="relative">
+        <div className="relative flex items-center">
             <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
                 {options.map(o => {
                     if (typeof o === 'string') {
@@ -604,7 +643,7 @@ const SelectInput = ({ label, value, onChange, options }: { label: string, value
                     return <option key={o.value} value={o.value}>{o.label}</option>
                 })}
             </select>
-            <ChevronDown className="absolute right-6 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-500 pointer-events-none" />
+            <ChevronDown className="absolute right-6 h-6 w-6 text-slate-400 pointer-events-none" />
         </div>
     </div>
 );
@@ -629,7 +668,3 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
-
-    
-
-    
