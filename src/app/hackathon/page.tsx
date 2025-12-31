@@ -82,7 +82,7 @@ const FAQSection = () => {
         },
         {
             question: "What is our role during the 48-hour sprint? Do we need to be present?",
-            answer: "Yes, and your participation is crucial. We require a designated 'Challenge Owner' from your company to be available to the squads for the duration of the sprint. This person must be the internal champion for the project—a Director, Lead, or equivalent with deep context and decision-making authority. They are not just a sponsor; they are a critical part of the build process, acting as the 'customer' to provide context and act as the guardrails to ensure the final solution meets your exact needs. Appointing a junior liaison is not acceptable."
+            answer: "Yes, and your participation is crucial. We require a designated 'Challenge Owner' from your company to be available to the squads for the duration of the sprint. This person must be the internal champion for the project—a Director, Lead, or equivalent with deep context and decision-making authority. They are not just a sponsor; they are a critical part of the build process, acting as the 'customer' to provide context and act as the guardrails to ensure the final solution meets your exact needs. Appointing a junior liaison is not acceptable. The sprint is a marathon; we expect your representative to manage their energy and work in shifts, just like the builders."
         },
         {
             question: "What are the benefits of sponsoring a bounty?",
@@ -103,6 +103,10 @@ const FAQSection = () => {
     ];
 
     const builderFaqs = [
+        {
+            question: "Is this a 48-hour non-stop event?",
+            answer: "No. We enforce a mandatory rest protocol. This is a professional sprint, not a death march. We expect teams to work in shifts and manage their energy. A sleeping area is provided. Burnout is not a badge of honor here; quality output from rested minds is."
+        },
         {
             question: "What is the allowed Tech Stack?",
             answer: "Anything that deploys. Next.js, Python, Go, Rust—we are agnostic. The only requirement is that the final solution must be accessible and functional via a live URL."
