@@ -46,7 +46,7 @@ export const IntelligenceHubClientPage = () => {
     {
       issue: 4,
       title: 'Key Person Risk Calculator',
-      description: "What happens if a key founder gets hit by a bus? This tool calculates the financial impact of an unexpected exit, quantifying your 'Key Person' risk.",
+      description: "What happens if a key founder exits unexpectedly? This tool calculates the financial impact, quantifying your 'Key Person' risk.",
       href: '/tools/keyman-calc',
       icon: <UserX size={20} className="text-blue-500" />
     },
