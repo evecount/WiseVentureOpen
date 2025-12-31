@@ -141,7 +141,7 @@ const FAQSection = () => {
                         {companyFaqs.map((faq, i) => (
                              <AccordionItem value={`item-c-${i}`} key={i}>
                                 <AccordionTrigger>{faq.question}</AccordionTrigger>
-                                <AccordionContent>{faq.answer}</AccordionContent>
+                                <AccordionContent className="text-left">{faq.answer}</AccordionContent>
                             </AccordionItem>
                         ))}
                     </Accordion>
@@ -152,7 +152,7 @@ const FAQSection = () => {
                         {builderFaqs.map((faq, i) => (
                              <AccordionItem value={`item-b-${i}`} key={i}>
                                 <AccordionTrigger>{faq.question}</AccordionTrigger>
-                                <AccordionContent>{faq.answer}</AccordionContent>
+                                <AccordionContent className="text-left">{faq.answer}</AccordionContent>
                             </AccordionItem>
                         ))}
                     </Accordion>
