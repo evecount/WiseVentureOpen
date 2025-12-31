@@ -5,26 +5,61 @@ import React, { useState } from 'react';
 import { Shield, Download, AlertTriangle, ArrowRight, UserX } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LegalFooter } from '@/components/legal-footer';
+import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
+import { initializeApp } from 'firebase/app';
+
+// Minimal Firebase config for this page
+const firebaseConfig = {
+    "projectId": "referru-outreach-ai",
+    "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
+    "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
+    "authDomain": "referru-outreach-ai.firebaseapp.com",
+};
+const appId = 'wise-venture';
 
 const KeymanCalculatorPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     revenue: '5000000',
     impact: '60',
+    email: '',
   });
   const [exposure, setExposure] = useState(0);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const calculatedExposure = Number(formData.revenue) * (Number(formData.impact) / 100);
     setExposure(calculatedExposure);
-    setSubmitted(true);
+    
+    try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+
+        const params = new URLSearchParams(window.location.search);
+        const referralId = params.get('ref');
+
+        await addDoc(publicLeadsRef, {
+            email: formData.email,
+            tool: 'Key Person Risk Calculator',
+            inputs: { revenue: Number(formData.revenue), founderImpact: Number(formData.impact) },
+            output: { unhedgedRisk: calculatedExposure },
+            ownerId: referralId || 'direct',
+            createdAt: serverTimestamp(),
+            status: 'Lead Captured',
+        });
+
+        setSubmitted(true);
+    } catch(err) {
+        console.error("Error submitting to Firestore: ", err);
+        setSubmitted(true);
+    }
   };
 
-  const FormInput = ({ label, value, onChange, placeholder, type = "number" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
+  const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, placeholder: string, type?: string }) => (
     <div className="space-y-3 text-left">
       <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-      <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={onChange} placeholder={placeholder} />
     </div>
   );
 
@@ -70,9 +105,10 @@ const KeymanCalculatorPage = () => {
         ) : (
           <form onSubmit={handleFormSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
             <div className="grid md:grid-cols-2 gap-6">
-                <FormInput label="Annual Revenue (USD)" value={formData.revenue} onChange={(v) => setFormData({...formData, revenue: v})} placeholder="e.g. 5000000" />
-                <FormInput label="Founder's Impact (%)" value={formData.impact} onChange={(v) => setFormData({...formData, impact: v})} placeholder="e.g. 60" />
+                <FormInput label="Annual Revenue (USD)" value={formData.revenue} onChange={(e) => setFormData({...formData, revenue: e.target.value})} placeholder="e.g. 5000000" type="number" />
+                <FormInput label="Founder's Impact (%)" value={formData.impact} onChange={(e) => setFormData({...formData, impact: e.target.value})} placeholder="e.g. 60" type="number" />
             </div>
+            <FormInput label="Your Email to Send Analysis" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="e.g. your@email.com" type="email" />
             <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
               Calculate Exposure
             </button>
