@@ -69,6 +69,14 @@ const FAQSection = () => {
             answer: "We are looking for Operational Bottlenecks, not 'App Ideas.' A good challenge is a task that currently costs your team significant manual labor hours. For example, 'A system that parses 500 PDF invoices and matches them to bank records' is a strong challenge."
         },
         {
+            question: "Does the problem have to be highly complex?",
+            answer: "Not at all. The value is in solving a real, tangible problem. A simple, repetitive task that consumes significant man-hours is often a better challenge than a theoretical moonshot. We value measurable ROI, and automating a daily report from three different data sources can be a perfect challenge."
+        },
+        {
+            question: "Can non-profits or social enterprises submit a challenge?",
+            answer: "Absolutely. We welcome any organization with a significant operational bottleneck. The key criterion is a clearly defined problem and the intent to use the solution. If your challenge is compelling, our builders will be motivated by the mission as much as by the bounty."
+        },
+        {
             question: "How do we submit a challenge?",
             answer: "Interested companies can contact us directly to discuss their operational bottleneck. We will work with you to refine the problem statement into a clear, concise challenge brief for the builder teams. Challenges are anonymized to protect confidentiality."
         },
