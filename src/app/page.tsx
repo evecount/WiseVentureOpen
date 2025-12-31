@@ -7,8 +7,6 @@ import Image from 'next/image';
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
-  signInAnonymously, 
-  signInWithCustomToken, 
   onAuthStateChanged,
   signOut,
   type Auth,
@@ -83,6 +81,7 @@ const SelectInput = ({ label, value, onChange, options }: { label: string, value
         <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
         <div className="relative flex items-center">
             <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={onChange}>
+                <option value="" disabled>Select an option...</option>
                 {options.map(o => {
                     if (typeof o === 'string') {
                         return <option key={o} value={o}>{o}</option>
@@ -99,11 +98,8 @@ const App = () => {
   // Strategic State Management
   const [user, setUser] = useState<AppUser | null>(null);
   const [leads, setLeads] = useState<any[]>([]);
-  const [view, setView] = useState('landing'); // 'landing', 'login', 'dashboard'
+  const [view, setView] = useState('landing'); // 'landing', 'dashboard'
   const [loading, setLoading] = useState(true);
-  const [authError, setAuthError] = useState<string | null>(null);
-  const [passcode, setPasscode] = useState('');
-  const [isAuthenticating, setIsAuthenticating] = useState(false);
   
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -111,10 +107,10 @@ const App = () => {
   const [formData, setFormData] = useState({ 
     name: '',
     email: '',
-    teamSize: '1-50',
-    equityModel: 'RSUs',
-    leadershipPriority: 'Wealth Preservation',
-    technicalGap: 'Concentrated Stock Risk',
+    teamSize: '',
+    equityModel: '',
+    leadershipPriority: '',
+    technicalGap: '',
   });
 
   const { app, auth, db } = useMemo<Partial<FirebaseInstances>>(() => {
@@ -139,57 +135,19 @@ const App = () => {
         setUser(userWithRole);
         setView('dashboard');
       } else {
-        // Check for the team login route specifically
-        if (typeof window !== 'undefined' && window.location.pathname === '/team') {
-          setView('login');
-        } else {
-          setView('landing');
-        }
+        setView('landing');
       }
       setLoading(false);
     });
   
-    // Handle initial load for /team route
-    if (typeof window !== 'undefined' && window.location.pathname === '/team' && !auth.currentUser) {
-      setView('login');
-      setLoading(false);
-    }
-  
     return () => unsubscribe();
   }, [auth]);
-
-  // Secure Passcode / Token Verification
-  const handleLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!auth) return;
-    setIsAuthenticating(true);
-    setAuthError(null);
-
-    try {
-      if (passcode === "1") {
-        await signInAnonymously(auth);
-      } else {
-        await signInWithCustomToken(auth, passcode);
-      }
-    } catch (err: any) {
-      if (err.code === 'auth/invalid-custom-token') {
-          setAuthError("Unauthorized Token. Access Denied.");
-      } else {
-          console.error("Authentication error:", err);
-          setAuthError("An unexpected authentication error occurred.");
-      }
-    } finally {
-      setIsAuthenticating(false);
-    }
-  };
 
   const handleLogout = () => {
     if (auth) {
       signOut(auth).then(() => {
         setUser(null);
         setView('landing');
-        setPasscode('');
-        setAuthError(null);
         if (typeof window !== 'undefined') {
           window.history.pushState({}, '', '/');
         }
@@ -380,38 +338,6 @@ const App = () => {
     );
   }
 
-  // --- VIEW: SECURE GATEWAY (Login) ---
-  if (view === 'login') return (
-    <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0f172a,transparent)] opacity-40"></div>
-      <div className="w-full max-w-md relative z-10 space-y-10">
-        <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl mb-4 relative">
-            <ShieldCheck size={40} className="text-blue-500" />
-            <div className="absolute inset-0 bg-blue-500/10 blur-2xl rounded-full"></div>
-          </div>
-          <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Wise Venture</h1>
-          <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Team Command Center</p>
-        </div>
-
-        <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2.5rem] backdrop-blur-3xl shadow-2xl">
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div className="space-y-3">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2 px-1">
-                <KeyRound size={12} className="text-blue-500" /> Authorized Team Passcode
-              </label>
-              <input type="password" required disabled={isAuthenticating} className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none text-white font-mono tracking-[0.5em] placeholder:text-slate-800 transition-all text-center" value={passcode} onChange={(e) => setPasscode(e.target.value)} placeholder="••••••••" />
-            </div>
-            {authError && <div className="p-4 bg-red-500/5 border border-red-500/20 rounded-xl flex items-center gap-3 text-red-400 text-xs font-medium animate-pulse"><AlertCircle size={14} /> {authError}</div>}
-            <button type="submit" disabled={isAuthenticating} className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 group uppercase tracking-[0.15em] text-sm">
-              {isAuthenticating ? <Cpu className="animate-spin" size={16} /> : <Fingerprint size={16} />} Authenticate
-            </button>
-          </form>
-        </div>
-      </div>
-    </div>
-  );
-
   // --- VIEW: AGENT COMMAND CENTER ---
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 font-sans selection:bg-blue-500/30">
@@ -546,3 +472,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
