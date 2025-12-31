@@ -80,7 +80,6 @@ const App = () => {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   
   const [submitted, setSubmitted] = useState(false);
-  const [step, setStep] = useState(1);
   
   const [formData, setFormData] = useState({ 
     name: '',
@@ -125,7 +124,7 @@ const App = () => {
     });
   
     // Handle initial load for /team route
-    if (window.location.pathname === '/team' && !auth.currentUser) {
+    if (typeof window !== 'undefined' && window.location.pathname === '/team' && !auth.currentUser) {
       setView('login');
       setLoading(false);
     }
@@ -165,7 +164,9 @@ const App = () => {
         setView('landing');
         setPasscode('');
         setAuthError(null);
-        window.history.pushState({}, '', '/');
+        if (typeof window !== 'undefined') {
+          window.history.pushState({}, '', '/');
+        }
       });
     }
   };
@@ -281,33 +282,28 @@ const App = () => {
                 </Button>
               </div>
             ) : (
-              <form onSubmit={step === 1 ? (e) => {e.preventDefault(); setStep(2)} : (e) => handleResearchSubmit(e)} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
+              <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-2 text-center">
                   <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
-                  <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">{step === 1 ? 'Apply to Join the Project' : 'Confirm Your Application'}</h3>
+                  <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">Apply to Join the Project</h3>
                 </div>
 
-                {step === 1 ? (
-                    <div className="space-y-8 animate-in fade-in duration-500">
-                        <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(v) => setFormData({...formData, teamSize: v})} options={['1-50', '51-200', '201-1000', '1000+']} />
-                        <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(v) => setFormData({...formData, equityModel: v})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
-                        <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(v) => setFormData({...formData, leadershipPriority: v})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
-                        <SelectInput 
-                            label="Key Friction Point" 
-                            value={formData.technicalGap} 
-                            onChange={(v) => setFormData({...formData, technicalGap: v})} 
-                            options={techGaps} 
-                        />
-                    </div>
-                ) : (
-                    <div className="space-y-8 animate-in slide-in-from-right-4 duration-500">
-                         <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="e.g. Jane Doe" />
-                         <FormInput label="Your Email" value={formData.email} onChange={(v) => setFormData({...formData, email: v})} placeholder="For briefing access" />
-                    </div>
-                )}
+                <div className="space-y-8">
+                    <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="e.g. Jane Doe" />
+                    <FormInput label="Your Email" value={formData.email} onChange={(v) => setFormData({...formData, email: v})} placeholder="For briefing access" type="email" />
+                    <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(v) => setFormData({...formData, teamSize: v})} options={['1-50', '51-200', '201-1000', '1000+']} />
+                    <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(v) => setFormData({...formData, equityModel: v})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
+                    <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(v) => setFormData({...formData, leadershipPriority: v})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
+                    <SelectInput 
+                        label="Key Friction Point" 
+                        value={formData.technicalGap} 
+                        onChange={(v) => setFormData({...formData, technicalGap: v})} 
+                        options={techGaps} 
+                    />
+                </div>
                 
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
-                   {step === 1 ? 'Begin Application' : 'Submit Application'} <ArrowRight size={18}/>
+                   Submit Application <ArrowRight size={18}/>
                 </button>
               </form>
             )}
