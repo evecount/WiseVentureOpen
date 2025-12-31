@@ -72,12 +72,12 @@ const App = () => {
   // Strategic State Management
   const [user, setUser] = useState<AppUser | null>(null);
   const [leads, setLeads] = useState<any[]>([]);
-  const [view, setView] = useState('landing'); // 'landing', 'login', 'dashboard', 'public-capture'
+  const [view, setView] = useState('landing'); // 'landing', 'login', 'dashboard'
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
   const [passcode, setPasscode] = useState('');
   const [isAuthenticating, setIsAuthenticating] = useState(false);
-  const [referralId, setReferralId] = useState<string | null>(null);
+  
   const [submitted, setSubmitted] = useState(false);
   const [step, setStep] = useState(1);
   
@@ -102,32 +102,33 @@ const App = () => {
     }
   }, []);
 
-  // 1. App Routing & Auth Lifecycle
+  // Auth Lifecycle Management
   useEffect(() => {
     if (!auth) return;
-
+  
     const unsubscribe = onAuthStateChanged(auth, (u) => {
-      const params = new URLSearchParams(window.location.search);
-      const ref = params.get('ref');
-
-      if (ref) {
-        setReferralId(ref);
-        setView('public-capture');
-        setUser(null);
-        setLoading(false);
-        return;
-      }
-      
       if (u) {
         const userWithRole: AppUser = { ...u, role: u.isAnonymous ? 'agent' : 'client' };
         setUser(userWithRole);
         setView('dashboard');
       } else {
         setUser(null);
-        setView('landing');
+        // Check for the team login route specifically
+        if (window.location.pathname === '/team') {
+          setView('login');
+        } else {
+          setView('landing');
+        }
       }
       setLoading(false);
     });
+  
+    // Handle initial load for /team route
+    if (window.location.pathname === '/team' && !auth.currentUser) {
+      setView('login');
+      setLoading(false);
+    }
+  
     return () => unsubscribe();
   }, [auth]);
 
@@ -142,8 +143,6 @@ const App = () => {
       if (passcode === "1") {
         await signInAnonymously(auth);
       } else {
-        // This will attempt to sign in with a custom token.
-        // It will fail for any other input unless a valid JWT is provided.
         await signInWithCustomToken(auth, passcode);
       }
     } catch (err: any) {
@@ -158,7 +157,6 @@ const App = () => {
     }
   };
 
-
   const handleLogout = () => {
     if (auth) {
       signOut(auth).then(() => {
@@ -166,19 +164,17 @@ const App = () => {
         setView('landing');
         setPasscode('');
         setAuthError(null);
+        window.history.pushState({}, '', '/');
       });
     }
   };
 
   // 3. Intelligence Aggregation (Dashboard Data)
   useEffect(() => {
-    if (!db || !user || user.role !== 'agent') {
-        setLeads([]);
-        return;
-    }; 
+    if (!db || !user ) return; 
 
     const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
-    const q = query(publicLeadsRef); // Fetch all leads for agents
+    const q = query(publicLeadsRef);
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const leadsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -199,12 +195,17 @@ const App = () => {
       if (!db) return;
       
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+      
+      // Get ref from URL for silent attribution
+      const params = new URLSearchParams(window.location.search);
+      const referralId = params.get('ref');
+
       const dataToSubmit = {
           ...formData,
           ownerId: referralId || 'direct',
           createdAt: serverTimestamp(),
           status: 'Intelligence Analysis',
-          source: referralId ? 'QR_SCAN' : 'LANDING_PAGE',
+          source: 'LANDING_PAGE',
       };
 
       try {
@@ -236,7 +237,9 @@ const App = () => {
               </div>
               <h1 className="font-black text-sm tracking-tighter text-white uppercase">Wise Venture</h1>
             </div>
-            <button onClick={() => setView('login')} className="px-5 py-2.5 bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-colors">Team Login</button>
+            <Button variant="ghost" size="sm" asChild>
+                <Link href="/team">Team Login</Link>
+            </Button>
           </header>
 
           <main className="grid md:grid-cols-2 gap-16 items-center">
@@ -309,7 +312,7 @@ const App = () => {
                 )}
                 
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
-                   {step === 1 ? 'Begin Assessment' : 'Authenticate & Join Pilot'} <ArrowRight size={18}/>
+                   {step === 1 ? 'Begin Assessment' : 'Submit Briefing'} <ArrowRight size={18}/>
                 </button>
               </form>
             )}
@@ -361,63 +364,8 @@ const App = () => {
     );
   }
 
-  // --- VIEW: PUBLIC LEAD CAPTURE (Scan Result) ---
-  if (view === 'public-capture') {
-    return (
-      <div className="min-h-screen bg-slate-950 text-slate-200 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_10%,#1e293b,transparent)] opacity-40"></div>
-        <div className="w-full max-w-xl relative z-10 space-y-8">
-          <div className="text-center space-y-4">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl mb-2">
-              <Database size={28} className="text-blue-500" />
-            </div>
-            <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Wise Venture Pilot</h1>
-            <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.2em]">Sourcing Sector Benchmarks • Member ID: {referralId?.substring(0,8)}</p>
-          </div>
-
-          {submitted ? (
-              <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-left space-y-6 animate-in zoom-in duration-500">
-                <div className="flex items-center gap-4">
-                    <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
-                      <CheckCircle2 size={32} className="text-emerald-500" />
-                    </div>
-                    <div>
-                        <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
-                        <p className="text-slate-400 text-sm">Hello, thank you for contributing.</p>
-                    </div>
-                </div>
-                <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
-                    <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
-                    <h4 className="font-bold text-white !mt-4">What Happens Next?</h4>
-                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine.</p>
-                    <p>You can expect:</p>
-                    <ul className="list-disc list-outside pl-4 space-y-1">
-                      <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
-                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call to discuss "Horizontal Solution Strategies".</li>
-                      <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
-                    </ul>
-                </div>
-              </div>
-          ) : (
-            <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
-              <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="Full Name" />
-              <div className="space-y-3">
-                <label className="text-xs font-black text-slate-400 uppercase tracking-widest px-1">What is the #1 Gap in your current Equity/Benefits strategy?</label>
-                <textarea required className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none min-h-[140px] text-sm text-slate-300 placeholder:text-slate-700 transition-all" value={formData.technicalGap} onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} placeholder="Describe your technical or wealth generation challenge..." />
-              </div>
-              <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
-                Submit Voice of Customer
-              </button>
-            </form>
-          )}
-          <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
-        </div>
-      </div>
-    );
-  }
-
   // --- VIEW: SECURE GATEWAY (Login) ---
-  if (view === 'login' || !user) return (
+  if (view === 'login') return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0f172a,transparent)] opacity-40"></div>
       <div className="w-full max-w-md relative z-10 space-y-10">
@@ -537,7 +485,7 @@ const App = () => {
                     </div>
                     <div className="p-4 bg-white rounded-2xl shadow-[0_0_50px_rgba(59,130,246,0.2)] group relative mb-6">
                       { user && <img 
-                        src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(window.location.origin + '/?ref=' + user?.uid)}`} 
+                        src={`https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent((typeof window !== 'undefined' ? window.location.origin : '') + '/?ref=' + user?.uid)}`} 
                         alt="Studio QR" 
                         className="w-full h-auto"
                       /> }
@@ -607,5 +555,3 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
-
-    

@@ -3,9 +3,8 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Rule: Allow authenticated users to read/write to the leads path for now.
-    // This allows dashboard access for testing.
-    // Public capture is still allowed via the form.
+    // Rule: Allow authenticated users to read/write to the leads path for the dashboard.
+    // Allow anyone to create a lead, enabling frictionless public lead capture.
     match /artifacts/wise-venture/public/data/leads/{leadId} {
       allow list, write: if request.auth != null;
       allow create: if true;

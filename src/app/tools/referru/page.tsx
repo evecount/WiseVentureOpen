@@ -2,8 +2,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Shield, FileText, Download, AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { FileText, Download, AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
+import { initializeApp } from 'firebase/app';
+
+// Minimal Firebase config for this page
+const firebaseConfig = {
+    "projectId": "referru-outreach-ai",
+    "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
+    "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
+    "authDomain": "referru-outreach-ai.firebaseapp.com",
+};
+const appId = 'wise-venture';
+
 
 const CommissionGeneratorPage = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -12,17 +24,46 @@ const CommissionGeneratorPage = () => {
     commissionRate: '',
     companyName: '',
     contractorName: '',
+    email: ''
   });
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+
+    try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+
+        const params = new URLSearchParams(window.location.search);
+        const referralId = params.get('ref');
+
+        await addDoc(publicLeadsRef, {
+            email: formData.email,
+            tool: 'Commission Agreement Generator',
+            inputs: { 
+                companyName: formData.companyName,
+                contractorName: formData.contractorName,
+                role: formData.role,
+                commissionRate: formData.commissionRate
+            },
+            ownerId: referralId || 'direct',
+            createdAt: serverTimestamp(),
+            status: 'Lead Captured',
+        });
+
+        setSubmitted(true);
+    } catch (err) {
+        console.error("Error submitting to Firestore: ", err);
+        // Still show the result to the user even if DB write fails
+        setSubmitted(true);
+    }
   };
 
-  const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
+  const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, placeholder: string, type?: string }) => (
     <div className="space-y-3 text-left">
       <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-      <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={onChange} placeholder={placeholder} />
     </div>
   );
 
@@ -36,7 +77,7 @@ const CommissionGeneratorPage = () => {
               <FileText size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Commission Agreement Generator</h1>
-            <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.2em]">Referru Module • Tier 3 Access</p>
+            <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.2em]">Frictionless Lead Capture</p>
         </header>
 
         {submitted ? (
@@ -49,7 +90,7 @@ const CommissionGeneratorPage = () => {
                   <div>
                       <h3 className="text-xl font-bold text-white mt-0">Your Commission Agreement is ready.</h3>
                       <p className="text-slate-400 text-sm mt-1">
-                        A **Commission-Based Service Agreement** for a **{formData.role}** has been generated.
+                        A **Commission-Based Service Agreement** for a **{formData.role}** has been generated and sent to {formData.email}.
                       </p>
                        <Button size="sm" className="mt-4 bg-blue-600 hover:bg-blue-500">
                           <Download size={16} className="mr-2"/> Download PDF
@@ -74,27 +115,19 @@ const CommissionGeneratorPage = () => {
                       </Button>
                   </div>
               </div>
-
-               <div className="prose-sm mt-8">
-                  <h4 className='text-white'>Next Steps</h4>
-                  <p>To edit this contract, manage your team, or activate the coverage above, log in to your **Wise Venture Console**.</p>
-                  <Button variant="outline" size="sm">
-                      Login to Dashboard
-                  </Button>
-              </div>
-
             </div>
           </div>
         ) : (
           <form onSubmit={handleFormSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
             <div className="grid md:grid-cols-2 gap-6">
-                <FormInput label="Company Name" value={formData.companyName} onChange={(v) => setFormData({...formData, companyName: v})} placeholder="Your Company LLC" />
-                <FormInput label="Contractor Name" value={formData.contractorName} onChange={(v) => setFormData({...formData, contractorName: v})} placeholder="e.g. Jane Doe" />
+                <FormInput label="Company Name" value={formData.companyName} onChange={(e) => setFormData({...formData, companyName: e.target.value})} placeholder="Your Company LLC" />
+                <FormInput label="Contractor Name" value={formData.contractorName} onChange={(e) => setFormData({...formData, contractorName: e.target.value})} placeholder="e.g. Jane Doe" />
             </div>
              <div className="grid md:grid-cols-2 gap-6">
-                <FormInput label="Role/Title" value={formData.role} onChange={(v) => setFormData({...formData, role: v})} placeholder="e.g. Sales Director" />
-                <FormInput label="Commission Rate (%)" type="number" value={formData.commissionRate} onChange={(v) => setFormData({...formData, commissionRate: v})} placeholder="e.g. 15" />
+                <FormInput label="Role/Title" value={formData.role} onChange={(e) => setFormData({...formData, role: e.target.value})} placeholder="e.g. Sales Director" />
+                <FormInput label="Commission Rate (%)" type="number" value={formData.commissionRate} onChange={(e) => setFormData({...formData, commissionRate: e.target.value})} placeholder="e.g. 15" />
             </div>
+            <FormInput label="Your Email to Send Agreement" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="e.g. your@email.com" type="email"/>
 
             <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
               Generate Secure Agreement

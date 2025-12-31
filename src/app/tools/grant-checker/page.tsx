@@ -2,25 +2,61 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Shield, Download, AlertTriangle, ArrowRight, Briefcase } from 'lucide-react';
+import { Download, AlertTriangle, ArrowRight, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
+import { initializeApp, type FirebaseApp } from 'firebase/app';
+
+// Minimal Firebase config for this page
+const firebaseConfig = {
+    "projectId": "referru-outreach-ai",
+    "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
+    "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
+    "authDomain": "referru-outreach-ai.firebaseapp.com",
+};
+const appId = 'wise-venture';
+
 
 const GrantCheckerPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     industry: '',
     employees: '',
+    email: '',
   });
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+        
+        const params = new URLSearchParams(window.location.search);
+        const referralId = params.get('ref');
+
+        await addDoc(publicLeadsRef, {
+            email: formData.email,
+            tool: 'Grant Checker',
+            inputs: { industry: formData.industry, employees: formData.employees },
+            output: { eligibleGrant: 'Productivity Solutions Grant (PSG)' },
+            ownerId: referralId || 'direct',
+            createdAt: serverTimestamp(),
+            status: 'Lead Captured',
+        });
+        
+        setSubmitted(true);
+    } catch(err) {
+        console.error("Error submitting to Firestore: ", err);
+        // Still show the result to the user even if DB write fails
+        setSubmitted(true);
+    }
   };
 
-  const FormInput = ({ label, value, onChange, placeholder }: { label: string, value: string, onChange: (value: string) => void, placeholder: string }) => (
+  const FormInput = ({ label, value, onChange, placeholder, type="text" }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, placeholder: string, type?: string }) => (
     <div className="space-y-3 text-left">
       <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-      <input required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+      <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={onChange} placeholder={placeholder} />
     </div>
   );
 
@@ -66,15 +102,17 @@ const GrantCheckerPage = () => {
         ) : (
           <form onSubmit={handleFormSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
             <div className="grid md:grid-cols-2 gap-6">
-                <FormInput label="Industry / Sector" value={formData.industry} onChange={(v) => setFormData({...formData, industry: v})} placeholder="e.g. F&B, Retail, Tech" />
-                <FormInput label="Number of Employees" value={formData.employees} onChange={(v) => setFormData({...formData, employees: v})} placeholder="e.g. 15" />
+                <FormInput label="Industry / Sector" value={formData.industry} onChange={(e) => setFormData({...formData, industry: e.target.value})} placeholder="e.g. F&B, Retail, Tech" />
+                <FormInput label="Number of Employees" value={formData.employees} onChange={(e) => setFormData({...formData, employees: e.target.value})} placeholder="e.g. 15" />
             </div>
+            <FormInput label="Your Email to Send Results" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="e.g. your@email.com" type="email" />
+
             <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
               Check Eligibility
             </button>
           </form>
         )}
-        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">© 2026 Equity Intelligence Studio • Confidential Tooling Protocol</p>
+        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
       </div>
     </div>
   );
