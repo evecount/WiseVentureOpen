@@ -173,16 +173,12 @@ const App = () => {
       if (passcode === "1") {
         await signInAnonymously(auth);
       } else {
-        await signInWithCustomToken(auth, passcode);
+        // Instead of trying to sign in with a custom token, just show an error.
+        setAuthError("Invalid Passcode. Access Denied.");
       }
-      // On successful auth, the onAuthStateChanged listener will handle the view change.
     } catch (err: any) {
       console.error("Authentication error:", err);
-      if (err.code === 'auth/invalid-custom-token') {
-        setAuthError("Unauthorized Token. Access Denied.");
-      } else {
-        setAuthError("Authentication failed. Please check your credentials.");
-      }
+      setAuthError("An unexpected authentication error occurred.");
     } finally {
       setIsAuthenticating(false);
     }
