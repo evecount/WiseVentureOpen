@@ -37,7 +37,8 @@ import {
   Newspaper,
   FileText,
   CheckCircle2,
-  Info
+  Info,
+  Code
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
@@ -235,7 +236,7 @@ const App = () => {
               </div>
               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
               <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
-                As a trusted Center of Influence—a premier CPA, attorney, or consultant—your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
+                As a premier CPA, attorney, or consultant, your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
               </p>
                <div className="bg-slate-900/40 border border-slate-800 p-4 rounded-xl flex items-start gap-4">
                   <Info size={20} className="text-blue-500 mt-0.5 shrink-0" />
@@ -330,6 +331,22 @@ const App = () => {
                     </div>
                 </div>
               </Link>
+            </div>
+          </section>
+
+          <section className="mt-32 pt-16 border-t border-slate-800/40">
+            <div className="text-center mb-12">
+                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Latency Sprint</h2>
+                <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
+                    A Reverse Hackathon. We connect companies with real operational gaps to elite developers who can build real, paid solutions.
+                </p>
+            </div>
+            <div className="text-center">
+                <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                    <Link href="/hackathon">
+                        Learn More <ArrowRight size={16} className="ml-2"/>
+                    </Link>
+                </Button>
             </div>
           </section>
 
@@ -472,3 +489,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
