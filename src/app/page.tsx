@@ -107,8 +107,7 @@ const App = () => {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   
   const [submitted, setSubmitted] = useState(false);
-  const [isGenerating, setIsGenerating] = useState(false);
-  const [certificate, setCertificate] = useState<GenerateCertificateOutput | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [formData, setFormData] = useState({ 
     name: '',
@@ -224,8 +223,7 @@ const App = () => {
       e.preventDefault();
       if (!db) return;
       
-      setSubmitted(true);
-      setIsGenerating(true);
+      setIsSubmitting(true);
 
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
       
@@ -242,12 +240,11 @@ const App = () => {
 
       try {
         await addDoc(publicLeadsRef, dataToSubmit);
-        const cert = await generateCertificate({ name: formData.name });
-        setCertificate(cert);
+        setSubmitted(true);
       } catch (err: any) { 
-        console.error("Error during submission or certificate generation:", err); 
+        console.error("Error during submission:", err); 
       } finally {
-        setIsGenerating(false);
+        setIsSubmitting(false);
       }
     };
 
@@ -297,40 +294,20 @@ const App = () => {
             <div>
             {submitted ? (
               <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-center space-y-6 animate-in zoom-in duration-500">
-                {isGenerating ? (
-                    <div className="flex flex-col items-center gap-4 py-8">
-                        <Cpu size={32} className="text-blue-500 animate-spin" />
-                        <div className="text-center">
-                            <h3 className="text-xl font-bold text-white">Generating Your Certificate...</h3>
-                            <p className="text-slate-400 text-sm">Thank you for your contribution. Please wait.</p>
-                        </div>
-                    </div>
-                ) : certificate ? (
-                    <div className="flex flex-col items-center gap-6">
-                        <div className="text-center">
-                            <h3 className="text-xl font-bold text-white">Contribution Acknowledged</h3>
-                            <p className="text-slate-400 text-sm">Your expertise has been formally recognized.</p>
-                        </div>
-                        <div className="w-full aspect-video bg-black rounded-lg overflow-hidden border border-slate-700">
-                            <Image src={certificate.certificateDataUri} alt="Certificate of Contribution" width={1280} height={720} className="w-full h-full object-cover" />
-                        </div>
-                         <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
-                            <Link href="/intelligence">
-                                Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
-                            </Link>
-                        </Button>
-                    </div>
-                ) : (
-                    <div className="flex flex-col items-center gap-4">
-                        <div className="w-16 h-16 bg-red-500/10 border border-red-500/20 rounded-full flex items-center justify-center">
-                            <AlertCircle size={32} className="text-red-500" />
-                        </div>
-                        <div className="text-center">
-                            <h3 className="text-xl font-bold text-white">Something Went Wrong</h3>
-                            <p className="text-slate-400 text-sm">Your submission was received, but we couldn't generate your certificate.</p>
-                        </div>
-                    </div>
-                )}
+                  <div className="flex flex-col items-center gap-6">
+                      <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
+                          <CheckCircle2 size={32} className="text-emerald-500" />
+                      </div>
+                      <div className="text-center">
+                          <h3 className="text-xl font-bold text-white">Contribution Acknowledged</h3>
+                          <p className="text-slate-400 text-sm">Thank you for joining the project. Your expertise has been formally recognized.</p>
+                      </div>
+                       <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                          <Link href="/intelligence">
+                              Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
+                          </Link>
+                      </Button>
+                  </div>
               </div>
             ) : (
               <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
@@ -353,8 +330,9 @@ const App = () => {
                     <FormInput label="Your Email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="For briefing access" type="email" />
                 </div>
                 
-                <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
-                   Submit Application <ArrowRight size={18}/>
+                <button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest disabled:opacity-50">
+                   {isSubmitting ? <Cpu size={18} className="animate-spin" /> : <ArrowRight size={18}/>}
+                   Submit Application
                 </button>
               </form>
             )}
@@ -572,3 +550,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
