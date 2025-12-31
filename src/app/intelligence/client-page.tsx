@@ -39,13 +39,13 @@ export const IntelligenceHubClientPage = () => {
     {
       issue: 3,
       title: 'SME Grant Eligibility Checker',
-      description: "Don't leave money on the table. Check which government grants your business qualifies for in 60 seconds.",
+      description: "Ensure you are maximizing your available funding. Check which government grants your business qualifies for in 60 seconds.",
       href: '/tools/grant-check',
       icon: <Briefcase size={20} className="text-blue-500" />
     },
     {
       issue: 4,
-      title: 'Keyman Valuation Calculator',
+      title: 'Key Person Risk Calculator',
       description: "What is the financial impact if a key person exits the business unexpectedly? Calculate your 'Key Person' risk value.",
       href: '/tools/keyman-calc',
       icon: <UserX size={20} className="text-blue-500" />
@@ -53,28 +53,28 @@ export const IntelligenceHubClientPage = () => {
     {
       issue: 5,
       title: 'Remote Team Compliance Auditor',
-      description: 'Is your remote team actually legal? Check your exposure to foreign labor laws.',
+      description: 'Audit your compliance and mitigate risks associated with a global workforce.',
       href: '/tools/remote-audit',
       icon: <Globe size={20} className="text-blue-500" />
     },
     {
       issue: 6,
       title: 'Buy-Sell Term Sheet Generator',
-      description: "Help your clients draft a basic 'Business Will' (Buy-Sell Term Sheet) in 5 minutes. A free value-add for your firm.",
+      description: "Define partnership terms and ensure business continuity with a foundational Buy-Sell Term Sheet.",
       href: '/tools/buy-sell',
       icon: <Users size={20} className="text-blue-500" />
     },
     {
       issue: 7,
       title: 'Legacy Liquidity Visualizer',
-      description: "Show your clients exactly how much 'Instant Cash' their heirs need to keep the family home.",
+      description: "Visualize the immediate liquidity required to protect legacy assets and ensure a smooth transition for heirs.",
       href: '/tools/legacy-liquidity',
       icon: <Home size={20} className="text-blue-500" />
     },
     {
       issue: 8,
       title: 'Retention Risk Auditor',
-      description: "Calculate the 'Flight Risk' of your client's compensation package compared to Market Standards.",
+      description: "Audit your compensation packages against market standards to improve talent retention.",
       href: '/tools/retention-score',
       icon: <TrendingUp size={20} className="text-blue-500" />
     }

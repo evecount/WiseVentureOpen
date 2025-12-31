@@ -16,7 +16,7 @@ const firebaseConfig = {
 };
 const appId = 'wise-venture';
 
-export const LegacyLiquidityPage = () => {
+export const LegacyLiquidityClientPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     propertyValue: '3,000,000',
@@ -74,7 +74,7 @@ export const LegacyLiquidityPage = () => {
               <Home size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Legacy Liquidity Visualizer</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Show your clients exactly how much 'Instant Cash' their heirs need to keep the family home.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Visualize the immediate liquidity required to protect legacy assets and ensure a smooth transition for heirs.</p>
         </header>
 
         {submitted ? (

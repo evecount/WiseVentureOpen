@@ -18,7 +18,7 @@ const firebaseConfig = {
 const appId = 'wise-venture';
 
 
-export const BuySellDrafterPage = () => {
+export const BuySellClientPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     shareValue: '2000000',
@@ -74,7 +74,7 @@ export const BuySellDrafterPage = () => {
               <Users size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Buy-Sell Term Sheet Generator</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Help your clients draft a basic 'Business Will' (Buy-Sell Term Sheet) in 5 minutes. A free value-add for your firm.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Define partnership terms and ensure business continuity with a foundational Buy-Sell Term Sheet.</p>
         </header>
 
         {submitted ? (

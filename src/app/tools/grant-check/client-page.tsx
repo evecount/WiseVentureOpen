@@ -18,7 +18,7 @@ const firebaseConfig = {
 const appId = 'wise-venture';
 
 
-export const GrantCheckerPage = () => {
+export const GrantCheckClientPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     industry: '',
@@ -71,7 +71,7 @@ export const GrantCheckerPage = () => {
               <Briefcase size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">SME Grant Eligibility Checker</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Don't leave money on the table. Check which government grants your business qualifies for in 60 seconds.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Ensure you are maximizing your available funding. Check which government grants your business qualifies for in 60 seconds.</p>
         </header>
 
         {submitted ? (

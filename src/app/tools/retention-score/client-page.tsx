@@ -16,7 +16,7 @@ const firebaseConfig = {
 };
 const appId = 'wise-venture';
 
-export const RetentionScorePage = () => {
+export const RetentionScoreClientPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     salary: '120,000',
@@ -71,7 +71,7 @@ export const RetentionScorePage = () => {
               <TrendingUp size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Retention Risk Auditor</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Calculate the 'Flight Risk' of your client's compensation package compared to Market Standards.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Audit your compensation packages against market standards to improve talent retention.</p>
         </header>
 
         {submitted ? (

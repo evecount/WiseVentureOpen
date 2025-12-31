@@ -17,7 +17,7 @@ const firebaseConfig = {
 const appId = 'wise-venture';
 
 
-export const RemoteAuditPage = () => {
+export const RemoteAuditClientPage = () => {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     locations: 'Bali, Bangkok',
@@ -68,7 +68,7 @@ export const RemoteAuditPage = () => {
               <Globe size={28} className="text-blue-500" />
             </div>
             <h1 className="text-3xl font-black text-white tracking-tighter uppercase italic">Remote Team Compliance Auditor</h1>
-            <p className="text-slate-400 max-w-lg mx-auto">Is your remote team actually legal? Check your exposure to foreign labor laws.</p>
+            <p className="text-slate-400 max-w-lg mx-auto">Audit your compliance and mitigate risks associated with a global workforce.</p>
         </header>
 
         {submitted ? (
