@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { useState, useEffect, useMemo } from 'react';
@@ -162,20 +161,24 @@ const App = () => {
     if (!auth) return;
     setIsAuthenticating(true);
     setAuthError(null);
-    try {
-      if (passcode === "GFTN-2025") {
+
+    if (passcode === "GFTN-2025") {
+      try {
         await signInAnonymously(auth);
         setView('dashboard');
-      } else {
-        await signInWithCustomToken(auth, passcode);
-        setView('dashboard');
+      } catch (err) {
+        setAuthError("Anonymous sign-in failed.");
+      } finally {
+        setIsAuthenticating(false);
       }
+      return;
+    }
+
+    try {
+      await signInWithCustomToken(auth, passcode);
+      setView('dashboard');
     } catch (err) {
       setAuthError("Unauthorized Token. Access Denied.");
-      if (passcode === "GFTN-2025") {
-        await signInAnonymously(auth);
-        setView('dashboard');
-      }
     } finally {
       setIsAuthenticating(false);
     }
@@ -571,14 +574,14 @@ const App = () => {
 
 const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
   <div className="space-y-3 px-1 text-left">
-    <label className="text-sm font-bold text-slate-400 uppercase tracking-widest font-mono">{label}</label>
+    <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
     <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
   </div>
 );
 
 const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
     <div className="space-y-3 px-1 text-left">
-        <label className="text-sm font-bold text-slate-400 uppercase tracking-widest font-mono">{label}</label>
+        <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
         <div className="relative">
             <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
                 {options.map(o => {
@@ -613,3 +616,5 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
+
+    
