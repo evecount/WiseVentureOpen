@@ -101,28 +101,28 @@ const TeamLoginPage = () => {
 
   return (
     <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0f172a,transparent)] opacity-40"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,#0f172a_0%,#020617_50%,#020617_100%)]"></div>
       <div className="w-full max-w-md relative z-10 space-y-10">
         <div className="text-center space-y-4">
-          <div className="inline-flex items-center justify-center w-20 h-20 bg-slate-900 border border-slate-800 rounded-3xl shadow-2xl mb-4 relative">
-            <ShieldCheck size={40} className="text-blue-500" />
-            <div className="absolute inset-0 bg-blue-500/10 blur-2xl rounded-full"></div>
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl mb-4 relative">
+            <ShieldCheck size={32} className="text-blue-500" />
+            <div className="absolute inset-0 bg-blue-500/5 blur-xl rounded-full"></div>
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Wise Venture</h1>
-          <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Team Command Center</p>
+          <h1 className="text-2xl font-black text-white tracking-[0.2em] uppercase">WISE VENTURE</h1>
+          <p className="text-slate-500 text-[10px] font-mono uppercase tracking-[0.3em]">SECURE TERMINAL • GFTN FRAMEWORK</p>
         </div>
 
-        <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2.5rem] backdrop-blur-3xl shadow-2xl">
+        <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2rem] backdrop-blur-xl shadow-2xl">
           <form onSubmit={handleLogin} className="space-y-6">
             <div className="space-y-3">
-              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2 px-1">
-                <KeyRound size={12} className="text-blue-500" /> Authorized Team Passcode
+              <label className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2 px-1 justify-center">
+                <KeyRound size={12} className="text-blue-500" /> AUTHORIZED PASSCODE / TOKEN
               </label>
-              <input type="password" required disabled={isAuthenticating} className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none text-white font-mono tracking-[0.5em] placeholder:text-slate-800 transition-all text-center" value={passcode} onChange={(e) => setPasscode(e.target.value)} placeholder="••••••••" />
+              <input type="password" required disabled={isAuthenticating} className="w-full bg-slate-950 border border-slate-800 rounded-xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none text-white font-mono tracking-[0.5em] placeholder:text-slate-700 transition-all text-center" value={passcode} onChange={(e) => setPasscode(e.target.value)} placeholder="••••••••" />
             </div>
-            {authError && <div className="p-4 bg-red-500/5 border border-red-500/20 rounded-xl flex items-center gap-3 text-red-400 text-xs font-medium animate-pulse"><AlertCircle size={14} /> {authError}</div>}
-            <button type="submit" disabled={isAuthenticating} className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 group uppercase tracking-[0.15em] text-sm">
-              {isAuthenticating ? <Cpu className="animate-spin" size={16} /> : <Fingerprint size={16} />} Authenticate
+            {authError && <div className="p-3 bg-red-500/5 border border-red-500/20 rounded-lg flex items-center gap-3 text-red-400 text-xs font-medium"><AlertCircle size={14} /> {authError}</div>}
+            <button type="submit" disabled={isAuthenticating} className="w-full bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-900/30 transition-all flex items-center justify-center gap-3 group uppercase tracking-[0.15em] text-sm">
+              {isAuthenticating ? <Cpu className="animate-spin" size={16} /> : <Fingerprint size={16} />} AUTHENTICATE
             </button>
           </form>
         </div>
@@ -132,5 +132,3 @@ const TeamLoginPage = () => {
 };
 
 export default TeamLoginPage;
-
-    
