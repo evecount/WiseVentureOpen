@@ -170,7 +170,7 @@ const App = () => {
     setAuthError(null);
 
     try {
-      if (passcode === "GFTN-2025") {
+      if (passcode === "1") {
         await signInAnonymously(auth);
       } else {
         await signInWithCustomToken(auth, passcode);
