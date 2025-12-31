@@ -2,10 +2,11 @@
 'use client';
 
 import React, { useState } from 'react';
-import { FileText, Download, AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { FileText, Download, AlertTriangle, ArrowRight, CheckCircle2, ChevronDown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
+import { Textarea } from '@/components/ui/textarea';
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -24,7 +25,9 @@ const CommissionGeneratorPage = () => {
     commissionRate: '',
     companyName: '',
     contractorName: '',
-    email: ''
+    email: '',
+    productType: 'Product',
+    specifics: '',
   });
 
   const handleFormSubmit = async (e: React.FormEvent) => {
@@ -45,7 +48,9 @@ const CommissionGeneratorPage = () => {
                 companyName: formData.companyName,
                 contractorName: formData.contractorName,
                 role: formData.role,
-                commissionRate: formData.commissionRate
+                commissionRate: formData.commissionRate,
+                productType: formData.productType,
+                specifics: formData.specifics,
             },
             ownerId: referralId || 'direct',
             createdAt: serverTimestamp(),
@@ -66,6 +71,26 @@ const CommissionGeneratorPage = () => {
       <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={onChange} placeholder={placeholder} />
     </div>
   );
+  
+  const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void, options: string[] }) => (
+    <div className="space-y-3 text-left">
+        <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
+        <div className="relative flex items-center">
+            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={onChange}>
+                {options.map(o => <option key={o} value={o}>{o}</option>)}
+            </select>
+            <ChevronDown className="absolute right-6 h-6 w-6 text-slate-400 pointer-events-none" />
+        </div>
+    </div>
+  );
+
+  const TextareaInput = ({ label, value, onChange, placeholder }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLTextAreaElement>) => void, placeholder: string }) => (
+    <div className="space-y-3 text-left">
+      <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
+      <Textarea className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium min-h-[100px]" value={value} onChange={onChange} placeholder={placeholder} />
+    </div>
+  );
+
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-200 flex flex-col items-center justify-center p-6 relative overflow-hidden font-sans">
@@ -127,6 +152,17 @@ const CommissionGeneratorPage = () => {
                 <FormInput label="Role/Title" value={formData.role} onChange={(e) => setFormData({...formData, role: e.target.value})} placeholder="e.g. Sales Director" />
                 <FormInput label="Commission Rate (%)" type="number" value={formData.commissionRate} onChange={(e) => setFormData({...formData, commissionRate: e.target.value})} placeholder="e.g. 15" />
             </div>
+            <div>
+                 <SelectInput 
+                    label="Selling" 
+                    value={formData.productType} 
+                    onChange={(e) => setFormData({...formData, productType: e.target.value})} 
+                    options={[`${formData.companyName || 'Company'}'s Product`, `${formData.companyName || 'Company'}'s Service`]}
+                />
+            </div>
+            <div>
+                <TextareaInput label="Specifics (Optional)" value={formData.specifics} onChange={(e) => setFormData({...formData, specifics: e.target.value})} placeholder="e.g., Territory, specific products, quota details..." />
+            </div>
             <FormInput label="Your Email to Send Agreement" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="e.g. your@email.com" type="email"/>
 
             <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest text-sm">
@@ -141,3 +177,5 @@ const CommissionGeneratorPage = () => {
 };
 
 export default CommissionGeneratorPage;
+
+    
