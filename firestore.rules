@@ -1,7 +1,7 @@
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /artifacts/equity-intelligence-studio/public/data/leads/{leadId} {
+    match /artifacts/wise-venture/public/data/leads/{leadId} {
       // Rule: Team members can only see their own leads. 
       // The Architect (Admin) can see everything.
       allow read: if request.auth != null && 
@@ -13,3 +13,5 @@ service cloud.firestore {
     }
   }
 }
+
+    

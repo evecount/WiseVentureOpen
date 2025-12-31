@@ -21,6 +21,7 @@ import {
   query, 
   addDoc, 
   serverTimestamp,
+  where,
   type Firestore
 } from 'firebase/firestore';
 import { 
@@ -208,7 +209,7 @@ const App = () => {
     if (!user || referralId || !db) return; 
 
     const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
-    const q = query(publicLeadsRef);
+    const q = query(publicLeadsRef, where("ownerId", "==", user.uid));
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const leadsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
@@ -220,7 +221,7 @@ const App = () => {
         (customError as any).details = {
           operation: 'read-many',
           path: publicLeadsRef.path,
-          query: {}, 
+          query: { where: `ownerId == ${user.uid}`}, 
           user: user,
         };
         throw customError;
@@ -694,5 +695,6 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
+
 
     
