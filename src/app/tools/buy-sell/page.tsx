@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import { Download, AlertTriangle, ArrowRight, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { LegalFooter } from '@/components/legal-footer';
 
 const BuySellDrafterPage = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -72,7 +73,7 @@ const BuySellDrafterPage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-xs text-slate-700 mt-8">Wise Venture is an asset of Eve Count Pte Ltd Singapore 2026</p>
+        <LegalFooter />
       </div>
     </div>
   );

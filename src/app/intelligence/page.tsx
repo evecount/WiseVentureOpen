@@ -7,6 +7,7 @@ import { Newspaper, ArrowRight, CheckCircle, FileText, Briefcase, UserX, Globe, 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
+import { LegalFooter } from '@/components/legal-footer';
 
 const IntelligenceBriefHubPage = () => {
   const [email, setEmail] = useState('');
@@ -159,8 +160,7 @@ const IntelligenceBriefHubPage = () => {
       </main>
 
       <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-12 relative z-10">
-        <Separator className="my-12 bg-slate-800" />
-        <p className="text-center text-xs text-slate-700">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
+        <LegalFooter />
       </footer>
     </div>
   );

@@ -5,6 +5,7 @@ import React, { useState } from 'react';
 import { AlertTriangle, ArrowRight, Home } from 'lucide-react';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp } from 'firebase/app';
+import { LegalFooter } from '@/components/legal-footer';
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -114,7 +115,7 @@ const LegacyLiquidityPage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-xs text-slate-700 mt-8">Wise Venture is an asset of Eve Count Pte Ltd Singapore 2026</p>
+        <LegalFooter />
       </div>
     </div>
   );

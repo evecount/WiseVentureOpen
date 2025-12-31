@@ -4,6 +4,7 @@
 import React, { useState } from 'react';
 import { Shield, FileText, Download, AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { LegalFooter } from '@/components/legal-footer';
 
 const CommissionGeneratorPage = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -101,7 +102,7 @@ const CommissionGeneratorPage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-xs text-slate-700 mt-8">Wise Venture is an asset of Eve Count Pte Ltd Singapore 2026</p>
+        <LegalFooter />
       </div>
     </div>
   );

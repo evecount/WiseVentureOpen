@@ -6,6 +6,7 @@ import { Download, AlertTriangle, ArrowRight, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { addDoc, collection, getFirestore, serverTimestamp } from 'firebase/firestore';
 import { initializeApp, type FirebaseApp } from 'firebase/app';
+import { LegalFooter } from '@/components/legal-footer';
 
 // Minimal Firebase config for this page
 const firebaseConfig = {
@@ -112,7 +113,7 @@ const GrantCheckerPage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-xs text-slate-700 mt-8">Wise Venture is an asset of Eve Count Pte Ltd Singapore 2026</p>
+        <LegalFooter />
       </div>
     </div>
   );

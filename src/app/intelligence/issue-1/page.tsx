@@ -7,6 +7,7 @@ import { Newspaper, ArrowRight, CheckCircle, FileText } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
+import { LegalFooter } from '@/components/legal-footer';
 
 const IntelligenceBriefPage = () => {
   const [email, setEmail] = useState('');
@@ -151,8 +152,7 @@ const IntelligenceBriefPage = () => {
             </Button>
         </div>
 
-        <p className="text-center text-xs text-slate-700 mt-16">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
-
+        <LegalFooter />
       </footer>
 
     </div>
