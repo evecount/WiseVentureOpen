@@ -1,7 +1,6 @@
-
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { Newspaper, ArrowRight, CheckCircle, Code, Building, Clock, Ticket, Award, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -9,6 +8,58 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+
+const Countdown = () => {
+    const calculateTimeLeft = () => {
+        const difference = +new Date('2026-02-27T19:00:00+08:00') - +new Date();
+        let timeLeft: { [key: string]: number } = {};
+
+        if (difference > 0) {
+            timeLeft = {
+                days: Math.floor(difference / (1000 * 60 * 60 * 24)),
+                hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
+                minutes: Math.floor((difference / 1000 / 60) % 60),
+                seconds: Math.floor((difference / 1000) % 60),
+            };
+        }
+        return timeLeft;
+    };
+
+    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            setTimeLeft(calculateTimeLeft());
+        }, 1000);
+
+        return () => clearTimeout(timer);
+    });
+
+    const timerComponents: JSX.Element[] = [];
+
+    Object.keys(timeLeft).forEach((interval) => {
+        if (!timeLeft[interval as keyof typeof timeLeft] && timeLeft[interval as keyof typeof timeLeft] !== 0) {
+            return;
+        }
+        timerComponents.push(
+            <div key={interval} className="text-center">
+                <div className="text-4xl md:text-5xl font-black text-white tracking-tighter tabular-nums">
+                    {String(timeLeft[interval as keyof typeof timeLeft]).padStart(2, '0')}
+                </div>
+                <div className="text-xs text-slate-500 uppercase tracking-widest font-mono">
+                    {interval}
+                </div>
+            </div>
+        );
+    });
+    
+    return (
+        <div className="grid grid-cols-4 gap-4 max-w-sm mx-auto my-12">
+            {timerComponents.length ? timerComponents : <span></span>}
+        </div>
+    );
+};
+
 
 const HackathonPage = () => {
   const [email, setEmail] = useState('');
@@ -97,6 +148,7 @@ const HackathonPage = () => {
         <section className="text-center mb-16">
             <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter !leading-tight uppercase italic">The Latency Sprint.</h1>
             <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First "Reverse-Hackathon" for Enterprise AI Deployment.</p>
+            <Countdown />
             <p className="text-slate-400 mt-6 max-w-3xl mx-auto">
                 Most hackathons build toys. We build assets. We don’t ask coders to "invent" ideas. We ask Forward-Thinking Companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
             </p>
@@ -217,5 +269,3 @@ const HackathonPage = () => {
 };
 
 export default HackathonPage;
-
-    
