@@ -310,26 +310,24 @@ const App = () => {
             
             <div>
             {submitted ? (
-              <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-left space-y-6 animate-in zoom-in duration-500">
-                <div className="flex items-center gap-4">
+              <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-center space-y-6 animate-in zoom-in duration-500">
+                <div className="flex flex-col items-center gap-4">
                     <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
                       <CheckCircle2 size={32} className="text-emerald-500" />
                     </div>
-                    <div>
-                        <h3 className="text-xl font-bold text-white">Session Authorized: Welcome</h3>
-                        <p className="text-slate-400 text-sm">Thank you for contributing to the Wise Venture Pilot.</p>
+                    <div className="text-center">
+                        <h3 className="text-xl font-bold text-white">Thank you for your submission.</h3>
+                        <p className="text-slate-400 text-sm">Your application is under review.</p>
                     </div>
                 </div>
-                <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0">
-                    <p>By sharing your perspective, you have helped us move one step closer to bridging the "Intelligence Latency" that currently plagues the APAC wealth landscape.</p>
-                    <h4 className="font-bold text-white !mt-6">What Happens Next?</h4>
-                    <p>As a Founding Member of this research cycle, your data is now being processed by our proprietary Machine Learning engine. You can expect:</p>
-                    <ul className="list-disc list-outside pl-4 space-y-2 mt-2">
-                      <li><span className="font-bold text-slate-300">The Alpha Briefing:</span> A preliminary summary of our aggregate findings.</li>
-                      <li><span className="font-bold text-slate-300">Technical Alignment:</span> A 10-minute briefing call to discuss "Horizontal Solution Strategies".</li>
-                      <li><span className="font-bold text-slate-300">Strategic Access:</span> Monthly "Studio Notes" with data-backed institutional insights.</li>
-                    </ul>
+                <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0 text-center">
+                    <p>In the meantime, feel free to explore our library of intelligence briefings and complimentary tools for leaders and founders.</p>
                 </div>
+                <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                  <Link href="/intelligence">
+                      Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
+                  </Link>
+                </Button>
               </div>
             ) : (
               <form onSubmit={step === 1 ? (e) => {e.preventDefault(); setStep(2)} : (e) => handleResearchSubmit(e)} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
@@ -696,5 +694,3 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 
 export default App;
 
-
-    
