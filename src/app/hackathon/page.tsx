@@ -318,16 +318,18 @@ const HackathonPage = () => {
                         <li><strong className="text-slate-300">Leaders:</strong> Scout talent in real-time. Watch them build.</li>
                       </ul>
                     </div>
-                     <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
-                      <div className="flex items-center gap-4 mb-3">
-                        <Users size={20} className="text-blue-500 shrink-0" />
-                        <h4 className="font-bold text-lg text-white">Sponsorship & Bounties</h4>
-                      </div>
-                      <p className="text-sm text-slate-400">We are accepting "Problem Statements" from select corporate partners. Got a bottleneck? Submit it. Got a tool? Sponsor a bounty.</p>
-                      <Button variant="link" size="sm" className="p-0 h-auto mt-2">Contact Us</Button>
-                    </div>
                 </div>
               </div>
+          </div>
+          <div className="mt-12 bg-slate-900/70 from-blue-900/20 to-slate-900/10 border border-blue-800/50 p-8 rounded-[2rem] backdrop-blur-xl text-center">
+              <div className="flex justify-center mb-4">
+                <Users size={24} className="text-blue-400" />
+              </div>
+              <h3 className="text-2xl font-black text-white tracking-tighter">Sponsorship & Bounties</h3>
+              <p className="text-slate-400 max-w-xl mx-auto mt-2 mb-6 text-sm">We are accepting "Problem Statements" from select corporate partners. Got a bottleneck? Submit it. Got a tool? Sponsor a bounty.</p>
+              <Button variant="outline" size="sm" className="font-bold">
+                  Contact Us
+              </Button>
           </div>
         </section>
 
@@ -346,5 +348,3 @@ const HackathonPage = () => {
 };
 
 export default HackathonPage;
-
-    
