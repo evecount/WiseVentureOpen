@@ -319,7 +319,7 @@ const HackathonPage = () => {
                     </li>
                      <li className="flex items-start gap-4">
                       <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
-                      <div><strong className="text-slate-200">11:00 - The Sprint:</strong> Teams form, access proprietary APIs, and start building.</div>
+                      <div><strong className="text-slate-200">11:00 - The Sprint:</strong> A 48-hour build. Teams form, access proprietary APIs, and start building.</div>
                     </li>
                      <li className="flex items-start gap-4">
                       <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
