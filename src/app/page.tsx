@@ -73,7 +73,7 @@ const firebaseConfig = {
   "measurementId": "",
   "messagingSenderId": "331509652148"
 };
-const appId = 'wise-venture-group';
+const appId = 'wise-venture';
 
 interface FirebaseInstances {
   app: FirebaseApp;
@@ -252,7 +252,7 @@ const App = () => {
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/40">
                 <Shield size={18} className="text-white" />
               </div>
-              <h1 className="font-black text-sm tracking-tighter text-white uppercase">Wise Venture Group</h1>
+              <h1 className="font-black text-sm tracking-tighter text-white uppercase">Wise Venture</h1>
             </div>
             <button onClick={() => setView('login')} className="px-5 py-2.5 bg-slate-800/50 border border-slate-700 text-slate-300 text-xs font-bold uppercase tracking-widest rounded-lg hover:bg-slate-800 transition-colors">Team Login</button>
           </header>
@@ -446,7 +446,7 @@ const App = () => {
             <ShieldCheck size={40} className="text-blue-500" />
             <div className="absolute inset-0 bg-blue-500/10 blur-2xl rounded-full"></div>
           </div>
-          <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Wise Venture Group</h1>
+          <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Wise Venture</h1>
           <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Secure Terminal • GFTN Framework</p>
         </div>
 

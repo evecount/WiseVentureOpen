@@ -101,7 +101,7 @@ const IntelligenceBriefPage = () => {
             <p className='mt-8'>By first standardizing your contracts, you make it possible to then implement a group insurance policy that covers all your contractors, closing this gap and protecting both them and the company. This is moving from reactive hiring to building a resilient, strategic workforce.</p>
 
             <p className="mt-8">Stay steely.</p>
-            <p className="!mt-0"><strong>Gwendalynn Lim</strong><br/>AI Research & Growth | Lead Architect, Wise Venture Group</p>
+            <p className="!mt-0"><strong>Gwendalynn Lim</strong><br/>AI Research & Growth | Lead Architect, Wise Venture</p>
 
         </article>
       </main>

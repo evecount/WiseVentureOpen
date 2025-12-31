@@ -52,7 +52,7 @@ const IntelligenceBriefPage = () => {
             
             <p>As a Wealth Consultant and ML Specialist, I see high-performance teams working on world-changing tech, while their own wealth generation strategies are stuck in "Classical" mode—manual, reactive, and siloed.</p>
 
-            <p>I’ve launched the Wise Venture Group to close this gap and empower the next generation of strategic leaders.</p>
+            <p>I’ve launched the Wise Venture to close this gap and empower the next generation of strategic leaders.</p>
 
             <p className="text-xs text-slate-500 italic">Disclaimer: These insights are part of a personal research initiative as a consultant in wealth accumulation, and do not represent any official positions or hold affiliations to any organisational mandates.</p>
 
@@ -90,7 +90,7 @@ const IntelligenceBriefPage = () => {
             <p>If you haven't yet, I invite you to scan the QR code in my latest LinkedIn post and contribute your "Voice of the Customer."</p>
 
             <p className="mt-8">Stay steely.</p>
-            <p className="!mt-0"><strong>Gwendalynn Lim</strong><br/>AI Research & Growth | Lead Architect, Wise Venture Group</p>
+            <p className="!mt-0"><strong>Gwendalynn Lim</strong><br/>AI Research & Growth | Lead Architect, Wise Venture</p>
 
         </article>
       </main>
