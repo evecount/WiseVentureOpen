@@ -82,7 +82,7 @@ const FAQSection = () => {
         },
         {
             question: "What is our role during the 48-hour sprint? Do we need to be present?",
-            answer: "Yes. We require a designated 'Challenge Owner' from your company to be available to the squads. You are not just a sponsor; you are a critical part of the build process. The Challenge Owner acts as the 'customer'—providing context, answering questions, and acting as the guardrails to ensure the final solution meets your exact needs. Your active participation is essential for success."
+            answer: "Yes, and your participation is crucial. We require a designated 'Challenge Owner' from your company to be available to the squads for the duration of the sprint. This person must be the internal champion for the project—a Director, Lead, or equivalent with deep context and decision-making authority. They are not just a sponsor; they are a critical part of the build process, acting as the 'customer' to provide context and act as the guardrails to ensure the final solution meets your exact needs. Appointing a junior liaison is not acceptable."
         },
         {
             question: "What are the benefits of sponsoring a bounty?",
@@ -112,14 +112,6 @@ const FAQSection = () => {
             answer: "NO. Do not waste time on authentication flows unless it is a core requirement of the challenge. You can hardcode user states or mock permissions. We are judging the solution's logic, not your ability to build a sign-up form."
         },
         {
-            question: "Who owns the code I write?",
-            answer: "If you win the Bounty, the sponsoring company owns the code, as stipulated in the prize agreement. If you do not win, you retain full ownership of your IP."
-        },
-        {
-            question: "Can I participate solo?",
-            answer: "Yes, but you will be competing against 4-person 'Venture Squads.' We recommend joining the #team-formation channel in the designated community group to find teammates with complementary skills."
-        },
-        {
             question: "Are Pitch Decks or Slide Presentations required?",
             answer: "Absolutely not. We judge live, working code only. If it doesn't function on the screen during the demo, it doesn't count. Any use of presentation software is grounds for disqualification."
         },
@@ -138,6 +130,14 @@ const FAQSection = () => {
         {
             question: "What about Unit Tests or Clean Code standards?",
             answer: "These are optional. This is a 48-hour sprint focused on output. If you need to write less-than-perfect code to make the logic work, do so. The sponsor is acquiring the working solution, not your linter settings. Refactoring can happen after you've won the contract."
+        },
+        {
+            question: "Who owns the code I write?",
+            answer: "If you win the Bounty, the sponsoring company owns the code, as stipulated in the prize agreement. If you do not win, you retain full ownership of your IP."
+        },
+        {
+            question: "Can I participate solo?",
+            answer: "Yes, but you will be competing against 4-person 'Venture Squads.' We recommend joining the #team-formation channel in the designated community group to find teammates with complementary skills."
         }
     ];
 
@@ -152,7 +152,7 @@ const FAQSection = () => {
                     <Accordion type="single" collapsible className="w-full">
                         {companyFaqs.map((faq, i) => (
                              <AccordionItem value={`item-c-${i}`} key={i}>
-                                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                                <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
                                 <AccordionContent className="text-left">{faq.answer}</AccordionContent>
                             </AccordionItem>
                         ))}
@@ -163,7 +163,7 @@ const FAQSection = () => {
                     <Accordion type="single" collapsible className="w-full">
                         {builderFaqs.map((faq, i) => (
                              <AccordionItem value={`item-b-${i}`} key={i}>
-                                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                                <AccordionTrigger className="text-left">{faq.question}</AccordionTrigger>
                                 <AccordionContent className="text-left">{faq.answer}</AccordionContent>
                             </AccordionItem>
                         ))}
