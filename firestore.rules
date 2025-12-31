@@ -1,17 +1,14 @@
 
+rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Rule: Allow authenticated users to read/write to the leads path for now.
+    // This allows dashboard access for testing.
+    // Public capture is still allowed via the form.
     match /artifacts/wise-venture/public/data/leads/{leadId} {
-      // Rule: Team members can only see their own leads. 
-      // The Architect (Admin) can see everything.
-      allow read: if request.auth != null && 
-                  (resource.data.ownerId == request.auth.uid || 
-                   get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role == 'ARCHITECT');
-      
-      // Rule: Public capture is allowed.
-      allow create: if true; 
+      allow read, write: if request.auth != null;
+      allow create: if true;
     }
   }
 }
-
-    
