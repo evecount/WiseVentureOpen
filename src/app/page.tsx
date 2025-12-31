@@ -312,8 +312,6 @@ const App = () => {
                 </div>
 
                 <div className="space-y-8">
-                    <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="e.g. Jane Doe" />
-                    <FormInput label="Your Email" value={formData.email} onChange={(v) => setFormData({...formData, email: v})} placeholder="For briefing access" type="email" />
                     <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(v) => setFormData({...formData, teamSize: v})} options={['1-50', '51-200', '201-1000', '1000+']} />
                     <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(v) => setFormData({...formData, equityModel: v})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
                     <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(v) => setFormData({...formData, leadershipPriority: v})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
@@ -323,6 +321,8 @@ const App = () => {
                         onChange={(v) => setFormData({...formData, technicalGap: v})} 
                         options={techGaps} 
                     />
+                    <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="e.g. Jane Doe" />
+                    <FormInput label="Your Email" value={formData.email} onChange={(v) => setFormData({...formData, email: v})} placeholder="For briefing access" type="email" />
                 </div>
                 
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
