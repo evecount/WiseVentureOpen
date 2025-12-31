@@ -309,7 +309,7 @@ const HackathonPage = () => {
               <div className="grid md:grid-cols-2 gap-12">
                 <div className="space-y-6">
                   <h3 className="font-bold text-xl text-white">The Concept</h3>
-                  <p className="text-slate-400">We bring the Problems (Corporate Bounties from Asset-Rich Companies). You bring the Architecture (Next-Gen AI, Copilots, Agents). Together, we close the "Intelligence Latency."</p>
+                  <p className="text-slate-400">We bring the Problems (Corporate Bounties from leading companies). You bring the Architecture (Next-Gen AI, Copilots, Agents). Together, we close the "Intelligence Latency."</p>
 
                   <h3 className="font-bold text-xl text-white pt-4">The Agenda: Hybrid Format</h3>
                   <ul className="space-y-4 text-slate-400">
