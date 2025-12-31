@@ -66,11 +66,19 @@ const FAQSection = () => {
     const companyFaqs = [
         {
             question: "What exactly constitutes a 'Challenge'?",
-            answer: "We are looking for Operational Bottlenecks, not 'App Ideas.' Do not ask for 'A social network for pets.' Do ask for 'A system that parses 500 PDF invoices and matches them to bank records.' If it costs you manual labor hours today, it is a valid challenge."
+            answer: "We are looking for Operational Bottlenecks, not 'App Ideas.' A good challenge is a task that currently costs your team significant manual labor hours. For example, 'A system that parses 500 PDF invoices and matches them to bank records' is a strong challenge."
+        },
+        {
+            question: "How do we submit a challenge?",
+            answer: "Interested companies can contact us directly to discuss their operational bottleneck. We will work with you to refine the problem statement into a clear, concise challenge brief for the builder teams. Challenges are anonymized to protect confidentiality."
+        },
+        {
+            question: "What are the benefits of sponsoring a bounty?",
+            answer: "Sponsoring a bounty is an excellent way to get your technology or API in front of 100+ elite engineers in a practical, hands-on environment. It's a powerful way to drive adoption, gather feedback, and identify potential talent."
         },
         {
             question: "How do we handle sensitive data?",
-            answer: "Do not upload live customer PII. We recommend providing an anonymized 'Golden Dataset' or a synthetic schema that mirrors your real environment. You will judge the solution based on this test data."
+            answer: "Do not upload live customer PII. We recommend providing an anonymized 'Golden Dataset' or a synthetic schema that mirrors your real environment. Teams will build and be judged against this test data."
         },
         {
             question: "Do we own the Intellectual Property (IP)?",
@@ -78,46 +86,46 @@ const FAQSection = () => {
         },
         {
             question: "Can we hire the builders afterwards?",
-            answer: "We encourage it. The Latency Sprint is effectively the world's hardest job interview. If a squad solves your problem in 48 hours, you should probably put them on retainer."
+            answer: "We strongly encourage it. The Latency Sprint is effectively the world's most demanding technical interview. If a squad solves your problem in 48 hours, you should probably put them on retainer."
         }
     ];
 
     const builderFaqs = [
         {
             question: "What is the allowed Tech Stack?",
-            answer: "Anything that deploys. Next.js, Python, Go, Rust—we do not care. The only requirement is that the final solution must be accessible via a live URL."
+            answer: "Anything that deploys. Next.js, Python, Go, Rust—we are agnostic. The only requirement is that the final solution must be accessible and functional via a live URL."
         },
         {
             question: "Do I need to build Authentication / Login?",
-            answer: "NO. Do not waste time on Supabase Auth or Clerk unless it is central to the challenge. Hardcode the user state. Mock the permissions. We are judging the solution logic, not your ability to build a sign-up form."
+            answer: "NO. Do not waste time on authentication flows unless it is a core requirement of the challenge. You can hardcode user states or mock permissions. We are judging the solution's logic, not your ability to build a sign-up form."
         },
         {
             question: "Who owns the code I write?",
-            answer: "If you win the Bounty, the Sponsor owns the code (that is what the prize money is for). If you do not win, you retain your IP and can open-source it or burn it."
+            answer: "If you win the Bounty, the sponsoring company owns the code, as stipulated in the prize agreement. If you do not win, you retain full ownership of your IP."
         },
         {
             question: "Can I participate solo?",
-            answer: "Yes, but you will be competing against 4-person 'Venture Squads.' We recommend joining the #team-formation channel in the Meetup group to find teammates who complement your stack (e.g., one Backend Ops, one Frontend UI)."
+            answer: "Yes, but you will be competing against 4-person 'Venture Squads.' We recommend joining the #team-formation channel in the designated community group to find teammates with complementary skills."
         },
         {
-            question: "Do we need a Pitch Deck / Slide Presentation?",
-            answer: "Absolutely not. If you open PowerPoint or Canva, you are disqualified. We judge Live Code only. If it doesn't work on the screen, it doesn't exist."
+            question: "Are Pitch Decks or Slide Presentations required?",
+            answer: "Absolutely not. We judge live, working code only. If it doesn't function on the screen during the demo, it doesn't count. Any use of presentation software is grounds for disqualification."
         },
         {
-            question: "Does it need to be Mobile Responsive?",
-            answer: "Yes. The judges (CEOs) will likely test your solution on their phones. If your interface breaks on a mobile screen, you lose. The Standard: We don't need a Native App (iOS/Android). We need a Responsive Web App. The Tip: Use a modern UI library (Tailwind, Shadcn, Bootstrap) that handles this for you. Don't build custom CSS if you don't have to."
+            question: "Does the solution need to be Mobile Responsive?",
+            answer: "Yes. The judges (often CEOs) will likely test your solution on their phones. If your interface breaks on a mobile screen, it will reflect poorly. A responsive web app is the standard; a native mobile app is not required."
         },
         {
-            question: "Can we use Figma prototypes?",
-            answer: "No. We don't want to see how it would work. We want to see it execute the task. An ugly HTML table that processes data wins over a beautiful Figma mockup that does nothing."
+            question: "Can we use Figma or other design prototypes?",
+            answer: "No. We want to see functional code that executes a task. An unstyled but functional backend that processes data is infinitely more valuable in this context than a beautiful mockup that does nothing."
         },
         {
-            question: "Do we need a 'Business Model' or 'Go-To-Market' strategy?",
-            answer: "No. You are not a startup looking for VC funding. You are a contractor solving a specific problem. The 'Business Model' is: The company pays you to fix it."
+            question: "Is a 'Business Model' or 'Go-To-Market' strategy needed?",
+            answer: "No. You are not a startup seeking VC funding. You are a contractor solving a specific, predefined problem for a client. The business model is simple: the company pays you to fix their issue."
         },
         {
-            question: "What about Unit Tests / Clean Code?",
-            answer: "Optional. This is a 48-hour sprint. If you need to write 'spaghetti code' to get the logic working, do it. The Sponsor is buying the output, not your linter settings. (Refactoring happens after you win the contract)."
+            question: "What about Unit Tests or Clean Code standards?",
+            answer: "These are optional. This is a 48-hour sprint focused on output. If you need to write less-than-perfect code to make the logic work, do so. The sponsor is acquiring the working solution, not your linter settings. Refactoring can happen after you've won the contract."
         }
     ];
 
