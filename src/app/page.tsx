@@ -151,37 +151,48 @@ const App = () => {
     const unsubscribe = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
+      if (u) {
+        // If there's a user object, they are authenticated in some way.
+        // If they are not on the landing page, move them to the dashboard.
+        // This prevents the "quick login" issue where an old anonymous session bypasses the landing page.
+        const params = new URLSearchParams(window.location.search);
+        if (!params.get('ref')) { // Don't redirect if it's a QR scan
+           if(view !== 'landing' && view !== 'public-capture' && view !== 'login') {
+             setView('dashboard');
+           }
+        }
+      }
     });
     return () => unsubscribe();
-  }, [auth]);
+  }, [auth, view]);
 
   // Secure Passcode / Token Verification
   const handlePasscodeLogin = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!auth) return;
-    setIsAuthenticating(true);
-    setAuthError(null);
+      e.preventDefault();
+      if (!auth) return;
+      setIsAuthenticating(true);
+      setAuthError(null);
 
-    if (passcode === "GFTN-2025") {
       try {
-        await signInAnonymously(auth);
-        setView('dashboard');
+          if (passcode === "GFTN-2025") {
+              await signInAnonymously(auth);
+          } else {
+              await signInWithCustomToken(auth, passcode);
+          }
+          // On successful auth, Firebase's onAuthStateChanged will trigger,
+          // which will then set the user and navigate to the dashboard.
+          // We can manually set the view here for a faster transition.
+          setView('dashboard');
       } catch (err) {
-        setAuthError("Anonymous sign-in failed.");
+          console.error("Authentication error:", err);
+          if (passcode === "GFTN-2025") {
+              setAuthError("Anonymous sign-in failed. Please try again.");
+          } else {
+              setAuthError("Unauthorized Token. Access Denied.");
+          }
       } finally {
-        setIsAuthenticating(false);
+          setIsAuthenticating(false);
       }
-      return;
-    }
-
-    try {
-      await signInWithCustomToken(auth, passcode);
-      setView('dashboard');
-    } catch (err) {
-      setAuthError("Unauthorized Token. Access Denied.");
-    } finally {
-      setIsAuthenticating(false);
-    }
   };
 
   const handleLogout = () => {
@@ -616,5 +627,7 @@ const StatCard = ({ label, value, icon, change }: { label: string, value: string
 );
 
 export default App;
+
+    
 
     
