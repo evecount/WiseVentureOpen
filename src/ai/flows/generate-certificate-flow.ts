@@ -36,7 +36,7 @@ const generateCertificateFlow = ai.defineFlow(
   async (input) => {
     const { media } = await ai.generate({
         model: 'googleai/imagen-4.0-fast-generate-001',
-        prompt: `A hyper-realistic, professional certificate of contribution. It should be elegant and prestigious.
+        prompt: `A hyper-realistic, professional certificate of contribution, designed with the aesthetic of a high-tech intelligence agency. It should look prestigious and exclusive.
         
         Key elements to include:
         - Title: "Certificate of Contribution" in a grand, calligraphic font.
@@ -44,7 +44,7 @@ const generateCertificateFlow = ai.defineFlow(
         - Recipient Name: "${input.name}" in a prominent, elegant serif font.
         - Recognition statement: "Has been recognized as a Founding Contributor to the APAC Equity Intelligence Project."
         - Organization: "WISE VENTURE INTELLIGENCE" in a modern, strong, capitalized font at the bottom.
-        - Style: Dark, textured paper background (like black slate or charcoal), with all text in a metallic, shimmering gold foil. Sophisticated, minimalist border with geometric patterns. No illustrations of people or objects. Extremely high-definition and photorealistic. Cinematic lighting.`,
+        - Style: Dark, textured paper background (like black slate or charcoal) with subtle, glowing blue circuitry patterns. All text should be in a metallic, shimmering gold foil. The border should be sophisticated and minimalist, with geometric patterns that evoke a sense of advanced technology. No illustrations of people or objects. Extremely high-definition and photorealistic. Cinematic lighting.`,
         config: {
             aspectRatio: '16:9',
         }
