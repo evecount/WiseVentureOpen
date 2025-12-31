@@ -37,7 +37,8 @@ import {
   ChevronDown,
   Newspaper,
   FileText,
-  CheckCircle2
+  CheckCircle2,
+  Info
 } from 'lucide-react';
 
 // --- Firebase Configuration & Strategic Identity ---
@@ -169,7 +170,7 @@ const App = () => {
     }
   };
 
-  // 3. Intelligence Aggregation (Dashboard Data)
+  // Intelligence Aggregation (Dashboard Data)
   useEffect(() => {
     if (!db || !user ) return; 
 
@@ -196,7 +197,6 @@ const App = () => {
       
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
       
-      // Get ref from URL for silent attribution
       const params = new URLSearchParams(window.location.search);
       const referralId = params.get('ref');
 
@@ -251,16 +251,11 @@ const App = () => {
               <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
                 As a trusted Center of Influence—a premier CPA, attorney, or consultant—your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
               </p>
-              <div className="grid grid-cols-3 gap-4 pt-4 text-center">
-                  <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
-                      <h3 className="text-sm font-bold text-white uppercase">Technical Rigor</h3>
-                  </div>
-                   <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
-                      <h3 className="text-sm font-bold text-white uppercase">Confidentiality</h3>
-                  </div>
-                   <div className="p-4 bg-slate-900/40 border border-slate-800 rounded-xl space-y-1">
-                      <h3 className="text-sm font-bold text-white uppercase">Direct Impact</h3>
-                  </div>
+               <div className="bg-slate-900/40 border border-slate-800 p-4 rounded-xl flex items-start gap-4">
+                  <Info size={20} className="text-blue-500 mt-0.5 shrink-0" />
+                  <p className="text-xs text-slate-400">
+                    Participation in the Equity Intelligence Project is currently by invitation only. If you are a Center of Influence, we encourage you to apply.
+                  </p>
               </div>
             </div>
             
@@ -289,7 +284,7 @@ const App = () => {
               <form onSubmit={step === 1 ? (e) => {e.preventDefault(); setStep(2)} : (e) => handleResearchSubmit(e)} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-2 text-center">
                   <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
-                  <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">{step === 1 ? 'Enroll in the Project' : 'Join the Advisory Board'}</h3>
+                  <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">{step === 1 ? 'Apply to Join the Project' : 'Confirm Your Application'}</h3>
                 </div>
 
                 {step === 1 ? (
@@ -312,7 +307,7 @@ const App = () => {
                 )}
                 
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">
-                   {step === 1 ? 'Begin Assessment' : 'Submit Briefing'} <ArrowRight size={18}/>
+                   {step === 1 ? 'Begin Application' : 'Submit Application'} <ArrowRight size={18}/>
                 </button>
               </form>
             )}
@@ -375,14 +370,14 @@ const App = () => {
             <div className="absolute inset-0 bg-blue-500/10 blur-2xl rounded-full"></div>
           </div>
           <h1 className="text-2xl font-black text-white tracking-tighter uppercase">Wise Venture</h1>
-          <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Secure Terminal • GFTN Framework</p>
+          <p className="text-slate-500 text-xs font-mono uppercase tracking-[0.25em]">Team Command Center</p>
         </div>
 
         <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2.5rem] backdrop-blur-3xl shadow-2xl">
           <form onSubmit={handleLogin} className="space-y-6">
             <div className="space-y-3">
               <label className="text-xs font-bold text-slate-500 uppercase tracking-widest flex items-center gap-2 px-1">
-                <KeyRound size={12} className="text-blue-500" /> Authorized Passcode / Token
+                <KeyRound size={12} className="text-blue-500" /> Authorized Team Passcode
               </label>
               <input type="password" required disabled={isAuthenticating} className="w-full bg-slate-950 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none text-white font-mono tracking-[0.5em] placeholder:text-slate-800 transition-all text-center" value={passcode} onChange={(e) => setPasscode(e.target.value)} placeholder="••••••••" />
             </div>
@@ -555,3 +550,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
