@@ -81,5 +81,3 @@ const RetentionScorePage = () => {
 };
 
 export default RetentionScorePage;
-
-    

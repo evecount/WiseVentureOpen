@@ -2,7 +2,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Shield, FileText, Download, AlertTriangle, ArrowRight } from 'lucide-react';
+import { Shield, FileText, Download, AlertTriangle, ArrowRight, CheckCircle2 } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 const CommissionGeneratorPage = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -15,7 +16,6 @@ const CommissionGeneratorPage = () => {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real scenario, this would trigger PDF generation and account creation
     setSubmitted(true);
   };
 
@@ -41,30 +41,49 @@ const CommissionGeneratorPage = () => {
 
         {submitted ? (
           <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-left space-y-6 animate-in zoom-in duration-500">
-            <div className="flex items-center gap-4">
-                <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
-                  <Download size={32} className="text-emerald-500" />
-                </div>
-                <div>
-                    <h3 className="text-xl font-bold text-white">Your Document is Ready</h3>
-                    <p className="text-slate-400 text-sm">A secure link has been sent to your inbox.</p>
-                </div>
-            </div>
-            
-            {/* The "Trap" Banner */}
-            <div className="bg-amber-500/5 border border-amber-500/20 p-6 rounded-2xl flex items-start gap-4 mt-6">
-                <AlertTriangle size={24} className="text-amber-400 mt-1 shrink-0" />
-                <div className='space-y-2'>
-                    <h4 className="font-bold text-amber-300">Coverage Alert: Liability Risk Detected</h4>
-                    <p className="text-amber-400/80 text-sm leading-relaxed">
-                        Heads Up: Independent contractors in your jurisdiction may not have WICA coverage, creating a potential liability gap.
-                    </p>
-                    <button className="flex items-center gap-2 text-xs font-bold text-white hover:text-amber-300 transition-colors pt-2">
-                        Explore Group Personal Accident Options <ArrowRight size={14} />
-                    </button>
-                </div>
-            </div>
+            <div className="prose prose-invert prose-p:text-slate-300 max-w-none">
+              <div className="flex items-start gap-4 mb-8">
+                  <div className="w-12 h-12 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center shrink-0">
+                    <CheckCircle2 size={24} className="text-emerald-500" />
+                  </div>
+                  <div>
+                      <h3 className="text-xl font-bold text-white mt-0">Your Commission Agreement is ready.</h3>
+                      <p className="text-slate-400 text-sm mt-1">
+                        A **Commission-Based Service Agreement** for a **{formData.role}** has been generated.
+                      </p>
+                       <Button size="sm" className="mt-4 bg-blue-600 hover:bg-blue-500">
+                          <Download size={16} className="mr-2"/> Download PDF
+                       </Button>
+                  </div>
+              </div>
+              
+              <div className="bg-amber-500/5 border border-amber-500/20 p-6 rounded-2xl flex items-start gap-4 not-prose">
+                  <AlertTriangle size={24} className="text-amber-400 mt-1 shrink-0" />
+                  <div className='space-y-2'>
+                      <h4 className="font-bold text-amber-300">Compliance & Liability Notice</h4>
+                      <p className="text-amber-400/80 text-sm leading-relaxed">
+                          Because this is a "Contract for Service" (100% Commission), your new hire **does not** qualify for statutory Employee Benefits (CPF, WICA, or Medical). However, **you may still be liable** under common law if they are injured while performing duties for you. We recommend closing this gap immediately.
+                      </p>
+                      <div className="text-xs space-y-2 pt-2">
+                        <p className="font-bold text-slate-300">Option A: <span className="font-medium text-slate-400">**Group Personal Accident (GPA):** Covers your liability for accidental injuries (~$50-$100/year per head).</span></p>
+                        <p className="font-bold text-slate-300">Option B: <span className="font-medium text-slate-400">**Affinity Scheme:** Give your contractors access to Corporate Rates for their own insurance (Zero cost to you).</span></p>
+                      </div>
 
+                      <Button variant="link" className="p-0 h-auto text-amber-300 hover:text-white transition-colors text-sm font-bold">
+                          View Coverage Options & Rates <ArrowRight size={14} className="ml-1" />
+                      </Button>
+                  </div>
+              </div>
+
+               <div className="prose-sm mt-8">
+                  <h4 className='text-white'>Next Steps</h4>
+                  <p>To edit this contract, manage your team, or activate the coverage above, log in to your **Wise Venture Console**.</p>
+                  <Button variant="outline" size="sm">
+                      Login to Dashboard
+                  </Button>
+              </div>
+
+            </div>
           </div>
         ) : (
           <form onSubmit={handleFormSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
@@ -82,12 +101,10 @@ const CommissionGeneratorPage = () => {
             </button>
           </form>
         )}
-        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">© 2025 Equity Intelligence Studio • Confidential Tooling Protocol</p>
+        <p className="text-center text-[10px] text-slate-700 font-mono uppercase tracking-[0.2em]">Powered by Wise Venture Intelligence. Assessing Risk. Ensuring Equity.</p>
       </div>
     </div>
   );
 };
 
 export default CommissionGeneratorPage;
-
-    

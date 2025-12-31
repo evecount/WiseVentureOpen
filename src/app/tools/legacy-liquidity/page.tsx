@@ -85,5 +85,3 @@ const LegacyLiquidityPage = () => {
 };
 
 export default LegacyLiquidityPage;
-
-    

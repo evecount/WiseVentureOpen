@@ -81,5 +81,3 @@ const GrantCheckerPage = () => {
 };
 
 export default GrantCheckerPage;
-
-    

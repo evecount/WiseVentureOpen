@@ -79,5 +79,3 @@ const RemoteAuditPage = () => {
 };
 
 export default RemoteAuditPage;
-
-    

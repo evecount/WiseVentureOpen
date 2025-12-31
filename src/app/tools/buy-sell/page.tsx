@@ -79,5 +79,3 @@ const BuySellDrafterPage = () => {
 };
 
 export default BuySellDrafterPage;
-
-    

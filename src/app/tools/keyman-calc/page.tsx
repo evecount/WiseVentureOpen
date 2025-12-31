@@ -84,5 +84,3 @@ const KeymanCalculatorPage = () => {
 };
 
 export default KeymanCalculatorPage;
-
-    
