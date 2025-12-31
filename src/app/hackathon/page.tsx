@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 const Countdown = () => {
     const calculateTimeLeft = () => {
@@ -61,6 +62,78 @@ const Countdown = () => {
     );
 };
 
+const FAQSection = () => {
+    const companyFaqs = [
+        {
+            question: "What exactly constitutes a 'Challenge'?",
+            answer: "We are looking for Operational Bottlenecks, not 'App Ideas.' Do not ask for 'A social network for pets.' Do ask for 'A system that parses 500 PDF invoices and matches them to bank records.' If it costs you manual labor hours today, it is a valid challenge."
+        },
+        {
+            question: "How do we handle sensitive data?",
+            answer: "Do not upload live customer PII. We recommend providing an anonymized 'Golden Dataset' or a synthetic schema that mirrors your real environment. You will judge the solution based on this test data."
+        },
+        {
+            question: "Do we own the Intellectual Property (IP)?",
+            answer: "Yes. If you award the Bounty to a team, the IP transfer is part of the prize agreement. You are buying the code, not just looking at it."
+        },
+        {
+            question: "Can we hire the builders afterwards?",
+            answer: "We encourage it. The Latency Sprint is effectively the world's hardest job interview. If a squad solves your problem in 48 hours, you should probably put them on retainer."
+        }
+    ];
+
+    const builderFaqs = [
+        {
+            question: "What is the allowed Tech Stack?",
+            answer: "Anything that deploys. Next.js, Python, Go, Rust—we do not care. The only requirement is that the final solution must be accessible via a live URL."
+        },
+        {
+            question: "Do I need to build Authentication / Login?",
+            answer: "NO. Do not waste time on Supabase Auth or Clerk unless it is central to the challenge. Hardcode the user state. Mock the permissions. We are judging the solution logic, not your ability to build a sign-up form."
+        },
+        {
+            question: "Who owns the code I write?",
+            answer: "If you win the Bounty, the Sponsor owns the code (that is what the prize money is for). If you do not win, you retain your IP and can open-source it or burn it."
+        },
+        {
+            question: "Can I participate solo?",
+            answer: "Yes, but you will be competing against 4-person 'Venture Squads.' We recommend joining the #team-formation channel in the Meetup group to find teammates who complement your stack (e.g., one Backend Ops, one Frontend UI)."
+        }
+    ];
+
+    return (
+        <section className="mb-20">
+            <div className="text-center mb-12">
+                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Frequently Asked Questions</h2>
+            </div>
+            <div className="grid md:grid-cols-2 gap-8 md:gap-16 max-w-5xl mx-auto">
+                <div>
+                    <h3 className="text-2xl font-bold text-white tracking-tight leading-tight mb-6 text-center md:text-left">For Companies (The Sponsors)</h3>
+                    <Accordion type="single" collapsible className="w-full">
+                        {companyFaqs.map((faq, i) => (
+                             <AccordionItem value={`item-c-${i}`} key={i}>
+                                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                                <AccordionContent>{faq.answer}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
+                </div>
+                <div>
+                    <h3 className="text-2xl font-bold text-white tracking-tight leading-tight mb-6 text-center md:text-left">For Builders (The Squads)</h3>
+                    <Accordion type="single" collapsible className="w-full">
+                        {builderFaqs.map((faq, i) => (
+                             <AccordionItem value={`item-b-${i}`} key={i}>
+                                <AccordionTrigger>{faq.question}</AccordionTrigger>
+                                <AccordionContent>{faq.answer}</AccordionContent>
+                            </AccordionItem>
+                        ))}
+                    </Accordion>
+                </div>
+            </div>
+        </section>
+    )
+}
+
 
 const HackathonPage = () => {
   const [email, setEmail] = useState('');
@@ -69,7 +142,7 @@ const HackathonPage = () => {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (email) {
+    if (email && formType) {
       console.log(`Submitted waitlist form with email:`, email, `and type:`, formType);
       setSubmitted(true);
     }
@@ -151,7 +224,7 @@ const HackathonPage = () => {
             <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First "Reverse-Hackathon" for Enterprise AI Deployment.</p>
             <Countdown />
             <p className="text-slate-400 mt-6 max-w-3xl mx-auto">
-                Most hackathons build projects with potential that never get off the ground. We build assets. We don’t ask coders to "invent" ideas. We invite forward-thinking companies to submit their actual operational bottlenecks. Then, we unleash the region’s best Sovereign Architects to fix them in 48 hours.
+                Most hackathons build projects with potential that never get off the ground. We build assets. We don’t ask coders to "invent" ideas. We invite forward-thinking companies to submit their actual operational bottlenecks. Then, we unleash the region’s best builders to fix them in 48 hours.
             </p>
              <div className="flex justify-center gap-4 mt-8">
                 <Button onClick={() => setFormType('company')} size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
@@ -258,6 +331,9 @@ const HackathonPage = () => {
           </div>
         </section>
 
+        <Separator className="my-20 bg-slate-800/50" />
+
+        <FAQSection />
       </main>
 
       <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-12 relative z-10">
