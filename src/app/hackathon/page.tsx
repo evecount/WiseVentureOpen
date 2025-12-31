@@ -162,6 +162,10 @@ const HackathonPage = () => {
                 </Button>
             </div>
         </section>
+
+        <section className="min-h-[250px] py-12">
+            {renderForm()}
+        </section>
         
         <Separator className="my-20 bg-slate-800/50" />
 
@@ -254,10 +258,6 @@ const HackathonPage = () => {
           </div>
         </section>
 
-        <section className="min-h-[250px] pt-12">
-            {renderForm()}
-        </section>
-
       </main>
 
       <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-12 relative z-10">
@@ -270,3 +270,5 @@ const HackathonPage = () => {
 };
 
 export default HackathonPage;
+
+    
