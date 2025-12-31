@@ -41,7 +41,6 @@ import {
   CheckCircle2,
   Info
 } from 'lucide-react';
-import { generateCertificate, type GenerateCertificateOutput } from '@/ai/flows/generate-certificate-flow';
 import { Button } from '@/components/ui/button';
 
 // --- Firebase Configuration & Strategic Identity ---
@@ -550,5 +549,6 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
 
     
