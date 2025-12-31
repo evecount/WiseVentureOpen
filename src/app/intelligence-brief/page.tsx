@@ -27,6 +27,12 @@ const IntelligenceBriefHubPage = () => {
       description: 'A deep dive into the strategic gap between high-performance tech teams and their "classical" wealth generation strategies.',
       href: '/intelligence-brief/issue-1',
     },
+    {
+      issue: 2,
+      title: 'Operationalizing Sales: The "Commission-Only" Contract Trap',
+      description: 'How to standardize your sales force and avoid compliance risks with a secure, automated contract generation tool.',
+      href: '/intelligence-brief/issue-2',
+    },
     // Future articles will be added here
   ];
 
