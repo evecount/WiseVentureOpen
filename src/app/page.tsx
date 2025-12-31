@@ -213,8 +213,7 @@ const App = () => {
     
     const unsubscribe = onSnapshot(q, (snapshot) => {
       const leadsData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-      const filteredLeads = leadsData.filter(l => l.ownerId === user.uid || user.uid === 'ARCHITECT_ID');
-      setLeads(filteredLeads.sort((a, b) => b.createdAt?.seconds - a.createdAt?.seconds));
+      setLeads(leadsData.sort((a, b) => b.createdAt?.seconds - a.createdAt?.seconds));
     }, (err) => {
       if (err.code === 'permission-denied') {
         const customError = new Error(`Firestore permission denied when trying to read from ${publicLeadsRef.path}`);
