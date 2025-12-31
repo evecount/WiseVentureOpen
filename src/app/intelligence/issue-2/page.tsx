@@ -3,7 +3,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Newspaper, ArrowRight, CheckCircle, FileText, AlertTriangle } from 'lucide-react';
+import { Newspaper, ArrowRight, CheckCircle, FileText, AlertTriangle, Briefcase } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
@@ -135,6 +135,27 @@ const IntelligenceBriefPage = () => {
             </div>
         )}
 
+        <div className="mt-16">
+          <h4 className="text-2xl font-black text-white tracking-tighter text-center mb-10">Explore Next</h4>
+           <div className="space-y-8">
+                <Link href="/tools/grant-check" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
+                  <div className="flex flex-col md:flex-row items-start gap-6">
+                      <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center shrink-0">
+                          <Briefcase size={20} className="text-blue-500" />
+                      </div>
+                      <div className="flex-1">
+                          <p className="text-sm font-bold text-blue-500 uppercase tracking-widest">Tool #3</p>
+                          <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors mt-2">SME Grant Eligibility Checker</h3>
+                          <p className="text-slate-400 text-sm mt-2">Don't leave money on the table. Check which government grants your business qualifies for in 60 seconds.</p>
+                      </div>
+                      <div className="font-bold text-sm text-blue-500 mt-4 flex items-center gap-2 self-start md:self-center shrink-0">
+                        Launch Tool <ArrowRight size={16} />
+                      </div>
+                  </div>
+                </Link>
+            </div>
+        </div>
+
         <div className="mt-16 text-center">
             <h4 className="font-bold text-white">Are you an Executive?</h4>
             <p className="text-slate-500 text-sm mt-1">We're building a proprietary benchmark of executive equity strategies in APAC.</p>
@@ -152,6 +173,5 @@ const IntelligenceBriefPage = () => {
 };
 
 export default IntelligenceBriefPage;
-
 
     

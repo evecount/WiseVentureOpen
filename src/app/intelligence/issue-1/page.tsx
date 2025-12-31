@@ -122,6 +122,27 @@ const IntelligenceBriefPage = () => {
             </div>
         )}
 
+        <div className="mt-16">
+          <h4 className="text-2xl font-black text-white tracking-tighter text-center mb-10">Read Next</h4>
+           <div className="space-y-8">
+                <Link href="/intelligence/issue-2" className="block p-8 bg-slate-900/40 border border-slate-800 rounded-3xl group hover:border-blue-500/50 transition-colors hover:-translate-y-1">
+                  <div className="flex flex-col md:flex-row items-start gap-6">
+                      <div className="w-12 h-12 bg-slate-950 border border-slate-800 rounded-xl flex items-center justify-center shrink-0">
+                          <FileText size={20} className="text-blue-500" />
+                      </div>
+                      <div className="flex-1">
+                          <p className="text-sm font-bold text-blue-500 uppercase tracking-widest">Issue #2</p>
+                          <h3 className="font-bold text-xl text-white group-hover:text-blue-400 transition-colors mt-2">Operationalizing Sales: The "Commission-Only" Contract Trap</h3>
+                          <p className="text-slate-400 text-sm mt-2">How to standardize your sales force and avoid compliance risks with a secure, automated contract generation tool.</p>
+                      </div>
+                      <div className="font-bold text-sm text-blue-500 mt-4 flex items-center gap-2 self-start md:self-center shrink-0">
+                        Read Issue <ArrowRight size={16} />
+                      </div>
+                  </div>
+                </Link>
+            </div>
+        </div>
+
         <div className="mt-16 text-center">
             <h4 className="font-bold text-white">Are you an Executive?</h4>
             <p className="text-slate-500 text-sm mt-1">We're building a proprietary benchmark of executive equity strategies in APAC.</p>
