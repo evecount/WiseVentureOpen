@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
@@ -40,6 +41,8 @@ import {
   CheckCircle2,
   Info
 } from 'lucide-react';
+import { generateCertificate, type GenerateCertificateOutput } from '@/ai/flows/generate-certificate-flow';
+import { Button } from '@/components/ui/button';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -69,18 +72,18 @@ interface AppUser extends User {
   role?: 'agent' | 'client';
 }
 
-const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (value: string) => void, placeholder: string, type?: string }) => (
+const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, placeholder: string, type?: string }) => (
   <div className="space-y-3 px-1 text-left">
     <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
+    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={onChange} placeholder={placeholder} />
   </div>
 );
 
-const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (value: string) => void, options: (string | { value: string; label: string })[] }) => (
+const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void, options: (string | { value: string; label: string })[] }) => (
     <div className="space-y-3 px-1 text-left">
         <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
         <div className="relative flex items-center">
-            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={(e) => onChange(e.target.value)}>
+            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={onChange}>
                 {options.map(o => {
                     if (typeof o === 'string') {
                         return <option key={o} value={o}>{o}</option>
@@ -104,6 +107,8 @@ const App = () => {
   const [isAuthenticating, setIsAuthenticating] = useState(false);
   
   const [submitted, setSubmitted] = useState(false);
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [certificate, setCertificate] = useState<GenerateCertificateOutput | null>(null);
   
   const [formData, setFormData] = useState({ 
     name: '',
@@ -137,7 +142,7 @@ const App = () => {
         setView('dashboard');
       } else {
         // Check for the team login route specifically
-        if (window.location.pathname === '/team') {
+        if (typeof window !== 'undefined' && window.location.pathname === '/team') {
           setView('login');
         } else {
           setView('landing');
@@ -219,6 +224,9 @@ const App = () => {
       e.preventDefault();
       if (!db) return;
       
+      setSubmitted(true);
+      setIsGenerating(true);
+
       const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
       
       const params = new URLSearchParams(window.location.search);
@@ -234,9 +242,12 @@ const App = () => {
 
       try {
         await addDoc(publicLeadsRef, dataToSubmit);
-        setSubmitted(true);
+        const cert = await generateCertificate({ name: formData.name });
+        setCertificate(cert);
       } catch (err: any) { 
-        console.error("Error submitting research data:", err); 
+        console.error("Error during submission or certificate generation:", err); 
+      } finally {
+        setIsGenerating(false);
       }
     };
 
@@ -286,23 +297,40 @@ const App = () => {
             <div>
             {submitted ? (
               <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2.5rem] text-center space-y-6 animate-in zoom-in duration-500">
-                <div className="flex flex-col items-center gap-4">
-                    <div className="w-16 h-16 bg-emerald-500/10 border border-emerald-500/20 rounded-full flex items-center justify-center">
-                      <CheckCircle2 size={32} className="text-emerald-500" />
+                {isGenerating ? (
+                    <div className="flex flex-col items-center gap-4 py-8">
+                        <Cpu size={32} className="text-blue-500 animate-spin" />
+                        <div className="text-center">
+                            <h3 className="text-xl font-bold text-white">Generating Your Certificate...</h3>
+                            <p className="text-slate-400 text-sm">Thank you for your contribution. Please wait.</p>
+                        </div>
                     </div>
-                    <div className="text-center">
-                        <h3 className="text-xl font-bold text-white">Application Under Review</h3>
-                        <p className="text-slate-400 text-sm">Thank you for your submission.</p>
+                ) : certificate ? (
+                    <div className="flex flex-col items-center gap-6">
+                        <div className="text-center">
+                            <h3 className="text-xl font-bold text-white">Contribution Acknowledged</h3>
+                            <p className="text-slate-400 text-sm">Your expertise has been formally recognized.</p>
+                        </div>
+                        <div className="w-full aspect-video bg-black rounded-lg overflow-hidden border border-slate-700">
+                            <Image src={certificate.certificateDataUri} alt="Certificate of Contribution" width={1280} height={720} className="w-full h-full object-cover" />
+                        </div>
+                         <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                            <Link href="/intelligence">
+                                Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
+                            </Link>
+                        </Button>
                     </div>
-                </div>
-                <div className="text-slate-300 text-sm space-y-4 leading-relaxed prose prose-sm prose-invert prose-p:my-0 prose-headings:my-0 text-center">
-                    <p>In the meantime, feel free to explore our library of intelligence briefings and complimentary tools for leaders and founders.</p>
-                </div>
-                <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
-                  <Link href="/intelligence">
-                      Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
-                  </Link>
-                </Button>
+                ) : (
+                    <div className="flex flex-col items-center gap-4">
+                        <div className="w-16 h-16 bg-red-500/10 border border-red-500/20 rounded-full flex items-center justify-center">
+                            <AlertCircle size={32} className="text-red-500" />
+                        </div>
+                        <div className="text-center">
+                            <h3 className="text-xl font-bold text-white">Something Went Wrong</h3>
+                            <p className="text-slate-400 text-sm">Your submission was received, but we couldn't generate your certificate.</p>
+                        </div>
+                    </div>
+                )}
               </div>
             ) : (
               <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
@@ -312,17 +340,17 @@ const App = () => {
                 </div>
 
                 <div className="space-y-8">
-                    <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(v) => setFormData({...formData, teamSize: v})} options={['1-50', '51-200', '201-1000', '1000+']} />
-                    <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(v) => setFormData({...formData, equityModel: v})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
-                    <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(v) => setFormData({...formData, leadershipPriority: v})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
+                    <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(e) => setFormData({...formData, teamSize: e.target.value})} options={['1-50', '51-200', '201-1000', '1000+']} />
+                    <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(e) => setFormData({...formData, equityModel: e.target.value})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
+                    <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(e) => setFormData({...formData, leadershipPriority: e.target.value})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
                     <SelectInput 
                         label="Key Friction Point" 
                         value={formData.technicalGap} 
-                        onChange={(v) => setFormData({...formData, technicalGap: v})} 
+                        onChange={(e) => setFormData({...formData, technicalGap: e.target.value})} 
                         options={techGaps} 
                     />
-                    <FormInput label="Your Name" value={formData.name} onChange={(v) => setFormData({...formData, name: v})} placeholder="e.g. Jane Doe" />
-                    <FormInput label="Your Email" value={formData.email} onChange={(v) => setFormData({...formData, email: v})} placeholder="For briefing access" type="email" />
+                    <FormInput label="Your Name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} placeholder="e.g. Jane Doe" />
+                    <FormInput label="Your Email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="For briefing access" type="email" />
                 </div>
                 
                 <button type="submit" className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest">

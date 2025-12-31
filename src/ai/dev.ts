@@ -8,3 +8,4 @@
  */
 
 // Import your flows here
+import './flows/generate-certificate-flow';
