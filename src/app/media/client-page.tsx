@@ -39,9 +39,9 @@ export const MediaClientPage = () => {
                 <p className="text-sm font-bold text-blue-400 uppercase tracking-widest text-center">For Immediate Release</p>
                 <h2 className='text-center text-3xl md:text-4xl !leading-tight text-white'>The "Anti-Hackathon": Wise Venture Launches Singapore’s First ‘Reverse-Sprint’ to Solve Corporate Bottlenecks in 48 Hours</h2>
                 
-                <p className="text-center text-slate-400"><strong>SINGAPORE — January 1, 2026</strong> — Wise Venture, in partnership with the *ML-Engineering & AI-Ops Singapore* community, today announced the launch of **"The Latency Sprint,"** a high-intensity deployment event scheduled for **February 27 – March 1, 2026**.</p>
+                <p className="text-center text-slate-400"><strong>SINGAPORE — January 1, 2026</strong> — Wise Venture, in partnership with the *ML-Engineering & AI-Ops Singapore* community, today announced the launch of "The Latency Sprint," a high-intensity deployment event scheduled for **February 27 – March 1, 2026**.</p>
                 
-                <p>Challenging the traditional "hackathon" format where developers create hypothetical startups for prize money, The Latency Sprint introduces a **"Reverse-Hackathon" model**. In this format, forward-thinking companies submit actual operational inefficiencies—"challenges"—and squads of senior engineers deploy working assets to fix them over a single weekend.</p>
+                <p>Challenging the traditional "hackathon" format where developers create hypothetical startups for prize money, The Latency Sprint introduces a "Reverse-Hackathon" model. In this format, forward-thinking companies submit actual operational inefficiencies—"challenges"—and squads of senior engineers deploy working assets to fix them over a single weekend.</p>
 
                 <Separator className="my-12 bg-slate-800" />
                 
