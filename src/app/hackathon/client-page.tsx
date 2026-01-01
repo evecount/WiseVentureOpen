@@ -264,7 +264,8 @@ export const HackathonClientPage = () => {
       <main className="container mx-auto px-6 py-12 md:py-20 max-w-5xl relative z-10">
         <section className="text-center mb-16">
             <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter !leading-tight uppercase italic">The Latency Sprint.</h1>
-            <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First "Reverse-Hackathon" for Enterprise AI Deployment.</p>
+            <p className="text-2xl font-bold text-slate-400 tracking-widest uppercase mt-2">Singapore 2026</p>
+            <p className="text-xl text-blue-400 mt-4 max-w-3xl mx-auto font-medium">The Region's First Reverse-Hackathon for Enterprise AI Deployment.</p>
             <Countdown />
             <p className="text-slate-400 mt-6 max-w-3xl mx-auto">
                 Most hackathons build projects with potential that never get off the ground. We build assets. We don’t ask coders to "invent" ideas. We invite forward-thinking companies to submit their actual operational bottlenecks. Then, we unleash the region’s best builders to fix them in 48 hours.
