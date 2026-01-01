@@ -38,7 +38,8 @@ import {
   FileText,
   CheckCircle2,
   Info,
-  Code
+  Code,
+  Users
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LegalFooter } from '@/components/legal-footer';
@@ -332,6 +333,24 @@ const App = () => {
                     </div>
                 </div>
               </Link>
+            </div>
+          </section>
+
+          <section className="mt-32 pt-16 border-t border-slate-800/40">
+            <div className="text-center mb-12 max-w-3xl mx-auto">
+                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
+                  <Users className="w-4 h-4" />
+                  Expert Cohort
+                </div>
+                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Board Readiness Path</h2>
+                <p className="text-slate-400 mx-auto mt-2 text-lg">
+                    For senior professionals seeking to transition from operational leadership to Board of Director (BoD) advisory roles. This exclusive track builds the specific credibility required to govern high-growth APAC entities.
+                </p>
+                <Button asChild size="lg" className="mt-8 bg-transparent border-2 border-blue-500 text-blue-400 font-bold shadow-lg shadow-blue-900/30 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all">
+                    <Link href="/board-readiness">
+                        View Curriculum <ArrowRight size={16} className="ml-2"/>
+                    </Link>
+                </Button>
             </div>
           </section>
 
