@@ -54,7 +54,7 @@ export const MediaClientPage = () => {
                 <h3 className='text-white'>A Focus on Stewardship and ESG</h3>
                 <p>Distinct from purely commercial events, The Latency Sprint places a heavy emphasis on <strong>Corporate Stewardship and Employee Welfare</strong>. The event actively encourages participation from Non-Profits, Social Enterprises, and SMEs that may not have the budget for high-end AI consulting but need to automate low-value tasks to improve employee retention.</p>
                 
-                <p>"Real stewardship means protecting your human capital," says Gwendalynn, who also serves as an Agency Development Manager at HSBC and is an incoming AI specialist at NTU. "By using AI to strip away the drudgery of manual data entry, companies can offer better work-life balance and retention benefits to their staff. This is the 'S' in ESG (Social) made practical."</p>
+                <p>"Real stewardship means protecting your human capital," says Gwendalynn, founder of Eve Count Pte. Ltd. and an incoming AI specialist at NTU. "By using AI to strip away the drudgery of manual data entry, companies can offer better work-life balance and retention benefits to their staff. This is the 'S' in ESG (Social) made practical."</p>
                 
                 <h3 className='text-white'>Event Mechanics & The "Commitment Bond"</h3>
                 <p>To ensure a high-density environment of professional builders, the event utilizes a <strong>Refundable Commitment Bond</strong>. Admission is free, but participants place a deposit that is fully refunded upon physical attendance.</p>
