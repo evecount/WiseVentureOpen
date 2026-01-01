@@ -467,21 +467,44 @@ export const HackathonClientPage = () => {
                   <h3 className="font-bold text-xl text-white">The Concept</h3>
                   <p className="text-slate-400">We bring the Problems (Corporate Bounties from forward-thinking companies). You bring the Architecture (Next-Gen AI, Copilots, Agents). Together, we close the "Intelligence Latency."</p>
 
-                  <h3 className="font-bold text-xl text-white pt-4">The Agenda: Hybrid Format</h3>
-                  <ul className="space-y-4 text-slate-400">
-                    <li className="flex items-start gap-4">
-                      <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
-                      <div><strong className="text-slate-200">09:00 - The Briefing:</strong> Convened by Gwendalynn Lim, featuring live problem pitches from CEOs.</div>
-                    </li>
-                     <li className="flex items-start gap-4">
-                      <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
-                      <div><strong className="text-slate-200">11:00 - The Sprint:</strong> A 48-hour build. Teams form, access proprietary APIs, and start building.</div>
-                    </li>
-                     <li className="flex items-start gap-4">
-                      <Clock size={20} className="text-blue-500 mt-1 shrink-0" />
-                      <div><strong className="text-slate-200">18:00 - The Deployment:</strong> Live demos (no slides). Winning teams sign Pilot Agreements on the spot.</div>
-                    </li>
-                  </ul>
+                  <h3 className="font-bold text-xl text-white pt-4">The Agenda</h3>
+                    <div className="space-y-6 text-slate-400">
+                        <div>
+                            <h4 className="font-bold text-blue-400 uppercase tracking-widest text-sm">FEB 27</h4>
+                            <ul className="mt-2 space-y-4 border-l border-slate-800 pl-6">
+                                <li className="relative">
+                                    <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-blue-500"></div>
+                                    <strong className="text-slate-200">19:00 - The Briefing (AICO Style):</strong>
+                                    <ul className="list-disc pl-5 mt-1 space-y-1 text-slate-400 text-sm">
+                                        <li>Keynote: "The Intelligence Latency" by Gwendalynn Lim.</li>
+                                        <li>Live Problem Statements: CEOs from participating companies pitch their operational bottlenecks directly to the room.</li>
+                                    </ul>
+                                </li>
+                                <li className="relative">
+                                    <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-blue-500"></div>
+                                    <strong className="text-slate-200">21:00 - The Sprint (Cursor Style):</strong>
+                                     <ul className="list-disc pl-5 mt-1 space-y-1 text-slate-400 text-sm">
+                                        <li>Teams form.</li>
+                                        <li>Access to proprietary datasets and APIs provided by sponsors.</li>
+                                        <li>Building commences. Stay awake or take shifts, we encourage a healthy, balanced approach to the build.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h4 className="font-bold text-blue-400 uppercase tracking-widest text-sm">MAR 01</h4>
+                            <ul className="mt-2 space-y-4 border-l border-slate-800 pl-6">
+                                <li className="relative">
+                                     <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-blue-500"></div>
+                                    <strong className="text-slate-200">19:00 - The Deployment:</strong>
+                                    <ul className="list-disc pl-5 mt-1 space-y-1 text-slate-400 text-sm">
+                                        <li>Live Demos. No slides allowed. Show the working code.</li>
+                                        <li>Instant Contracts: Winning teams sign Pilot Agreements on the spot.</li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
                 </div>
                 <div className="space-y-6">
                     <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
