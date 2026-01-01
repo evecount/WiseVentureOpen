@@ -12,6 +12,9 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { initializeApp }from 'firebase/app';
 import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore';
+import { Textarea } from '@/components/ui/textarea';
+import { Checkbox } from '@/components/ui/checkbox';
+import { Label } from '@/components/ui/label';
 
 
 // --- Firebase Configuration & Strategic Identity ---
@@ -193,16 +196,51 @@ const FAQSection = () => {
     )
 }
 
+const CheckboxField = ({ id, label, checked, onCheckedChange }: { id: string, label: string, checked: boolean, onCheckedChange: (checked: boolean) => void }) => (
+    <div className="flex items-center space-x-3">
+        <Checkbox id={id} checked={checked} onCheckedChange={onCheckedChange} />
+        <Label htmlFor={id} className="text-sm font-medium text-slate-300 cursor-pointer">{label}</Label>
+    </div>
+);
+
 
 export const HackathonClientPage = () => {
-  const [email, setEmail] = useState('');
-  const [formType, setFormType] = useState<'company' | 'developer' | 'sponsor' | 'observer' | null>(null);
+  const [formType, setFormType] = useState<'company' | 'developer' | null>(null);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    email: '',
+    role: formType,
+    name: '',
+    companyName: '',
+    problemDescription: '',
+    problemAreas: {
+        data: false,
+        automation: false,
+        copilot: false,
+    },
+    portfolioUrl: '',
+    skills: {
+        frontend: false,
+        backend: false,
+        ai: false,
+        shipping: false,
+    },
+    contributions: {
+        volunteer: false,
+        venue: false,
+        food: false,
+    }
+  });
+
+  useEffect(() => {
+    setFormData(current => ({ ...current, role: formType }));
+  }, [formType]);
+
 
   const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (email && formType) {
+    if (formData.email && formData.role) {
       setIsSubmitting(true);
       try {
         const app = initializeApp(firebaseConfig);
@@ -211,15 +249,26 @@ export const HackathonClientPage = () => {
         
         const params = new URLSearchParams(window.location.search);
         const referralId = params.get('ref');
-
-        await addDoc(publicLeadsRef, {
-            email: email,
-            role: formType,
+        
+        let dataToSubmit: any = {
+            email: formData.email,
+            role: formData.role,
             source: 'Hackathon Waitlist',
             ownerId: referralId || 'direct',
             createdAt: serverTimestamp(),
             status: 'Lead Captured',
-        });
+            contributions: formData.contributions,
+        };
+
+        if(formData.role === 'developer') {
+            dataToSubmit = {...dataToSubmit, name: formData.name, portfolio: formData.portfolioUrl, skills: formData.skills };
+        }
+
+        if(formData.role === 'company') {
+            dataToSubmit = {...dataToSubmit, name: formData.name, companyName: formData.companyName, problemDescription: formData.problemDescription, problemAreas: formData.problemAreas};
+        }
+
+        await addDoc(publicLeadsRef, dataToSubmit);
         
         setSubmitted(true);
       } catch(err) {
@@ -249,34 +298,85 @@ export const HackathonClientPage = () => {
     return (
         <div className="bg-slate-900/40 border border-slate-800 p-10 rounded-[2rem] backdrop-blur-xl animate-in fade-in duration-500">
             <h3 className="text-2xl font-black text-white tracking-tighter text-center">
-                THE GRID OPENS Q1 2026.
+                JOIN THE LATENCY SPRINT
             </h3>
             <p className="text-slate-400 mt-2 mb-6 text-center">
-                "Intelligence Latency is the only metric that matters."
+                The Grid opens Q1 2026. Register your interest.
             </p>
-            <form onSubmit={handleFormSubmit} className="flex flex-col md:flex-row gap-3 max-w-lg mx-auto">
+            <form onSubmit={handleFormSubmit} className="flex flex-col gap-6 max-w-lg mx-auto">
                 <Input 
                     type="email" 
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
+                    value={formData.email}
+                    onChange={(e) => setFormData({...formData, email: e.target.value})}
                     required
-                    className="flex-grow bg-slate-900/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                    className="bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
                     placeholder="Your email address..." />
-                
-                <Select required onValueChange={(value) => setFormType(value as any)} defaultValue={formType}>
-                  <SelectTrigger className="md:w-[180px] bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 placeholder:text-slate-600 font-medium">
-                    <SelectValue placeholder="Join as..." />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="developer">Developer</SelectItem>
-                    <SelectItem value="company">Challenge Owner</SelectItem>
-                    <SelectItem value="sponsor">Sponsor</SelectItem>
-                    <SelectItem value="observer">Observer</SelectItem>
-                  </SelectContent>
-                </Select>
 
+                {formType === 'developer' && (
+                    <>
+                        <Input 
+                            type="text" 
+                            value={formData.name}
+                            onChange={(e) => setFormData({...formData, name: e.target.value})}
+                            required
+                            className="bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                            placeholder="Your Name..." />
+                        <Input 
+                            type="url" 
+                            value={formData.portfolioUrl}
+                            onChange={(e) => setFormData({...formData, portfolioUrl: e.target.value})}
+                            className="bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                            placeholder="Portfolio URL (GitHub, LinkedIn, etc.)..." />
+                        <div className="space-y-3 p-2 rounded-xl border border-slate-800 bg-slate-900/30">
+                            <Label className="text-sm font-bold text-slate-400 uppercase tracking-widest px-2">Primary Skills</Label>
+                            <CheckboxField id="frontend" label="Frontend" checked={formData.skills.frontend} onCheckedChange={checked => setFormData(f => ({...f, skills: {...f.skills, frontend: checked}}))} />
+                            <CheckboxField id="backend" label="Backend" checked={formData.skills.backend} onCheckedChange={checked => setFormData(f => ({...f, skills: {...f.skills, backend: checked}}))} />
+                            <CheckboxField id="ai" label="AI / ML" checked={formData.skills.ai} onCheckedChange={checked => setFormData(f => ({...f, skills: {...f.skills, ai: checked}}))} />
+                            <CheckboxField id="shipping" label="I have shipped a production application before" checked={formData.skills.shipping} onCheckedChange={checked => setFormData(f => ({...f, skills: {...f.skills, shipping: checked}}))} />
+                        </div>
+                        <div className="space-y-3 p-2 rounded-xl border border-slate-800 bg-slate-900/30">
+                            <Label className="text-sm font-bold text-slate-400 uppercase tracking-widest px-2">Contributions</Label>
+                            <CheckboxField id="volunteer" label="I can volunteer to help organize" checked={formData.contributions.volunteer} onCheckedChange={checked => setFormData(f => ({...f, contributions: {...f.contributions, volunteer: checked}}))} />
+                        </div>
+                    </>
+                )}
+                 {formType === 'company' && (
+                    <>
+                        <Input 
+                            type="text" 
+                            value={formData.companyName}
+                            onChange={(e) => setFormData({...formData, companyName: e.target.value})}
+                            required
+                            className="bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                            placeholder="Company Name..." />
+                         <Input 
+                            type="text" 
+                            value={formData.name}
+                            onChange={(e) => setFormData({...formData, name: e.target.value})}
+                            required
+                            className="bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                            placeholder="Contact Person Name..." />
+                         <Textarea
+                            value={formData.problemDescription}
+                            onChange={(e) => setFormData({...formData, problemDescription: e.target.value})}
+                            className="bg-slate-900/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                            placeholder="Briefly describe your operational bottleneck..." />
+                         <div className="space-y-3 p-2 rounded-xl border border-slate-800 bg-slate-900/30">
+                            <Label className="text-sm font-bold text-slate-400 uppercase tracking-widest px-2">Common Problem Areas</Label>
+                            <CheckboxField id="data" label="Data Parsing & Automation" checked={formData.problemAreas.data} onCheckedChange={checked => setFormData(f => ({...f, problemAreas: {...f.problemAreas, data: checked}}))} />
+                            <CheckboxField id="automation" label="Process Automation / RPA" checked={formData.problemAreas.automation} onCheckedChange={checked => setFormData(f => ({...f, problemAreas: {...f.problemAreas, automation: checked}}))} />
+                            <CheckboxField id="copilot" label="Internal Copilot / Agent" checked={formData.problemAreas.copilot} onCheckedChange={checked => setFormData(f => ({...f, problemAreas: {...f.problemAreas, copilot: checked}}))} />
+                        </div>
+                        <div className="space-y-3 p-2 rounded-xl border border-slate-800 bg-slate-900/30">
+                            <Label className="text-sm font-bold text-slate-400 uppercase tracking-widest px-2">Contributions</Label>
+                            <CheckboxField id="venue" label="We can donate venue space" checked={formData.contributions.venue} onCheckedChange={checked => setFormData(f => ({...f, contributions: {...f.contributions, venue: checked}}))} />
+                            <CheckboxField id="food" label="We can donate food & beverage" checked={formData.contributions.food} onCheckedChange={checked => setFormData(f => ({...f, contributions: {...f.contributions, food: checked}}))} />
+                        </div>
+                    </>
+                )}
+                
                 <Button type="submit" size="lg" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/30 transition-all px-6">
-                    {isSubmitting ? 'Initializing...' : 'Initialize'}
+                    {isSubmitting ? 'Initializing...' : 'Register Interest'}
                 </Button>
             </form>
         </div>
@@ -429,4 +529,6 @@ export const HackathonClientPage = () => {
 
     </div>
   );
-};
+}
+
+    
