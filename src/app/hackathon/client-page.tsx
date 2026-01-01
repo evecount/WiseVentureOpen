@@ -152,7 +152,7 @@ const FAQSection = () => {
         },
         {
             question: "Who owns the code I write?",
-            answer: "The resulting IP is co-owned by the sponsoring company and your squad. If you win the Bounty, the prize agreement formalizes a perpetual, royalty-free license for the company to use and modify the code. You and your squad retain full ownership rights to showcase the work in your portfolios."
+            answer: "The resulting IP is co-owned by the sponsoring company and your squad. If you win the Bounty, the prize agreement formalizes a perpetual, royalty-free license for the company to use and modify the code. You and your squad retain full ownership rights to showcase the work in their portfolios."
         },
         {
             question: "Can I participate solo?",
@@ -268,6 +268,7 @@ export const HackathonClientPage = () => {
                     <SelectValue placeholder="Join as..." />
                   </SelectTrigger>
                   <SelectContent>
+                    <SelectItem value="developer">Developer</SelectItem>
                     <SelectItem value="company">Challenge Owner</SelectItem>
                     <SelectItem value="sponsor">Sponsor</SelectItem>
                     <SelectItem value="observer">Observer</SelectItem>
@@ -313,10 +314,8 @@ export const HackathonClientPage = () => {
                 <Button onClick={() => setFormType('company')} size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
                     I Have a Challenge
                 </Button>
-                <Button size="lg" variant="outline" className="font-bold" asChild>
-                    <Link href="https://www.meetup.com/ml-engineering-ai-ops-singapore/events/312654858/?utm_medium=referral&utm_campaign=share-btn_savedevents_share_modal&utm_source=link&utm_version=v2&member_id=426613146" target="_blank">
-                        I Want to Build
-                    </Link>
+                <Button onClick={() => setFormType('developer')} size="lg" variant="outline" className="font-bold">
+                    I Want to Build
                 </Button>
             </div>
         </section>
