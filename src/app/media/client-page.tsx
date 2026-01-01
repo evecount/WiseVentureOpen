@@ -74,7 +74,7 @@ export const MediaClientPage = () => {
                 <h3 className='text-white'>Media Contact:</h3>
                 <p>
                     Gwendalynn Lim<br/>
-                    Organizer, The Latency Sprint<br/>
+                    Organizer<br/>
                     <a href="mailto:gwen@evecount.com" className="text-blue-400 hover:underline">gwen@evecount.com</a><br/>
                     <a href="https://linkedin.com/in/gwendalynn-lim" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">LinkedIn Profile</a>
                 </p>
