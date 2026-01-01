@@ -530,5 +530,3 @@ export const HackathonClientPage = () => {
     </div>
   );
 }
-
-    
