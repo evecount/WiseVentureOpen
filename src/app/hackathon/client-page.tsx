@@ -511,13 +511,6 @@ export const HackathonClientPage = () => {
                 <div className="space-y-6">
                     <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
                       <div className="flex items-center gap-4 mb-3">
-                        <Ticket size={20} className="text-blue-500 shrink-0" />
-                        <h4 className="font-bold text-lg text-white">Admission: The "Commitment Bond"</h4>
-                      </div>
-                      <p className="text-sm text-slate-400">Tickets are free (by invitation), but require a **$50 SGD Refundable Deposit**. Show up, get it back. No-show, it funds the pizza. This ensures a room of committed participants only.</p>
-                    </div>
-                     <div className="bg-slate-950/50 border border-slate-800 p-6 rounded-2xl">
-                      <div className="flex items-center gap-4 mb-3">
                         <Award size={20} className="text-blue-500 shrink-0" />
                         <h4 className="font-bold text-lg text-white">Why Participate?</h4>
                       </div>
@@ -554,6 +547,4 @@ export const HackathonClientPage = () => {
 
     </div>
   );
-}
-
-    
+};
