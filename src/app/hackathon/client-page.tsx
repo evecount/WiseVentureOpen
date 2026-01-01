@@ -49,13 +49,15 @@ const Countdown = () => {
 
     useEffect(() => {
         // Run this effect only on the client
-        setTimeLeft(calculateTimeLeft());
-
-        const timer = setInterval(() => {
+        if (typeof window !== 'undefined') {
             setTimeLeft(calculateTimeLeft());
-        }, 1000);
 
-        return () => clearInterval(timer);
+            const timer = setInterval(() => {
+                setTimeLeft(calculateTimeLeft());
+            }, 1000);
+
+            return () => clearInterval(timer);
+        }
     }, []);
 
     const timerComponents: JSX.Element[] = [];
@@ -64,7 +66,7 @@ const Countdown = () => {
         timerComponents.push(
             <div key={interval} className="text-center">
                 <div className="text-4xl md:text-5xl font-black text-white tracking-tighter tabular-nums">
-                    {String(timeLeft[interval as keyof typeof timeLeft]).padStart(2, '0')}
+                    {String(timeLeft[interval as keyof typeof timeLeft] || 0).padStart(2, '0')}
                 </div>
                 <div className="text-xs text-slate-500 uppercase tracking-widest font-mono">
                     {interval}
@@ -474,7 +476,7 @@ export const HackathonClientPage = () => {
                             <ul className="mt-2 space-y-4 border-l border-slate-800 pl-6">
                                 <li className="relative">
                                     <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-blue-500"></div>
-                                    <strong className="text-slate-200">19:00 - The Briefing (AICO Style):</strong>
+                                    <strong className="text-slate-200">19:00 - The Briefing:</strong>
                                     <ul className="list-disc pl-5 mt-1 space-y-1 text-slate-400 text-sm">
                                         <li>Keynote: "The Intelligence Latency" by Gwendalynn Lim.</li>
                                         <li>Live Problem Statements: CEOs from participating companies pitch their operational bottlenecks directly to the room.</li>
@@ -482,11 +484,11 @@ export const HackathonClientPage = () => {
                                 </li>
                                 <li className="relative">
                                     <div className="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-blue-500"></div>
-                                    <strong className="text-slate-200">21:00 - The Sprint (Cursor Style):</strong>
+                                    <strong className="text-slate-200">21:00 - The Sprint Begins:</strong>
                                      <ul className="list-disc pl-5 mt-1 space-y-1 text-slate-400 text-sm">
                                         <li>Teams form.</li>
                                         <li>Access to proprietary datasets and APIs provided by sponsors.</li>
-                                        <li>Building commences. Stay awake or take shifts, we encourage a healthy, balanced approach to the build.</li>
+                                        <li>Building commences. Stay awake or take shifts; we encourage a healthy, balanced approach to the build.</li>
                                     </ul>
                                 </li>
                             </ul>
@@ -553,3 +555,5 @@ export const HackathonClientPage = () => {
     </div>
   );
 }
+
+    
