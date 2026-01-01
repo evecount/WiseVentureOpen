@@ -10,6 +10,8 @@ export const LegalFooter = () => {
                 <Link href="/terms" className="hover:text-slate-400 transition-colors">Terms of Service</Link>
                 <span>|</span>
                 <Link href="/privacy" className="hover:text-slate-400 transition-colors">Privacy Policy</Link>
+                <span>|</span>
+                <Link href="/media" className="hover:text-slate-400 transition-colors">Media</Link>
             </div>
         </footer>
     );
