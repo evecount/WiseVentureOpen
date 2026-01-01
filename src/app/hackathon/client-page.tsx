@@ -97,7 +97,7 @@ const FAQSection = () => {
         },
         {
             question: "What is our role during the 48-hour sprint? Do we need to be present?",
-            answer: "Yes, and your participation is crucial. We require a designated 'Challenge Owner' from your company to be available to the squads for the duration of the sprint. This person must be the internal champion for the project—a Director, Lead, or equivalent with deep context and decision-making authority. They are not just a sponsor; they are a critical part of the build process, acting as the 'customer' to provide context and act as the guardrails to ensure the final solution meets your exact needs. Appointing a junior liaison is not acceptable. The sprint is a marathon; we expect your representative to manage their energy and work in shifts, just like the builders."
+            answer: "Yes, and your participation is crucial. We require a designated 'Challenge Owner' from your company to be available to the squads for the duration of the sprint. This person acts as the Human-In-The-Loop (HITL) and must be the internal champion for the project—a Director, Lead, or equivalent with deep context and decision-making authority. They are not just a sponsor; they are a critical part of the build process, acting as the 'customer' to provide context and act as the guardrails to ensure the final solution meets your exact needs. Appointing a junior liaison is not acceptable. The sprint is a marathon; we expect your representative to manage their energy and work in shifts, just like the builders."
         },
         {
             question: "What are the benefits of sponsoring a bounty?",
@@ -109,7 +109,7 @@ const FAQSection = () => {
         },
         {
             question: "Do we own the Intellectual Property (IP)?",
-            answer: "Yes. If you award the Bounty to a team, the IP transfer is part of the prize agreement. You are buying the code, not just looking at it."
+            answer: "The resulting IP is co-owned by the sponsoring company and the build squad. The prize agreement will stipulate a perpetual, royalty-free license for your company to use and modify the code, while the builders retain rights to showcase the work in their portfolios."
         },
         {
             question: "Can we hire the builders afterwards?",
@@ -152,7 +152,7 @@ const FAQSection = () => {
         },
         {
             question: "Who owns the code I write?",
-            answer: "If you win the Bounty, the sponsoring company owns the code, as stipulated in the prize agreement. If you do not win, you retain full ownership of your IP."
+            answer: "The resulting IP is co-owned by the sponsoring company and your squad. If you win the Bounty, the prize agreement formalizes a perpetual, royalty-free license for the company to use and modify the code. You and your squad retain full ownership rights to showcase the work in your portfolios."
         },
         {
             question: "Can I participate solo?",
