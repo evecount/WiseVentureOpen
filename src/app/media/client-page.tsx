@@ -9,10 +9,6 @@ import { LegalFooter } from '@/components/legal-footer';
 import { Separator } from '@/components/ui/separator';
 
 export const MediaClientPage = () => {
-  const boilerplate = {
-    short: "Wise Venture is an advisory firm focused on building sustainable relationships between employers and their teams through strategic employee benefits, wealth accumulation strategies, and robust protection.",
-    long: "Wise Venture's core thesis is that a company's greatest asset is its human capital. By investing in the financial health and security of their people, companies build a more resilient, loyal, and high-performing organization. This is not just good ESG; it is a competitive advantage. Through a suite of high-utility tools and intelligence briefings, Wise Venture provides business owners, leaders, and their advisors with the resources to identify and close critical gaps in their workforce architecture."
-  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-300 font-sans">
@@ -38,38 +34,53 @@ export const MediaClientPage = () => {
           <p className="text-lg text-slate-400 mt-4 max-w-2xl mx-auto">Information and resources for journalists, partners, and collaborators.</p>
         </section>
 
-        <div className="space-y-12">
-            <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2rem] backdrop-blur-xl">
-                <h2 className="text-2xl font-black text-white tracking-tighter mb-4">Our Mission</h2>
-                <p className="text-slate-300 leading-relaxed">
-                    Wise Venture is dedicated to building sustainable, high-trust relationships between employers and their teams. We believe that investing in the financial health and security of employees is not just a social good but a powerful competitive advantage. Our tools and intelligence help leaders architect a workforce that is resilient, loyal, and high-performing.
+        <div className="bg-slate-900/40 border border-slate-800 p-8 md:p-12 rounded-[2rem] backdrop-blur-xl">
+             <article className="prose prose-invert prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tighter prose-p:leading-relaxed prose-p:text-slate-300">
+                <p className="text-sm font-bold text-blue-400 uppercase tracking-widest text-center">For Immediate Release</p>
+                <h2 className='text-center text-3xl md:text-4xl !leading-tight text-white'>The "Anti-Hackathon": Wise Venture Launches Singapore’s First ‘Reverse-Sprint’ to Solve Corporate Bottlenecks in 48 Hours</h2>
+                
+                <p className="text-center text-slate-400"><strong>SINGAPORE — January 1, 2026</strong> — Wise Venture, in partnership with the *ML-Engineering & AI-Ops Singapore* community, today announced the launch of **"The Latency Sprint,"** a high-intensity deployment event scheduled for **February 27 – March 1, 2026**.</p>
+                
+                <p>Challenging the traditional "hackathon" format where developers create hypothetical startups for prize money, The Latency Sprint introduces a **"Reverse-Hackathon" model**. In this format, forward-thinking companies submit actual operational inefficiencies—"challenges"—and squads of senior engineers deploy working assets to fix them over a single weekend.</p>
+
+                <Separator className="my-12 bg-slate-800" />
+                
+                <h3 className='text-white'>The End of "Pitch Deck Theater"</h3>
+                <blockquote className="border-l-4 border-blue-500 pl-6 italic text-slate-300">
+                    "Most hackathons build toys. We build assets. We are seeing a massive 'Intelligence Latency' in Singapore. We have world-class talent, and we have companies with data bottlenecks. But they aren't talking. The Latency Sprint is designed to close that gap. We don't want to see pitch decks or business plans. We want to see code that parses invoices, automates compliance, and cleans data."
+                    <footer className='mt-4 text-sm text-slate-400 not-italic'>— <strong>Gwendalynn Lim</strong>, Founder of Wise Venture and Organizer of the 564-member *ML-Engineering & AI-Ops* community.</footer>
+                </blockquote>
+
+                <h3 className='text-white'>A Focus on Stewardship and ESG</h3>
+                <p>Distinct from purely commercial events, The Latency Sprint places a heavy emphasis on **Corporate Stewardship and Employee Welfare**. The event actively encourages participation from Non-Profits, Social Enterprises, and SMEs that may not have the budget for high-end AI consulting but need to automate low-value tasks to improve employee retention.</p>
+                
+                <p>"Real stewardship means protecting your human capital," says Gwendalynn, who also serves as an Agency Development Manager at HSBC and is an incoming AI specialist at NTU. "By using AI to strip away the drudgery of manual data entry, companies can offer better work-life balance and retention benefits to their staff. This is the 'S' in ESG (Social) made practical."</p>
+                
+                <h3 className='text-white'>Event Mechanics & The "Commitment Bond"</h3>
+                <p>To ensure a high-density environment of professional builders, the event utilizes a **Refundable Commitment Bond**. Admission is free, but participants place a deposit that is fully refunded upon physical attendance.</p>
+                <ul>
+                    <li><strong>For Companies:</strong> An opportunity to have a $50,000 problem solved for the cost of a sponsorship bounty.</li>
+                    <li><strong>For Builders:</strong> Access to proprietary datasets and the chance to secure contracts with hiring managers on the spot.</li>
+                </ul>
+
+                <h3 className='text-white'>Call for Corporate Partners</h3>
+                <p>Wise Venture is currently accepting "Challenge Statements" from three select corporate partners for the inaugural sprint. Interested organizations are invited to submit their operational bottlenecks for review.</p>
+
+                 <Separator className="my-12 bg-slate-800" />
+                
+                <h3 className='text-white'>About Wise Venture</h3>
+                <p>Wise Venture is a Singapore-based builder collective focused on "Sovereign Architecture." We help organizations transition from renting intelligence to owning it, leveraging a network of specialized Ops-Engineers to deploy internal AI assets.</p>
+                
+                <h3 className='text-white'>Media Contact:</h3>
+                <p>
+                    Gwendalynn Lim<br/>
+                    Organizer, The Latency Sprint<br/>
+                    <a href="mailto:gwen@evecount.com" className="text-blue-400 hover:underline">gwen@evecount.com</a><br/>
+                    <a href="https://linkedin.com/in/gwendalynn-lim" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline">LinkedIn Profile</a>
                 </p>
-            </div>
 
-            <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2rem] backdrop-blur-xl">
-                <h2 className="text-2xl font-black text-white tracking-tighter mb-4">Boilerplates</h2>
-                <div className="space-y-6">
-                    <div>
-                        <h3 className="font-bold text-slate-400 uppercase tracking-widest text-xs mb-2">Short Description</h3>
-                        <p className="text-slate-300 bg-slate-950/50 p-4 rounded-xl border border-slate-800">{boilerplate.short}</p>
-                    </div>
-                     <div>
-                        <h3 className="font-bold text-slate-400 uppercase tracking-widest text-xs mb-2">Long Description</h3>
-                        <p className="text-slate-300 bg-slate-950/50 p-4 rounded-xl border border-slate-800">{boilerplate.long}</p>
-                    </div>
-                </div>
-            </div>
-
-            <div className="bg-slate-900/40 border border-slate-800 p-8 rounded-[2rem] backdrop-blur-xl text-center">
-                <div className="flex justify-center mb-4">
-                    <Mail size={24} className="text-blue-400" />
-                </div>
-                <h2 className="text-2xl font-black text-white tracking-tighter mb-2">Contact</h2>
-                <p className="text-slate-400 mb-6">For all media inquiries, please reach out to our team.</p>
-                <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
-                    <a href="mailto:gwen@evecount.com">Contact Us</a>
-                </Button>
-            </div>
+                <p className="text-center font-bold text-2xl tracking-widest"># # #</p>
+            </article>
         </div>
 
       </main>
