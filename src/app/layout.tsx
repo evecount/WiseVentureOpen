@@ -2,6 +2,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
+import { cn } from '@/lib/utils';
 
 export const metadata: Metadata = {
   title: 'Wise Venture | Equity Intelligence & Employee Benefits',
@@ -27,7 +28,8 @@ export default function RootLayout({
           rel="stylesheet"
         ></link>
       </head>
-      <body className="font-sans antialiased">
+      <body className={cn("font-sans antialiased")}>
+        <div className="bg-logo-pattern absolute inset-0 -z-10" />
         {children}
         <Toaster />
       </body>

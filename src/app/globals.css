@@ -65,3 +65,15 @@
     grid-template-columns: repeat(15, minmax(0, 1fr));
   }
 }
+
+@layer utilities {
+  .bg-logo-pattern {
+    background-image: url('/images/wise-venture-logo.png');
+    background-repeat: no-repeat;
+    background-position: bottom 2rem right 2rem;
+    background-size: 300px;
+    background-attachment: fixed;
+    opacity: 0.1;
+    pointer-events: none;
+  }
+}

@@ -48,7 +48,7 @@ export const MediaClientPage = () => {
                 <h3 className='text-white'>The End of "Pitch Deck Theater"</h3>
                 <blockquote className="border-l-4 border-blue-500 pl-6 italic text-slate-300">
                     "Most hackathons build toys. We build assets. We are seeing a massive 'Intelligence Latency' in Singapore. We have world-class talent, and we have companies with data bottlenecks. But they aren't talking. The Latency Sprint is designed to close that gap. We don't want to see pitch decks or business plans. We want to see code that parses invoices, automates compliance, and cleans data."
-                    <footer className='mt-4 text-sm text-slate-400 not-italic'>— <strong>Gwendalynn Lim</strong>, Founder of Wise Venture and Organizer of the 564-member <em>ML-Engineering & AI-Ops</em> community.</footer>
+                    <footer className='mt-4 text-sm text-slate-400 not-italic'>— <strong>Gwendalynn Lim</strong>, Organizer</footer>
                 </blockquote>
 
                 <h3 className='text-white'>A Focus on Stewardship and ESG</h3>
