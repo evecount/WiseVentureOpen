@@ -10,6 +10,21 @@ import { Separator } from '@/components/ui/separator';
 import { LegalFooter } from '@/components/legal-footer';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { initializeApp }from 'firebase/app';
+import { getFirestore, collection, addDoc, serverTimestamp } from 'firebase/firestore';
+
+
+// --- Firebase Configuration & Strategic Identity ---
+const firebaseConfig = {
+  "projectId": "referru-outreach-ai",
+  "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
+  "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
+  "authDomain": "referru-outreach-ai.firebaseapp.com",
+  "measurementId": "",
+  "messagingSenderId": "331509652148"
+};
+const appId = 'wise-venture';
+
 
 const Countdown = () => {
     const calculateTimeLeft = () => {
@@ -183,12 +198,36 @@ export const HackathonClientPage = () => {
   const [email, setEmail] = useState('');
   const [formType, setFormType] = useState<'company' | 'developer' | 'sponsor' | 'observer' | null>(null);
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (email && formType) {
-      console.log(`Submitted waitlist form with email:`, email, `and type:`, formType);
-      setSubmitted(true);
+      setIsSubmitting(true);
+      try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const publicLeadsRef = collection(db, 'artifacts', appId, 'public', 'data', 'leads');
+        
+        const params = new URLSearchParams(window.location.search);
+        const referralId = params.get('ref');
+
+        await addDoc(publicLeadsRef, {
+            email: email,
+            role: formType,
+            source: 'Hackathon Waitlist',
+            ownerId: referralId || 'direct',
+            createdAt: serverTimestamp(),
+            status: 'Lead Captured',
+        });
+        
+        setSubmitted(true);
+      } catch(err) {
+          console.error("Error submitting to Firestore: ", err);
+          // Optional: show an error to the user
+      } finally {
+        setIsSubmitting(false);
+      }
     }
   };
 
@@ -235,8 +274,8 @@ export const HackathonClientPage = () => {
                   </SelectContent>
                 </Select>
 
-                <Button type="submit" size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/30 transition-all px-6">
-                    Initialize
+                <Button type="submit" size="lg" disabled={isSubmitting} className="bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-2xl shadow-lg shadow-blue-900/30 transition-all px-6">
+                    {isSubmitting ? 'Initializing...' : 'Initialize'}
                 </Button>
             </form>
         </div>
