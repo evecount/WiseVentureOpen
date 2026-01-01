@@ -45,22 +45,22 @@ const Countdown = () => {
         return timeLeft;
     };
 
-    const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
+    const [timeLeft, setTimeLeft] = useState<{ [key: string]: number }>({});
 
     useEffect(() => {
-        const timer = setTimeout(() => {
+        // Run this effect only on the client
+        setTimeLeft(calculateTimeLeft());
+
+        const timer = setInterval(() => {
             setTimeLeft(calculateTimeLeft());
         }, 1000);
 
-        return () => clearTimeout(timer);
-    });
+        return () => clearInterval(timer);
+    }, []);
 
     const timerComponents: JSX.Element[] = [];
 
     Object.keys(timeLeft).forEach((interval) => {
-        if (!timeLeft[interval as keyof typeof timeLeft] && timeLeft[interval as keyof typeof timeLeft] !== 0) {
-            return;
-        }
         timerComponents.push(
             <div key={interval} className="text-center">
                 <div className="text-4xl md:text-5xl font-black text-white tracking-tighter tabular-nums">
