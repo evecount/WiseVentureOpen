@@ -69,7 +69,7 @@ export const MediaClientPage = () => {
                  <Separator className="my-12 bg-slate-800" />
                 
                 <h3 className='text-white'>About Wise Venture</h3>
-                <p>Wise Venture is a Singapore-based builder collective focused on "Sovereign Architecture." We help organizations transition from renting intelligence to owning it, leveraging a network of specialized Ops-Engineers to deploy internal AI assets.</p>
+                <p>Wise Venture is a Singapore-based builder collective that helps organizations transition from renting intelligence to owning it. We leverage a network of specialized Ops-Engineers to deploy internal AI assets.</p>
                 
                 <h3 className='text-white'>Media Contact:</h3>
                 <p>
