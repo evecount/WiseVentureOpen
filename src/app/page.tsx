@@ -50,7 +50,7 @@ const firebaseConfig = {
   "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
   "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
   "authDomain": "referru-outreach-ai.firebaseapp.com",
-  "measurementId": "",
+  "measurementId": "G-4J92V42JDE",
   "messagingSenderId": "331509652148"
 };
 const appId = 'wise-venture';

@@ -23,7 +23,7 @@ const firebaseConfig = {
   "appId": "1:331509652148:web:9b6ab544cd8158db66d5e1",
   "apiKey": "AIzaSyB50cxj5wdcItdmHUparMjfHDP-0cj2uVI",
   "authDomain": "referru-outreach-ai.firebaseapp.com",
-  "measurementId": "",
+  "measurementId": "G-4J92V42JDE",
   "messagingSenderId": "331509652148"
 };
 const appId = 'wise-venture';
@@ -46,19 +46,22 @@ const Countdown = () => {
     };
 
     const [timeLeft, setTimeLeft] = useState<{ [key: string]: number }>({});
+    const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
-        // Run this effect only on the client
-        if (typeof window !== 'undefined') {
+        setIsClient(true);
+        setTimeLeft(calculateTimeLeft());
+
+        const timer = setInterval(() => {
             setTimeLeft(calculateTimeLeft());
+        }, 1000);
 
-            const timer = setInterval(() => {
-                setTimeLeft(calculateTimeLeft());
-            }, 1000);
-
-            return () => clearInterval(timer);
-        }
+        return () => clearInterval(timer);
     }, []);
+
+    if (!isClient) {
+        return <span></span>;
+    }
 
     const timerComponents: JSX.Element[] = [];
 

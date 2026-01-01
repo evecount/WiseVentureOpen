@@ -56,8 +56,8 @@ export const MediaClientPage = () => {
                 
                 <p>"Real stewardship means protecting your human capital," says Gwendalynn, a wealth consultant at HSBC focusing on machine learning, founder of Eve Count Pte. Ltd., and an incoming AI specialist at NTU. "By using AI to strip away the drudgery of manual data entry, companies can offer better work-life balance and retention benefits to their staff. This is the 'S' in ESG (Social) made practical."</p>
                 
-                <h3 className='text-white'>Event Mechanics & The "Commitment Bond"</h3>
-                <p>To ensure a high-density environment of professional builders, the event utilizes a <strong>Refundable Commitment Bond</strong>. Admission is free, but participants place a deposit that is fully refunded upon physical attendance.</p>
+                <h3 className='text-white'>Event Mechanics</h3>
+                <p>Admission is free and by application. To ensure a high-density environment of professional builders, we screen for builders with a track record of shipping production applications. </p>
                 <ul>
                     <li><strong>For Companies:</strong> An opportunity to have a $50,000 problem solved for the cost of a sponsorship bounty.</li>
                     <li><strong>For Builders:</strong> Access to proprietary datasets and the chance to secure contracts with hiring managers on the spot.</li>
