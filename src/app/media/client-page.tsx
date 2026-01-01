@@ -39,25 +39,25 @@ export const MediaClientPage = () => {
                 <p className="text-sm font-bold text-blue-400 uppercase tracking-widest text-center">For Immediate Release</p>
                 <h2 className='text-center text-3xl md:text-4xl !leading-tight text-white'>The "Anti-Hackathon": Wise Venture Launches Singapore’s First ‘Reverse-Sprint’ to Solve Corporate Bottlenecks in 48 Hours</h2>
                 
-                <p className="text-center text-slate-400"><strong>SINGAPORE — January 1, 2026</strong> — Wise Venture, in partnership with the *ML-Engineering & AI-Ops Singapore* community, today announced the launch of "The Latency Sprint," a high-intensity deployment event scheduled for **February 27 – March 1, 2026**.</p>
+                <p className="text-center text-slate-400"><strong>SINGAPORE — January 1, 2026</strong> — Wise Venture, in partnership with the <em>ML-Engineering & AI-Ops Singapore</em> community, today announced the launch of "The Latency Sprint," a high-intensity deployment event scheduled for <strong>February 27 – March 1, 2026</strong>.</p>
                 
-                <p>Challenging the traditional "hackathon" format where developers create hypothetical startups for prize money, The Latency Sprint introduces a "Reverse-Hackathon" model. In this format, forward-thinking companies submit actual operational inefficiencies—"challenges"—and squads of senior engineers deploy working assets to fix them over a single weekend.</p>
+                <p>Challenging the traditional "hackathon" format where developers create hypothetical startups for prize money, The Latency Sprint introduces a <strong>"Reverse-Hackathon" model</strong>. In this format, forward-thinking companies submit actual operational inefficiencies—"challenges"—and squads of senior engineers deploy working assets to fix them over a single weekend.</p>
 
                 <Separator className="my-12 bg-slate-800" />
                 
                 <h3 className='text-white'>The End of "Pitch Deck Theater"</h3>
                 <blockquote className="border-l-4 border-blue-500 pl-6 italic text-slate-300">
                     "Most hackathons build toys. We build assets. We are seeing a massive 'Intelligence Latency' in Singapore. We have world-class talent, and we have companies with data bottlenecks. But they aren't talking. The Latency Sprint is designed to close that gap. We don't want to see pitch decks or business plans. We want to see code that parses invoices, automates compliance, and cleans data."
-                    <footer className='mt-4 text-sm text-slate-400 not-italic'>— <strong>Gwendalynn Lim</strong>, Founder of Wise Venture and Organizer of the 564-member *ML-Engineering & AI-Ops* community.</footer>
+                    <footer className='mt-4 text-sm text-slate-400 not-italic'>— <strong>Gwendalynn Lim</strong>, Founder of Wise Venture and Organizer of the 564-member <em>ML-Engineering & AI-Ops</em> community.</footer>
                 </blockquote>
 
                 <h3 className='text-white'>A Focus on Stewardship and ESG</h3>
-                <p>Distinct from purely commercial events, The Latency Sprint places a heavy emphasis on **Corporate Stewardship and Employee Welfare**. The event actively encourages participation from Non-Profits, Social Enterprises, and SMEs that may not have the budget for high-end AI consulting but need to automate low-value tasks to improve employee retention.</p>
+                <p>Distinct from purely commercial events, The Latency Sprint places a heavy emphasis on <strong>Corporate Stewardship and Employee Welfare</strong>. The event actively encourages participation from Non-Profits, Social Enterprises, and SMEs that may not have the budget for high-end AI consulting but need to automate low-value tasks to improve employee retention.</p>
                 
                 <p>"Real stewardship means protecting your human capital," says Gwendalynn, who also serves as an Agency Development Manager at HSBC and is an incoming AI specialist at NTU. "By using AI to strip away the drudgery of manual data entry, companies can offer better work-life balance and retention benefits to their staff. This is the 'S' in ESG (Social) made practical."</p>
                 
                 <h3 className='text-white'>Event Mechanics & The "Commitment Bond"</h3>
-                <p>To ensure a high-density environment of professional builders, the event utilizes a **Refundable Commitment Bond**. Admission is free, but participants place a deposit that is fully refunded upon physical attendance.</p>
+                <p>To ensure a high-density environment of professional builders, the event utilizes a <strong>Refundable Commitment Bond</strong>. Admission is free, but participants place a deposit that is fully refunded upon physical attendance.</p>
                 <ul>
                     <li><strong>For Companies:</strong> An opportunity to have a $50,000 problem solved for the cost of a sponsorship bounty.</li>
                     <li><strong>For Builders:</strong> Access to proprietary datasets and the chance to secure contracts with hiring managers on the spot.</li>
