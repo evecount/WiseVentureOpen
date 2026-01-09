@@ -49,7 +49,6 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import imageData from '@/app/lib/placeholder-images.json';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -323,20 +322,19 @@ const App = () => {
           </main>
         </div>
 
-        <section className="my-24 w-full">
-          <div className="relative w-full h-64 md:h-96">
+        <section className="my-16 w-full">
+          <div className="relative w-full h-[300px]">
             <Image 
-              src={imageData['singapore-skyline'].url}
-              alt="Singapore Skyline"
+              src="/images/hero-visual-break.png"
+              alt="Visual break showing a development error"
               fill
               className="object-cover"
-              data-ai-hint={imageData['singapore-skyline'].hint}
             />
           </div>
         </section>
         
         <div className="container mx-auto px-6 relative z-10">
-          <section className="mt-32 pt-16 border-t border-slate-800/40">
+          <section className="mt-16 pt-12 border-t border-slate-800/40">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
               <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
@@ -376,7 +374,7 @@ const App = () => {
             </div>
           </section>
 
-          <section className="mt-32 pt-16 border-t border-slate-800/40">
+          <section className="mt-16 pt-12 border-t border-slate-800/40">
             <div className="text-center mb-12 max-w-3xl mx-auto">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
                   <Users className="w-4 h-4" />
@@ -394,7 +392,7 @@ const App = () => {
             </div>
           </section>
 
-          <section className="mt-32 pt-16 border-t border-slate-800/40">
+          <section className="mt-16 pt-12 border-t border-slate-800/40">
             <div className="text-center mb-12">
                 <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Latency Sprint</h2>
                 <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
@@ -410,7 +408,7 @@ const App = () => {
             </div>
           </section>
 
-          <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-20 relative z-10">
+          <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-16 relative z-10">
             <LegalFooter />
           </footer>
 
@@ -553,7 +551,3 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
-
-    
-
-    
