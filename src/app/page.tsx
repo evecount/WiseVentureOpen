@@ -212,7 +212,7 @@ const App = () => {
       <div className="min-h-screen bg-slate-950 text-slate-200 font-sans">
         <div className="absolute inset-0 bg-grid-slate-900/[0.04] bg-[bottom_1px_center] dark:bg-grid-slate-400/[0.05] dark:bg-bottom dark:border-b dark:border-slate-100/5"></div>
         <div className="container mx-auto px-6 py-12 relative z-10">
-          <header className="flex justify-between items-center mb-24">
+          <header className="flex justify-between items-center mb-16">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/40">
                 <Shield size={18} className="text-white" />
@@ -226,9 +226,9 @@ const App = () => {
 
           <main className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">You’ve solved problems most founders haven't even encountered yet.</h1>
+               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
               <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
-                Wise Venture is building the definitive "Risk Architecture" ecosystem for Singapore’s founders. We don't need generalists. We need specialists who have engineered solutions in the trenches.
+                As a premier CPA, attorney, or consultant, your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region. Wise Venture is building the definitive "Risk Architecture" ecosystem for Singapore’s founders. We don't need generalists. We need specialists who have engineered solutions in the trenches.
               </p>
                <div className="bg-slate-900/40 border border-slate-800 p-4 rounded-xl flex items-start gap-4">
                   <Info size={20} className="text-blue-500 mt-0.5 shrink-0" />
@@ -322,12 +322,12 @@ const App = () => {
           </main>
         </div>
 
-        <div className="my-16 w-full container">
+        <div className="my-8 w-full container">
           <Separator className="bg-slate-800/40" />
         </div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <section>
+          <section className="pt-8">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
               <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
@@ -545,4 +545,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 
 export default App;
 
+    
     
