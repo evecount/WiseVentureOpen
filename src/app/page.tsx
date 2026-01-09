@@ -43,6 +43,10 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LegalFooter } from '@/components/legal-footer';
+import { Label } from '@/components/ui/label';
+import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -72,31 +76,6 @@ interface AppUser extends User {
   role?: 'agent' | 'client';
 }
 
-const FormInput = ({ label, value, onChange, placeholder, type = "text" }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLInputElement>) => void, placeholder: string, type?: string }) => (
-  <div className="space-y-3 px-1 text-left">
-    <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-    <input type={type} required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all placeholder:text-slate-700 font-medium" value={value} onChange={onChange} placeholder={placeholder} />
-  </div>
-);
-
-const SelectInput = ({ label, value, onChange, options }: { label: string, value: string, onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void, options: (string | { value: string; label: string })[] }) => (
-    <div className="space-y-3 px-1 text-left">
-        <label className="text-sm font-bold text-slate-300 uppercase tracking-widest font-mono">{label}</label>
-        <div className="relative flex items-center">
-            <select required className="w-full bg-slate-950/50 border border-slate-800 rounded-2xl px-6 py-4 focus:ring-2 focus:ring-blue-600 outline-none text-base text-slate-200 transition-all appearance-none font-medium" value={value} onChange={onChange}>
-                <option value="" disabled>Select an option...</option>
-                {options.map(o => {
-                    if (typeof o === 'string') {
-                        return <option key={o} value={o}>{o}</option>
-                    }
-                    return <option key={o.value} value={o.value}>{o.label}</option>
-                })}
-            </select>
-            <ChevronDown className="absolute right-6 h-6 w-6 text-slate-400 pointer-events-none" />
-        </div>
-    </div>
-);
-
 const App = () => {
   // Strategic State Management
   const [user, setUser] = useState<AppUser | null>(null);
@@ -108,12 +87,9 @@ const App = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   
   const [formData, setFormData] = useState({ 
-    name: '',
+    zoneOfGenius: '',
+    invisibleRisk: '',
     email: '',
-    teamSize: '',
-    equityModel: '',
-    leadershipPriority: '',
-    technicalGap: '',
   });
 
   const { app, auth, db } = useMemo<Partial<FirebaseInstances>>(() => {
@@ -195,7 +171,7 @@ const App = () => {
         ownerId: referralId || 'direct',
         createdAt: serverTimestamp(),
         status: 'Intelligence Analysis',
-        source: 'LANDING_PAGE',
+        source: 'LANDING_PAGE_V2',
       };
       await addDoc(publicLeadsRef, dataToSubmit);
       setSubmitted(true);
@@ -233,17 +209,14 @@ const App = () => {
 
           <main className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest">
-                Strategic Capital & Advisory
-              </div>
-              <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
+               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">You’ve solved problems most founders haven't even encountered yet.</h1>
               <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
-                As a premier CPA, attorney, or consultant, your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region.
+                Wise Venture is building the definitive "Risk Architecture" ecosystem for Singapore’s founders. We don't need generalists. We need specialists who have engineered solutions in the trenches.
               </p>
                <div className="bg-slate-900/40 border border-slate-800 p-4 rounded-xl flex items-start gap-4">
                   <Info size={20} className="text-blue-500 mt-0.5 shrink-0" />
                   <p className="text-xs text-slate-400">
-                    Participation is by invitation only. If you are a premier CPA, attorney, or consultant, we encourage you to apply.
+                    Share your methodology. Build your authority. Join a network of 800+ architects and advisors building the 2026 standard.
                   </p>
               </div>
             </div>
@@ -256,8 +229,8 @@ const App = () => {
                           <CheckCircle2 size={32} className="text-emerald-500" />
                       </div>
                       <div className="text-center">
-                          <h3 className="text-xl font-bold text-white">Contribution Acknowledged</h3>
-                          <p className="text-slate-400 text-sm">Thank you for joining the project. Your expertise has been formally recognized.</p>
+                          <h3 className="text-xl font-bold text-white">Application Acknowledged</h3>
+                          <p className="text-slate-400 text-sm">Thank you for sharing your expertise. The Advisor Protocol will be sent to your email.</p>
                       </div>
                        <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
                           <Link href="/intelligence">
@@ -268,28 +241,57 @@ const App = () => {
               </div>
             ) : (
               <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
-                 <div className="space-y-2 text-center">
-                  <span className="text-xs font-bold text-blue-500 uppercase tracking-widest">Confidential Research Brief</span>
-                  <h3 className="text-center font-bold text-white text-2xl uppercase tracking-widest">Apply to Join the Project</h3>
-                </div>
+                 <div className="space-y-8">
+                    <div className="space-y-4">
+                      <Label className="text-base font-bold text-slate-100">1. What is your Zone of Genius?</Label>
+                      <RadioGroup value={formData.zoneOfGenius} onValueChange={(value) => setFormData({...formData, zoneOfGenius: value})} className="space-y-3">
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="Legal Engineering" id="legal" />
+                          <Label htmlFor="legal" className="font-normal text-slate-300">Legal Engineering: <span className="text-slate-500">(I fix corporate structures)</span></Label>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="Capital Efficiency" id="capital" />
+                          <Label htmlFor="capital" className="font-normal text-slate-300">Capital Efficiency: <span className="text-slate-500">(I fix balance sheets)</span></Label>
+                        </div>
+                         <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="Talent & Benefits" id="talent" />
+                          <Label htmlFor="talent" className="font-normal text-slate-300">Talent & Benefits: <span className="text-slate-500">(I fix retention & wellness)</span></Label>
+                        </div>
+                         <div className="flex items-center space-x-3">
+                          <RadioGroupItem value="Deep Tech" id="tech" />
+                          <Label htmlFor="tech" className="font-normal text-slate-300">Deep Tech: <span className="text-slate-500">(I fix security & data)</span></Label>
+                        </div>
+                      </RadioGroup>
+                    </div>
 
-                <div className="space-y-8">
-                    <SelectInput label="Total Human Capital Managed" value={formData.teamSize} onChange={(e) => setFormData({...formData, teamSize: e.target.value})} options={['1-50', '51-200', '201-1000', '1000+']} />
-                    <SelectInput label="Current Equity Distribution Model" value={formData.equityModel} onChange={(e) => setFormData({...formData, equityModel: e.target.value})} options={['RSUs', 'Stock Options', 'Deferred Cash', 'Complex Portfolio']} />
-                    <SelectInput label="Primary Strategic Objective" value={formData.leadershipPriority} onChange={(e) => setFormData({...formData, leadershipPriority: e.target.value})} options={['Wealth Preservation', 'Talent Retention', 'Liquidity Optimization']} />
-                    <SelectInput 
-                        label="Key Friction Point" 
-                        value={formData.technicalGap} 
-                        onChange={(e) => setFormData({...formData, technicalGap: e.target.value})}
-                        options={techGaps} 
-                    />
-                    <FormInput label="Your Name" value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} placeholder="e.g. Jane Doe" />
-                    <FormInput label="Your Email" value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} placeholder="For briefing access" type="email" />
+                    <div className="space-y-4">
+                       <Label htmlFor="litmus-test" className="text-base font-bold text-slate-100">2. The Litmus Test:</Label>
+                       <Textarea
+                          id="litmus-test"
+                          value={formData.invisibleRisk}
+                          onChange={(e) => setFormData({...formData, invisibleRisk: e.target.value})}
+                          required
+                          className="bg-slate-950/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                          placeholder="In one sentence, what is the most dangerous 'invisible risk' in your industry right now?" 
+                        />
+                    </div>
+                     <div className="space-y-4">
+                       <Label htmlFor="email" className="text-base font-bold text-slate-100">3. Where should we send the "Advisor Protocol"?</Label>
+                        <Input
+                          id="email"
+                          type="email" 
+                          value={formData.email}
+                          onChange={(e) => setFormData({...formData, email: e.target.value})}
+                          required
+                          className="bg-slate-950/50 border-slate-800 rounded-2xl px-6 py-4 h-auto focus:ring-2 focus:ring-blue-500 outline-none text-base text-slate-200 transition-all placeholder:text-slate-600 font-medium" 
+                          placeholder="Your email address" 
+                        />
+                    </div>
                 </div>
                 
                 <button type="submit" disabled={isSubmitting} className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-base py-4 rounded-2xl shadow-xl shadow-blue-900/40 transition-all flex items-center justify-center gap-3 uppercase tracking-widest disabled:opacity-50">
                    {isSubmitting ? <Cpu size={18} className="animate-spin" /> : <ArrowRight size={18}/>}
-                   Submit Application
+                   Apply for Access
                 </button>
               </form>
             )}
@@ -513,3 +515,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
