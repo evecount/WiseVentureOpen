@@ -247,7 +247,7 @@ const App = () => {
                       </div>
                       <div className="text-center">
                           <h3 className="text-xl font-bold text-white">Application Acknowledged</h3>
-                          <p className="text-slate-400 text-sm max-w-sm mx-auto">Thank you for sharing your expertise. The Advisor Protocol will be sent to your email shortly.</p>
+                          <p className="text-slate-400 text-sm max-w-sm mx-auto">Thank you for sharing your expertise. We will review your application and be in touch within 24-48 hours with the next steps.</p>
                       </div>
                       <div className="flex flex-col sm:flex-row gap-4 w-full">
                           <Button asChild className="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
@@ -539,4 +539,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 
 export default App;
 
+    
     
