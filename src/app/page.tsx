@@ -49,6 +49,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import imageData from '@/lib/placeholder-images.json';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -320,7 +321,21 @@ const App = () => {
             )}
             </div>
           </main>
+        </div>
 
+        <section className="my-24 w-full">
+          <div className="relative w-full h-64 md:h-96">
+            <Image 
+              src={imageData['singapore-skyline'].url}
+              alt="Singapore Skyline"
+              fill
+              className="object-cover"
+              data-ai-hint={imageData['singapore-skyline'].hint}
+            />
+          </div>
+        </section>
+        
+        <div className="container mx-auto px-6 relative z-10">
           <section className="mt-32 pt-16 border-t border-slate-800/40">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
