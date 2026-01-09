@@ -3,6 +3,7 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
@@ -22,22 +23,14 @@ import {
 } from 'firebase/firestore';
 import { 
   Shield, 
-  Database, 
   Cpu, 
   LayoutDashboard, 
-  KeyRound,
-  Fingerprint,
-  AlertCircle,
   LogOut,
-  ShieldCheck,
-  QrCode,
   ArrowRight,
-  ChevronDown,
   Newspaper,
   FileText,
   CheckCircle2,
   Info,
-  Code,
   Users,
   Share2
 } from 'lucide-react';
@@ -70,6 +63,45 @@ interface FirebaseInstances {
 interface AppUser extends User {
   role?: 'agent' | 'client';
 }
+
+const RotatingHeadlines = () => {
+  const headlines = [
+    "Join the APAC Equity Intelligence Project.",
+    "You’ve solved problems most founders haven't even encountered yet.",
+    "Your legal precedents can define the next generation of startups.",
+    "Your balance sheet strategies can build empires.",
+    "Your code can secure the future of decentralized finance.",
+    "You see the invisible risks that sink companies.",
+    "Turn your decade of experience into an industry standard.",
+    "You architect the systems that others take for granted.",
+    "Your advisory isn't just a service; it's an asset class."
+  ];
+
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isFading, setIsFading] = useState(false);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsFading(true);
+      setTimeout(() => {
+        setCurrentIndex((prevIndex) => (prevIndex + 1) % headlines.length);
+        setIsFading(false);
+      }, 500); // fade out duration
+    }, 3000);
+
+    return () => clearInterval(interval);
+  }, [headlines.length]);
+
+  return (
+    <h1 
+      className={`text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1] transition-opacity duration-500 ${isFading ? 'opacity-0' : 'opacity-100'}`}
+      style={{ minHeight: '132px' }} // Adjust height based on max headline lines
+    >
+      {headlines[currentIndex]}
+    </h1>
+  );
+};
+
 
 const App = () => {
   // Strategic State Management
@@ -226,7 +258,7 @@ const App = () => {
 
           <main className="grid md:grid-cols-2 gap-16 items-center">
             <div className="space-y-6">
-               <h1 className="text-5xl font-black text-white tracking-tighter uppercase italic leading-[1.1]">Join the APAC Equity Intelligence Project</h1>
+              <RotatingHeadlines />
               <p className="text-slate-300 text-lg max-w-lg leading-relaxed">
                 As a premier CPA, attorney, or consultant, your insights are invaluable. We are aggregating expert perspectives to build a proprietary benchmark of executive equity and compensation strategies across the APAC region. Wise Venture is building the definitive "Risk Architecture" ecosystem for Singapore’s founders. We don't need generalists. We need specialists who have engineered solutions in the trenches.
               </p>
@@ -327,7 +359,7 @@ const App = () => {
         </div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <section className="pt-8">
+          <section className="py-8">
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
               <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
@@ -513,7 +545,7 @@ const App = () => {
                         const link = window.location.origin + '/?ref=' + user.uid;
                         navigator.clipboard.writeText(link);
                       }} className="bg-blue-600 hover:bg-blue-500 text-white p-2.5 rounded-lg transition-colors">
-                        <QrCode size={16} />
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
                       </button>
                     </div>
                 </div>
@@ -544,6 +576,3 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
-
-    
-    
