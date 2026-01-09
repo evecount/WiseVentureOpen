@@ -243,8 +243,8 @@ const App = () => {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-200 font-sans">
         <div className="absolute inset-0 bg-grid-slate-900/[0.04] bg-[bottom_1px_center] dark:bg-grid-slate-400/[0.05] dark:bg-bottom dark:border-b dark:border-slate-100/5"></div>
-        <div className="container mx-auto px-6 py-12 relative z-10">
-          <header className="flex justify-between items-center mb-16">
+        <div className="container mx-auto px-6 py-8 relative z-10">
+          <header className="flex justify-between items-center mb-12">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-blue-900/40">
                 <Shield size={18} className="text-white" />
@@ -355,7 +355,7 @@ const App = () => {
         </div>
 
         <div className="my-8 w-full container">
-          <Separator className="bg-slate-800/40" />
+          <Separator className="bg-slate-800/50" />
         </div>
         
         <div className="container mx-auto px-6 relative z-10">
@@ -399,9 +399,9 @@ const App = () => {
             </div>
           </section>
 
-          <section className="mt-8">
+          <section className="py-8">
             <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-              <div className="p-8 bg-slate-900/40 border border-slate-800 rounded-3xl text-center">
+              <div className="p-8 bg-slate-900/40 border border-slate-800 rounded-3xl text-center backdrop-blur-xl">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
                     <Users className="w-4 h-4" />
                     Expert Cohort
@@ -410,13 +410,13 @@ const App = () => {
                   <p className="text-slate-400 mx-auto mt-2 text-base">
                       For senior professionals seeking to transition from operational leadership to Board of Director (BoD) advisory roles.
                   </p>
-                  <Button asChild size="lg" className="mt-6 bg-transparent border-2 border-blue-500 text-blue-400 font-bold shadow-lg shadow-blue-900/30 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all">
+                  <Button asChild size="lg" className="mt-6 bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
                       <Link href="/board-readiness">
                           View Curriculum <ArrowRight size={16} className="ml-2"/>
                       </Link>
                   </Button>
               </div>
-              <div className="p-8 bg-slate-900/40 border border-slate-800 rounded-3xl text-center">
+              <div className="p-8 bg-slate-900/40 border border-slate-800 rounded-3xl text-center backdrop-blur-xl">
                   <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-slate-300 text-xs font-bold uppercase tracking-widest mb-4">
                     <Cpu className="w-4 h-4" />
                     Reverse Hackathon
