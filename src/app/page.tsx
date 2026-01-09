@@ -49,7 +49,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
-import imageData from '@/lib/placeholder-images.json';
+import imageData from '@/app/lib/placeholder-images.json';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -553,5 +553,7 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
 
     

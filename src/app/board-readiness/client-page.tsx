@@ -141,16 +141,16 @@ export const BoardReadinessClientPage = () => {
 
         <section>
           <div className="bg-blue-600/10 border border-blue-500/20 p-8 md:p-12 rounded-[2rem] backdrop-blur-xl text-center">
-              <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic">Enrollment Criteria</h2>
-              <p className="text-slate-300 max-w-2xl mx-auto mt-3 mb-6">We are selecting for "Steely" minds. Enrollment is limited to:</p>
+              <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic">Who Should Join</h2>
+              <p className="text-slate-300 max-w-2xl mx-auto mt-3 mb-6">We are seeking senior operators & consultants who have deep domain expertise in building resilient enterprise systems.</p>
               <ul className="text-slate-200 space-y-2 max-w-md mx-auto list-inside list-disc text-left marker:text-blue-400">
-                <li>Senior Wealth Consultants with a track record in high-growth sectors.</li>
-                <li>Tech Specialists (ML/AI) looking to bridge into the financial governance sector.</li>
-                <li>C-Suite Executives preparing for their first Independent Director appointment.</li>
+                <li>**The Skilled Advisor:** Senior consultants (Legal, Capital, Talent) who design and advocate for innovative corporate structures.</li>
+                <li>**The Tech Floater:** Data scientists, AI researchers, and technical specialists who architect solutions for high-dimensional gaps in security and data.</li>
+                <li>**The Operator:** C-Suite executives and founders preparing to translate their operational experience into strategic governance roles.</li>
               </ul>
               <Button asChild size="lg" className="mt-8 bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
-                  <Link href="/#apply">
-                      Apply to Join the Project <ArrowRight size={16} className="ml-2"/>
+                  <Link href="/">
+                      Apply to the Advisor Pool <ArrowRight size={16} className="ml-2"/>
                   </Link>
               </Button>
           </div>
