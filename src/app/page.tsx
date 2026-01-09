@@ -39,7 +39,8 @@ import {
   CheckCircle2,
   Info,
   Code,
-  Users
+  Users,
+  Share2
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { LegalFooter } from '@/components/legal-footer';
@@ -47,6 +48,7 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
+import { useToast } from '@/hooks/use-toast';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -65,13 +67,6 @@ interface FirebaseInstances {
   db: Firestore;
 }
 
-const techGaps = [
-    { value: 'Concentrated Stock Risk', label: 'Concentrated Stock Risk: Over-exposure without hedging or diversification logic.' },
-    { value: 'Intelligence Latency', label: 'Intelligence Latency: Delayed reaction to market volatility.' },
-    { value: 'Cross-Border Complexity', label: 'Cross-Border Complexity: Tax and transfer inefficiencies.' },
-    { value: 'Legacy Preservation', label: 'Legacy Preservation: Lack of automated, high-stability structures.' }
-];
-
 interface AppUser extends User {
   role?: 'agent' | 'client';
 }
@@ -82,6 +77,7 @@ const App = () => {
   const [leads, setLeads] = useState<any[]>([]);
   const [view, setView] = useState('landing'); // 'landing', 'dashboard'
   const [loading, setLoading] = useState(true);
+  const { toast } = useToast();
   
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -182,6 +178,27 @@ const App = () => {
     }
   };
 
+  const handleShare = () => {
+    if (typeof window !== 'undefined' && user) {
+        const referralLink = `${window.location.origin}/?ref=${user.uid}`;
+        if (navigator.share) {
+            navigator.share({
+                title: 'Join the Wise Venture Advisor Network',
+                text: 'I just joined the Wise Venture advisor network to help shape the future of equity intelligence. You should apply to join the expert cohort.',
+                url: referralLink,
+            }).catch((error) => console.log('Error sharing', error));
+        } else {
+            navigator.clipboard.writeText(referralLink).then(() => {
+                toast({
+                    title: 'Referral Link Copied',
+                    description: 'The unique referral link has been copied to your clipboard.',
+                });
+            });
+        }
+    }
+  };
+
+
   if (loading) return (
     <div className="flex flex-col items-center justify-center h-screen bg-slate-950 text-slate-400 gap-4">
       <Cpu className="animate-spin text-blue-500" size={48} />
@@ -230,13 +247,19 @@ const App = () => {
                       </div>
                       <div className="text-center">
                           <h3 className="text-xl font-bold text-white">Application Acknowledged</h3>
-                          <p className="text-slate-400 text-sm">Thank you for sharing your expertise. The Advisor Protocol will be sent to your email.</p>
+                          <p className="text-slate-400 text-sm max-w-sm mx-auto">Thank you for sharing your expertise. The Advisor Protocol will be sent to your email shortly.</p>
                       </div>
-                       <Button asChild className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
-                          <Link href="/intelligence">
-                              Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
-                          </Link>
-                      </Button>
+                      <div className="flex flex-col sm:flex-row gap-4 w-full">
+                          <Button asChild className="flex-1 bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                              <Link href="/intelligence">
+                                  Explore The Intelligence Briefing <ArrowRight size={16} className="ml-2"/>
+                              </Link>
+                          </Button>
+                          <Button onClick={handleShare} variant="outline" className="flex-1 font-bold">
+                              <Share2 size={16} className="mr-2"/>
+                              Share
+                          </Button>
+                      </div>
                   </div>
               </div>
             ) : (
