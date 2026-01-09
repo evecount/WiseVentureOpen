@@ -3,7 +3,6 @@
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 import { initializeApp, type FirebaseApp } from 'firebase/app';
 import { 
   getAuth, 
@@ -49,6 +48,7 @@ import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { Separator } from '@/components/ui/separator';
 
 // --- Firebase Configuration & Strategic Identity ---
 const firebaseConfig = {
@@ -322,19 +322,12 @@ const App = () => {
           </main>
         </div>
 
-        <section className="my-16 w-full">
-          <div className="relative w-full h-[300px]">
-            <Image 
-              src="/images/hero-visual-break.png"
-              alt="Visual break showing a development error"
-              fill
-              className="object-cover"
-            />
-          </div>
-        </section>
+        <div className="my-16 w-full container">
+          <Separator className="bg-slate-800/40" />
+        </div>
         
         <div className="container mx-auto px-6 relative z-10">
-          <section className="mt-16 pt-12 border-t border-slate-800/40">
+          <section>
             <div className="text-center mb-12">
               <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">Explore the Ecosystem</h2>
               <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
@@ -374,7 +367,7 @@ const App = () => {
             </div>
           </section>
 
-          <section className="mt-16 pt-12 border-t border-slate-800/40">
+          <section className="mt-16">
             <div className="text-center mb-12 max-w-3xl mx-auto">
                 <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
                   <Users className="w-4 h-4" />
@@ -392,7 +385,7 @@ const App = () => {
             </div>
           </section>
 
-          <section className="mt-16 pt-12 border-t border-slate-800/40">
+          <section className="mt-16">
             <div className="text-center mb-12">
                 <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Latency Sprint</h2>
                 <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
@@ -551,3 +544,5 @@ const StatCard = ({ label, value }: { label: string, value: string | number }) =
 );
 
 export default App;
+
+    
