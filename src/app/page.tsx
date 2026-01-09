@@ -243,7 +243,7 @@ const App = () => {
               <form onSubmit={handleResearchSubmit} className="bg-slate-900/40 border border-slate-800 p-10 rounded-[3rem] shadow-2xl backdrop-blur-xl space-y-8">
                  <div className="space-y-8">
                     <div className="space-y-4">
-                      <Label className="text-base font-bold text-slate-100">1. What is your Zone of Genius?</Label>
+                      <Label className="text-base font-bold text-slate-100">1. Which risk architecture do you specialize in?</Label>
                       <RadioGroup value={formData.zoneOfGenius} onValueChange={(value) => setFormData({...formData, zoneOfGenius: value})} className="space-y-3">
                         <div className="flex items-center space-x-3">
                           <RadioGroupItem value="Legal Engineering" id="legal" />
