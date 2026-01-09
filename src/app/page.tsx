@@ -399,41 +399,42 @@ const App = () => {
             </div>
           </section>
 
-          <section className="mt-16">
-            <div className="text-center mb-12 max-w-3xl mx-auto">
-                <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
-                  <Users className="w-4 h-4" />
-                  Expert Cohort
-                </div>
-                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Board Readiness Path</h2>
-                <p className="text-slate-400 mx-auto mt-2 text-lg">
-                    For senior professionals seeking to transition from operational leadership to Board of Director (BoD) advisory roles. This exclusive track builds the specific credibility required to govern high-growth APAC entities.
-                </p>
-                <Button asChild size="lg" className="mt-8 bg-transparent border-2 border-blue-500 text-blue-400 font-bold shadow-lg shadow-blue-900/30 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all">
-                    <Link href="/board-readiness">
-                        View Curriculum <ArrowRight size={16} className="ml-2"/>
-                    </Link>
-                </Button>
+          <section className="mt-8">
+            <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+              <div className="p-8 bg-slate-900/40 border border-slate-800 rounded-3xl text-center">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-600/10 border border-blue-500/20 rounded-full text-blue-400 text-xs font-bold uppercase tracking-widest mb-4">
+                    <Users className="w-4 h-4" />
+                    Expert Cohort
+                  </div>
+                  <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic">The Board Readiness Path</h2>
+                  <p className="text-slate-400 mx-auto mt-2 text-base">
+                      For senior professionals seeking to transition from operational leadership to Board of Director (BoD) advisory roles.
+                  </p>
+                  <Button asChild size="lg" className="mt-6 bg-transparent border-2 border-blue-500 text-blue-400 font-bold shadow-lg shadow-blue-900/30 hover:bg-blue-500 hover:text-white hover:border-blue-500 transition-all">
+                      <Link href="/board-readiness">
+                          View Curriculum <ArrowRight size={16} className="ml-2"/>
+                      </Link>
+                  </Button>
+              </div>
+              <div className="p-8 bg-slate-900/40 border border-slate-800 rounded-3xl text-center">
+                  <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-slate-800 border border-slate-700 rounded-full text-slate-300 text-xs font-bold uppercase tracking-widest mb-4">
+                    <Cpu className="w-4 h-4" />
+                    Reverse Hackathon
+                  </div>
+                  <h2 className="text-3xl font-black text-white tracking-tighter uppercase italic">The Latency Sprint</h2>
+                  <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-base">
+                      We connect companies with real operational gaps to elite developers who can build real, paid solutions.
+                  </p>
+                  <Button asChild size="lg" className="mt-6 bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
+                      <Link href="/hackathon">
+                          Learn More <ArrowRight size={16} className="ml-2"/>
+                      </Link>
+                  </Button>
+              </div>
             </div>
           </section>
 
-          <section className="mt-16">
-            <div className="text-center mb-12">
-                <h2 className="text-4xl font-black text-white tracking-tighter uppercase italic">The Latency Sprint</h2>
-                <p className="text-slate-400 max-w-2xl mx-auto mt-2 text-lg">
-                    A Reverse Hackathon. We connect companies with real operational gaps to elite developers who can build real, paid solutions.
-                </p>
-            </div>
-            <div className="text-center">
-                <Button asChild size="lg" className="bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-900/30">
-                    <Link href="/hackathon">
-                        Learn More <ArrowRight size={16} className="ml-2"/>
-                    </Link>
-                </Button>
-            </div>
-          </section>
-
-          <footer className="container mx-auto px-6 max-w-3xl pb-20 mt-16 relative z-10">
+          <footer className="container mx-auto px-6 max-w-3xl pb-16 pt-8 relative z-10">
             <LegalFooter />
           </footer>
 
